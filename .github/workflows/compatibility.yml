@@ -1,11 +1,15 @@
-name: Compatibilidad DND5e
+name: Compatibilidad Foundry y D&D5e
 on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       force:
-        description: Repetir auditoría de la release actual
+        description: Repetir la auditoría de todos los módulos publicados
+        type: boolean
+        default: false
+      publish_issue:
+        description: Publicar o actualizar el Issue para la combinación actual
         type: boolean
         default: false
 permissions:
@@ -20,15 +24,15 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Pruebas
-        run: python -m unittest discover -s tests -v
-      - name: Analizar release y módulos
+      - name: Detectar versiones publicadas y auditar cambios
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,24 +40,25 @@ jobs:
         run: |
           args=()
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
-          python scripts/check.py "${args[@]}"
+          status=0
+          python scripts/check.py "${args[@]}" || status=$?
+          # Los fallos por módulo se guardan antes de marcar un fallo nuevo en Actions.
+          if [ "$status" -eq 2 ] && grep -qx 'pending=true' "$GITHUB_OUTPUT"; then exit 0; fi
+          exit "$status"
+      - name: Pruebas del checker
+        if: steps.check.outputs.changed == 'true'
+        run: python -m unittest discover -s tests -v
       - name: Conservar artefactos
-        if: always()
+        if: steps.check.outputs.changed == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: compatibility-reports
-          path: reports/
+          path: |
+            ${{ steps.check.outputs.report }}
+            ${{ steps.check.outputs.json_report }}
           retention-days: 90
-      - name: Crear o actualizar Issue consolidado
-        if: always() && steps.check.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          REPORT: ${{ steps.check.outputs.report }}
-          TAG: ${{ steps.check.outputs.tag }}
-        run: python scripts/publish_issue.py
       - name: Guardar histórico
-        if: always() && steps.check.outputs.changed == 'true'
+        if: steps.check.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -62,3 +67,17 @@ jobs:
             git commit -m 'Actualizar informe de compatibilidad DND5e'
             git push
           fi
+      - name: Publicar Issue bajo petición
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_issue && github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ steps.check.outputs.report }}
+          TAG: ${{ steps.check.outputs.tag }}
+          FOUNDRY: ${{ steps.check.outputs.foundry }}
+        run: python scripts/publish_issue.py
+      - name: Señalar errores de auditoría nuevos
+        if: steps.check.outputs.new_failure == 'true'
+        run: |
+          echo 'Hay fallos de auditoría nuevos. Se reintentarán los módulos pendientes.'
+          exit 1

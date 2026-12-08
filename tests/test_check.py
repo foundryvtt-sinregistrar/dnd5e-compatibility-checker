@@ -7,6 +7,8 @@ class Checks(unittest.TestCase):
         self.assertTrue(within('14.370', {'minimum':'14'}))
         self.assertFalse(within('6.1.0', {'maximum':'6.0.5'}))
         self.assertFalse(within('6.0.2', {'minimum':'6.0.3'}))
+        self.assertTrue(within('14.371', {'maximum':'14'}, generation_wide=True))
+        self.assertFalse(within('14.371', {'maximum':'14.370'}, generation_wide=True))
     def test_duplicate_and_escape(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); p=root/'x.json'; p.write_text('{"a":1,"a":2}')

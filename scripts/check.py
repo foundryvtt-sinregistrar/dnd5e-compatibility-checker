@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Read-only static audit. Never imports or executes downloaded module code."""
 import argparse, datetime, json, os, re, subprocess, tempfile, urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
 
 API = 'https://api.github.com/'
+FOUNDRY_RELEASES = 'https://foundryvtt.com/releases/'
 
 def api(path):
     headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'dnd5e-compatibility-checker'}
@@ -13,16 +15,73 @@ def api(path):
 
 def pages(path):
     result = []
+    separator = '&' if '?' in path else '?'
     for page in range(1, 100):
-        batch = api(f'{path}?per_page=100&page={page}')
+        batch = api(f'{path}{separator}per_page=100&page={page}')
         result.extend(batch)
         if len(batch) < 100: return result
     raise RuntimeError('Pagination limit exceeded')
 
+def latest_published_release(repo):
+    releases = pages(f'repos/{repo}/releases')
+    return max(
+        (release for release in releases if not release['draft'] and release['published_at']),
+        key=lambda release: (release['published_at'], release['id']),
+        default=None,
+    )
+
+
+class FoundryReleases(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_release = False
+        self.release = None
+        self.stable = False
+        self.releases = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set(attrs.get('class', '').split())
+        if tag == 'li' and 'release' in classes:
+            self.in_release = True
+            self.release = None
+            self.stable = False
+        elif self.in_release and tag == 'a':
+            match = re.fullmatch(r'/releases/(\d+\.\d+)/?', attrs.get('href', ''))
+            if match:
+                self.release = match[1]
+        elif self.in_release and tag == 'span' and {'release-tag', 'stable'} <= classes:
+            self.stable = True
+
+    def handle_endtag(self, tag):
+        if self.in_release and tag == 'li':
+            if self.stable and self.release:
+                self.releases.append(self.release)
+            self.in_release = False
+
+
+def latest_stable_foundry(html):
+    parser = FoundryReleases()
+    parser.feed(html)
+    if not parser.releases:
+        raise RuntimeError('No se pudo identificar una release estable en ' + FOUNDRY_RELEASES)
+    return max(parser.releases, key=version)
+
+
+def foundry_release():
+    request = urllib.request.Request(FOUNDRY_RELEASES, headers={'User-Agent': 'dnd5e-compatibility-checker'})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return latest_stable_foundry(response.read().decode('utf-8'))
+
+
 def clone(repo, ref, destination):
-    subprocess.run(['git', '-c', 'advice.detachedHead=false', 'clone', '--quiet', '--depth=1', '--branch', ref,
-                    f'https://github.com/{repo}.git', str(destination)], check=True, timeout=300)
-    return subprocess.check_output(['git', '-C', str(destination), 'rev-parse', 'HEAD'], text=True).strip()
+    destination.mkdir(parents=True)
+    git = ['git', '-C', str(destination)]
+    subprocess.run([*git, 'init', '--quiet'], check=True, timeout=30)
+    subprocess.run([*git, 'fetch', '--quiet', '--depth=1', f'https://github.com/{repo}.git', f'refs/tags/{ref}'],
+                   check=True, timeout=300)
+    subprocess.run([*git, 'checkout', '--quiet', '--detach', 'FETCH_HEAD'], check=True, timeout=60)
+    return subprocess.check_output([*git, 'rev-parse', 'HEAD'], text=True, timeout=30).strip()
 
 def load(path):
     def unique(pairs):
@@ -38,9 +97,18 @@ def version(value):
     parts = tuple(map(int, str(value).split('.')))
     return parts + (0,) * (4-len(parts))
 
-def within(target, bounds):
+def version_for_bound(target, bound, generation_wide):
+    target_version = version(target)
+    if generation_wide and str(bound).isdigit():
+        return (target_version[0], 0, 0, 0)
+    return target_version
+
+
+def within(target, bounds, *, generation_wide=False):
     for key, operator in [('minimum', lambda a,b:a<b), ('maximum', lambda a,b:a>b)]:
-        if bounds.get(key) and operator(version(target), version(bounds[key])): return False
+        bound = bounds.get(key)
+        if bound and operator(version_for_bound(target, bound, generation_wide), version(bound)):
+            return False
     return True
 
 def safe_path(root, name):
@@ -99,15 +167,23 @@ def audit_documentation(root, manifest, add):
 def audit(root, target, foundry, upstream, old=None):
     findings = []
     def add(level, code, text): findings.append({'level':level, 'code':code, 'message':text})
-    manifest = load(root / 'module.json')
+    try:
+        manifest = load(root / 'module.json')
+        if not isinstance(manifest, dict):
+            raise ValueError('Se esperaba un objeto JSON')
+    except (ValueError, UnicodeError) as exc:
+        add('error', 'JSON_INVALID', f'module.json: {exc}')
+        return {'status': 'ERROR', 'findings': findings}
     audit_documentation(root, manifest, add)
     systems = manifest.get('relationships', {}).get('systems', [])
     system = next((s for s in systems if s.get('id') == 'dnd5e'), None)
     if system is None: add('review', 'SYSTEM_UNDECLARED', 'No declara relationships.systems.dnd5e')
     for name, bounds, current in [('Foundry', manifest.get('compatibility', {}), foundry),
                                   ('DND5e', (system or {}).get('compatibility', {}), target)]:
-        if not within(current, bounds): add('error', 'VERSION_RANGE', f'{name} {current} fuera del rango declarado {bounds}')
-        if not bounds.get('verified') or version(current) > version(bounds['verified']):
+        generation_wide = name == 'Foundry'
+        if not within(current, bounds, generation_wide=generation_wide): add('error', 'VERSION_RANGE', f'{name} {current} fuera del rango declarado {bounds}')
+        verified = bounds.get('verified')
+        if not verified or version_for_bound(current, verified, generation_wide) > version(verified):
             add('review', 'UNVERIFIED', f'{name} {current}: verificación declarada {bounds.get("verified", "ausente")}')
     files = [p for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and not p.is_symlink()]
     for path in files:
@@ -141,59 +217,127 @@ def audit(root, target, foundry, upstream, old=None):
     external = [x['id'] for x in requires if x.get('id') != 'babele']
     if external: add('review', 'DEPENDENCIES', 'Dependencias no instaladas en esta auditoría: ' + ', '.join(external))
     status = 'ERROR' if any(f['level']=='error' for f in findings) else 'REVISAR' if findings else 'PASS ESTÁTICO'
-    return {'id':manifest.get('id'), 'type':'Babele + JavaScript' if babele else 'JavaScript/compendios', 'status':status, 'findings':findings}
+    return {'id':manifest.get('id'), 'version':manifest.get('version'), 'type':'Babele + JavaScript' if babele else 'JavaScript/compendios', 'status':status, 'findings':findings}
 
 def markdown(report):
-    lines = [f'# Informe DND5e — {report["tag"]}', '', f'Fecha UTC: {report["date"]}',
-             f'Foundry objetivo: {report["foundry"]}', f'Comparación: {report.get("previous") or "sin línea base"} → {report["tag"]}',
+    lines = [f'# Compatibilidad Foundry {report["foundry"]} / D&D5e {report["tag"]}', '', f'Fecha UTC: {report["date"]}',
+             f'Comparación de D&D5e: {report.get("previous") or "sin línea base"} → {report["tag"]}',
              '', 'Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fallo de datos/rango; REVISAR requiere comprobación humana.',
-             '', '| Repositorio | Estado | Tipo | Commit |', '|---|---|---|---|']
-    for r in report['modules']: lines.append(f'| {r["repo"]} | {r["status"]} | {r.get("type", "desconocido")} | {r.get("sha", "")[:12]} |')
+             '', '| Repositorio | Tag publicado | Estado | Tipo | Commit |', '|---|---|---|---|---|']
+    for r in report['modules']:
+        channel = ' (preliminar)' if r['prerelease'] else ''
+        lines.append(f'| {r["repo"]} | [{r["tag"]}]({r["release_url"]}){channel} | {r["status"]} | {r.get("type", "desconocido")} | {r.get("sha", "")[:12]} |')
+    if report['system_out_of_range']:
+        lines += ['', '**ERROR:** El manifiesto de D&D5e sitúa esta build de Foundry fuera de su rango declarado.']
     for r in report['modules']:
         lines += ['', f'## {r["repo"]}']
         for f in r['findings']: lines.append(f'- **{f["code"]}**: ' + f['message'].replace('\n', ' ').replace('`', "'"))
-        lines += ['- Tarea Codex: revisar los hallazgos con sus archivos, adaptar lo necesario y ejecutar una prueba en Foundry con las dependencias indicadas. No cambiar verified automáticamente.']
-    lines += ['', '## Límites', 'No se ejecuta código de terceros. No se cargan Foundry, Babele ni contenido comercial. No se demuestra cobertura de traducciones sin compendios fuente. Los repositorios se auditan en HEAD de su rama por defecto; no necesariamente coinciden con el ZIP publicado.']
+    lines += ['', '## Límites', 'La auditoría se realiza sobre el código del tag publicado. Las pruebas del ZIP, Foundry, Babele y los compendios fuente forman parte del QA funcional.']
     return '\n'.join(lines)+'\n'
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--config', default='config/settings.json'); parser.add_argument('--force', action='store_true')
-    args = parser.parse_args(); config = load(Path(args.config))
+
+def run_audit(config, reports, *, force=False):
+    foundry = foundry_release()
     release = api(f'repos/{config["upstream"]}/releases/latest')
     tag = release['tag_name']; target = tag.removeprefix('release-')
     version(target)
-    reports = Path('reports'); reports.mkdir(exist_ok=True)
+    target_state = {'tag': tag, 'foundry': foundry}
     state_path = reports/'state.json'; state = load(state_path) if state_path.exists() else {}
-    if state.get('tag') == tag and not args.force:
-        print('Sin nueva release'); return
-    previous = state.get('tag')
-    report = {'tag':tag, 'previous':previous, 'date':datetime.datetime.now(datetime.timezone.utc).isoformat(), 'foundry':config['foundry_version'], 'release_url':release['html_url'], 'modules':[]}
+    stem = f'foundry-{foundry}-dnd5e-{target}'
+    report_path = reports/f'{stem}.json'
+    markdown_path = reports/f'{stem}.md'
+    saved_report = load(report_path) if state == target_state and report_path.exists() and markdown_path.exists() else None
+    saved_rows = {row['repo']: row for row in saved_report['modules']} if saved_report else {}
+
+    module_releases = {}
+    for repo in pages(f'users/{config["owner"]}/repos'):
+        if repo['archived'] or repo['name'] in config['exclude']:
+            continue
+        name = repo['full_name']
+        module_release = latest_published_release(name)
+        if module_release:
+            module_releases[name] = module_release
+
+    pending = {}
+    for name, module_release in module_releases.items():
+        row = saved_rows.get(name)
+        if force or not row or row.get('tag') != module_release['tag_name'] or row['status'] == 'ERROR DE AUDITORÍA':
+            pending[name] = module_release
+
+    outputs = {'changed': 'false', 'report': str(markdown_path), 'json_report': str(report_path),
+               'tag': tag, 'foundry': foundry}
+    if saved_report and not pending:
+        print(f'Sin nuevas versiones publicadas para Foundry {foundry} / D&D5e {target}')
+        return outputs, 0
+
+    previous = saved_report['previous'] if saved_report else state.get('tag')
+    if previous == tag:
+        previous = None
+    report = {'tag':tag, 'previous':previous, 'foundry':foundry, 'release_url':release['html_url'],
+              'foundry_url':FOUNDRY_RELEASES + foundry, 'modules':[]}
+    rows = {name: row for name, row in saved_rows.items() if name in module_releases}
+    new_failure = False
+    failed = False
     with tempfile.TemporaryDirectory() as temp:
         temp = Path(temp); upstream = temp/'upstream'; report['upstream_sha'] = clone(config['upstream'], tag, upstream)
+        system = load(upstream/'system.json')
+        report['system_out_of_range'] = not within(foundry, system.get('compatibility', {}), generation_wide=True)
         old = None
-        if previous and previous != tag:
+        if previous:
             old = temp/'old'; clone(config['upstream'], previous, old)
-        for repo in pages(f'users/{config["owner"]}/repos'):
-            if repo['archived'] or repo['name'] in config['exclude']: continue
-            row = {'repo':repo['full_name']}
+        for name, module_release in sorted(pending.items()):
+            module_tag = module_release['tag_name']
+            row = {'repo':name, 'tag':module_tag, 'release_url':module_release['html_url'], 'prerelease':module_release['prerelease']}
             try:
-                root = temp/repo['name']; row['sha'] = clone(repo['full_name'], repo['default_branch'], root)
+                root = temp/'modules'/name.split('/')[-1]; row['sha'] = clone(name, module_tag, root)
                 if not (root/'module.json').exists():
-                    row.update(status='NO APLICA', findings=[{'code':'NO_MANIFEST','message':'Sin module.json en raíz', 'level':'info'}])
-                else: row.update(audit(root, target, config['foundry_version'], upstream, old))
-            except Exception as exc: row.update(status='ERROR DE AUDITORÍA', findings=[{'code':'AUDIT_FAILED','message':str(exc), 'level':'error'}])
-            report['modules'].append(row)
-    stem = f'dnd5e-{target}'
-    (reports/f'{stem}.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
-    (reports/f'{stem}.md').write_text(markdown(report))
-    failed = any(r['status']=='ERROR DE AUDITORÍA' for r in report['modules'])
-    if not failed: state_path.write_text(json.dumps({'tag':tag})+'\n')
-    if os.environ.get('GITHUB_OUTPUT'):
-        with open(os.environ['GITHUB_OUTPUT'],'a') as out: out.write(f'changed=true\nreport=reports/{stem}.md\ntag={tag}\naudit_failed={str(failed).lower()}\n')
-    if os.environ.get('GITHUB_STEP_SUMMARY'):
-        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out: out.write(markdown(report))
+                    row.update(status='NO APLICA', findings=[{'code':'NO_MANIFEST','message':'Sin module.json en raíz del tag', 'level':'info'}])
+                else:
+                    row.update(audit(root, target, foundry, upstream, old))
+            except Exception as exc:
+                failed = True
+                message = str(exc).replace(str(temp), '<temporal>')
+                print(f'Auditoría pendiente de {name} {module_tag}: {message}')
+                previous_row = saved_rows.get(name, {})
+                if previous_row.get('tag') == module_tag and previous_row.get('status') == 'ERROR DE AUDITORÍA':
+                    continue
+                new_failure = True
+                row.update(status='ERROR DE AUDITORÍA', findings=[{'code':'AUDIT_FAILED','message':message, 'level':'error'}])
+            rows[name] = row
+
+    report['modules'] = [rows[name] for name in sorted(rows)]
+    outputs['pending'] = str(failed).lower()
+    outputs['new_failure'] = str(new_failure).lower()
+    if saved_report and not force and report == {key: value for key, value in saved_report.items() if key != 'date'}:
+        return outputs, 2 if failed else 0
+
+    report['date'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    reports.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    markdown_path.write_text(markdown(report), encoding='utf-8')
+    state_path.write_text(json.dumps(target_state)+'\n', encoding='utf-8')
+    outputs['changed'] = 'true'
     print(markdown(report))
-    return 2 if failed else 0
+    return outputs, 2 if failed else 0
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--config', default='config/settings.json')
+    parser.add_argument('--force', action='store_true')
+    args = parser.parse_args()
+    outputs, status = run_audit(load(Path(args.config)), Path('reports'), force=args.force)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+            out.writelines(f'{key}={value}\n' for key, value in outputs.items())
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+            if outputs['changed'] == 'true':
+                out.write(Path(outputs['report']).read_text(encoding='utf-8'))
+            elif outputs.get('pending') == 'true':
+                out.write('La auditoría sigue pendiente para módulos con un error ya registrado.\n')
+            else:
+                out.write('Sin nuevas versiones publicadas.\n')
+    return status
 
 if __name__ == '__main__': raise SystemExit(main())

@@ -5,11 +5,20 @@ Auditor centralizado de los módulos de `foundryvtt-sinregistrar` para DND5e y F
 ## Activación
 
 1. Subir estos archivos a la rama `main` del repositorio existente `foundryvtt-sinregistrar/dnd5e-compatibility-checker`.
-2. Habilitar Actions e Issues en el repositorio. El workflow requiere permisos `contents: write` e `issues: write`; una regla de protección que prohíba pushes del bot impedirá guardar el histórico.
-3. Actions → Compatibilidad DND5e → Run workflow. Marcar `force` para repetir la release actual. La entrega incluye un informe inicial y su estado: usar force en la primera ejecución para publicar su Issue.
-4. Con la cuenta **foundryvtt-sinregistrar**, activar Watch → Custom → Issues y configurar el correo de notificaciones de GitHub como **foundryvtt@sinregistrar.es**. La dirección en settings.json es informativa: no envía correos ni cambia tu cuenta.
+2. Habilitar Actions y permitir que el workflow guarde el histórico en la rama por defecto con `contents: write`. Para publicar Issues a petición, habilitar Issues y permitir `issues: write`.
+3. La primera consulta genera la línea base automáticamente. Para adelantarla, abrir **Actions → Compatibilidad Foundry y D&D5e → Run workflow**. `force` repite toda la auditoría y `publish_issue` publica o actualiza el Issue de la combinación detectada. Ambas opciones están desactivadas por defecto.
 
-El workflow consulta la última release estable oficial cada seis horas UTC. No recibe eventos del repositorio upstream. GitHub puede retrasar ejecuciones programadas y deshabilitar programaciones en repositorios públicos inactivos; comprobar periódicamente Actions. Las notificaciones de fallos de Actions dependen de tus ajustes personales. No requiere SMTP, API de IA ni gasto de tokens de Codex; se aplican las cuotas de Actions.
+## Cuándo se ejecuta la auditoría
+
+El workflow consulta cada seis horas UTC la última versión estable de [Foundry VTT](https://foundryvtt.com/releases/) y de [D&D5e](https://github.com/foundryvtt/dnd5e/releases/latest), y la publicación más reciente de cada módulo propio en GitHub. Las consultas programadas pueden retrasarse según la disponibilidad de GitHub Actions.
+
+| Cambio detectado | Auditoría |
+|---|---|
+| Nueva versión estable de Foundry VTT o D&D5e | Todos los módulos publicados contra la combinación detectada. |
+| Nuevo tag publicado de un módulo | Solo ese módulo. Se incluyen las versiones preliminares publicadas y se identifican en el informe. |
+| Mismos tags y versiones | Consulta de metadatos. La auditoría y la creación de artefactos se omiten, salvo si quedan módulos pendientes de reintento. |
+
+Los pushes a las ramas de los módulos y los borradores de GitHub Releases quedan fuera del disparador. Las ejecuciones programadas registran los informes en Actions y Git. Los Issues se publican desde la ejecución manual con `publish_issue`.
 
 ## Alcance y estados
 
@@ -21,7 +30,7 @@ El workflow consulta la última release estable oficial cada seis horas UTC. No 
 | ERROR DE AUDITORÍA | No se pudo completar el análisis; la release se vuelve a intentar |
 | NO APLICA | Sin module.json en la raíz |
 
-Se descubren repositorios públicos no archivados del usuario mediante API paginada. Se excluyen el fork `dnd5e` y este checker. Se registra el commit exacto de cada rama por defecto. No se ejecuta código descargado. Se comprueban todos los JSON (incluidas claves duplicadas), sintaxis JS/MJS con Node, rutas de scripts/estilos/idiomas/packs, rangos Foundry/DND5e y verificación declarada. Se detectan rutas literales `systems/dnd5e/...` ausentes en el tag oficial y claves DND5E usadas en JavaScript que hayan desaparecido respecto a la anterior release auditada. Las referencias dinámicas no están cubiertas.
+Se descubren repositorios públicos no archivados del usuario mediante API paginada. Se excluyen el fork `dnd5e` y este checker. Se audita el commit exacto del tag publicado. No se ejecuta código descargado. Se comprueban todos los JSON (incluidas claves duplicadas), sintaxis JS/MJS con Node, rutas de scripts/estilos/idiomas/packs, rangos Foundry/DND5e y verificación declarada. También se comprueba el rango de Foundry que declara el sistema D&D5e. Se detectan rutas literales `systems/dnd5e/...` ausentes en el tag oficial y claves DND5E usadas en JavaScript que hayan desaparecido respecto a la anterior release auditada. Las referencias dinámicas no están cubiertas.
 
 **No promete detectar todas las roturas de API, hooks, datos o templates.** Las bases LevelDB no se abren, no se validan migraciones ni comportamiento de efectos. Los módulos Babele siempre requieren revisión: validar JSON no comprueba IDs, nombres, mappings ni documentos sin traducir. Para esa fase hacen falta los compendios originales, especialmente los comerciales, y una instalación autorizada de Foundry. No se descargan productos comerciales ni se actualiza `verified`.
 
@@ -46,12 +55,12 @@ Python 3.12+, Git y Node 22. Sin dependencias Python adicionales.
 
 ```bash
 python -m unittest discover -s tests -v
-python scripts/check.py --force
+python -X utf8 scripts/check.py
 ```
 
 `GH_TOKEN` es opcional para lectura pública; evita límites bajos de API sin autenticación. El token de Actions solo se utiliza contra la API de GitHub; las clonaciones son públicas y no reciben credenciales. Repositorios privados no están cubiertos.
 
-Cambiar `foundry_version` en `config/settings.json` cuando cambie tu instalación y ejecutar con force. Actualmente se comprueba **14.370**, tomada de los manifiestos, no se supone que sea la versión instalada en tu equipo.
+La primera ejecución crea el informe para el par estable detectado. En ejecuciones posteriores, `--force` vuelve a auditar todos los módulos publicados. La auditoría trabaja con las versiones que ofrecen las fuentes oficiales y puede ejecutarse desde una máquina sin Foundry instalado.
 
 ## Documentación de módulos
 
@@ -59,8 +68,10 @@ Los módulos nuevos se revisan también frente a la [guía documental](DOCUMENTA
 
 ## Informes y recuperación
 
-`reports/dnd5e-VERSION.md` contiene resumen y tareas de revisión; el JSON conserva hallazgos y commits para procesamiento. `reports/state.json` identifica la última release auditada completamente. La primera ejecución no compara claves contra una versión previa. Cada release tiene un Issue consolidado identificable mediante un marcador; force actualiza ese Issue incluso si está cerrado. Los informes de una misma versión se reemplazan con force; Git conserva sus versiones anteriores. Los artifacts duran 90 días.
+`reports/foundry-CORE-dnd5e-VERSION.md` contiene el resumen acumulado de cada combinación. Su JSON conserva el tag, commit y hallazgos de cada módulo. `reports/state.json` identifica la combinación activa. Los informes históricos `reports/dnd5e-VERSION.*` se conservan. Los artefactos nuevos duran 90 días.
 
-Los errores de auditoría producen salida 2 y no avanzan el estado; los errores detectados en módulos sí generan informe y avanzan el estado. El Issue se publica antes de guardar el estado en Git; si la publicación falla, la siguiente ejecución reintenta. Si falla el guardado, corregir permisos y repetir. Las actualizaciones de módulos sin nueva release DND5e requieren ejecución force.
+Un `ERROR` de compatibilidad se registra como resultado. Un `ERROR DE AUDITORÍA` deja pendiente ese módulo y el checker local devuelve código 2. Actions guarda el informe parcial y marca como fallo la primera detección del problema. Los reintentos del mismo módulo y tag se registran en el resumen de Actions y solo modifican el informe cuando se obtiene un resultado nuevo. Los fallos de acceso a las fuentes o de guardado del histórico se muestran como fallos del workflow.
+
+`publish_issue` usa un único Issue por combinación. Si la publicación falla, se puede repetir la ejecución manual con esa opción para publicar el informe guardado. Las notificaciones de Actions e Issues se rigen por la configuración personal de GitHub.
 
 Para una comprobación funcional: preparar mundo de prueba y copia de seguridad, instalar versiones exactas de dependencias, activar módulo/Babele, importar compendios y probar fichas, avances, efectos y traducciones. Registrar esa evidencia antes de modificar versiones verified.
