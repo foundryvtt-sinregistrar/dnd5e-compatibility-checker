@@ -1,0 +1,587 @@
+{
+  "tag": "release-6.1.2",
+  "previous": null,
+  "foundry": "14.371",
+  "release_url": "https://github.com/foundryvtt/dnd5e/releases/tag/release-6.1.2",
+  "foundry_url": "https://foundryvtt.com/releases/14.371",
+  "modules": [
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-2024-cleric-domains",
+      "tag": "v1.14.1",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/tag/v1.14.1",
+      "prerelease": false,
+      "sha": "ff7c653b4bebb3a383b56e780596017fe23e4588",
+      "id": "dnd5e-2024-cleric-domains",
+      "version": "1.14.1",
+      "type": "JavaScript/compendios",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "PACK_RUNTIME",
+          "message": "Rutas comprobadas; bases LevelDB y migraciones requieren importación en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-players-handbook"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-2024-wizard-schools",
+      "tag": "v2.14.2",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/tag/v2.14.2",
+      "prerelease": false,
+      "sha": "d37abe382d9a4d005d5871b8bbbba61949afb8d9",
+      "id": "dnd5e-2024-wizard-schools",
+      "version": "2.14.2",
+      "type": "JavaScript/compendios",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "PACK_RUNTIME",
+          "message": "Rutas comprobadas; bases LevelDB y migraciones requieren importación en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-players-handbook"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-death-token-effects",
+      "tag": "v1.14.7",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.7",
+      "prerelease": false,
+      "sha": "baca8ccbaf7d7666abe0cb9fee6d405dd85fdd95",
+      "id": "dnd5e-death-token-effects",
+      "version": "1.14.7",
+      "type": "JavaScript/compendios",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-durability-crafting",
+      "tag": "v0.14.0",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-durability-crafting/releases/tag/v0.14.0",
+      "prerelease": true,
+      "sha": "c672034b0767a7448f24db7beaff167cb000bf65",
+      "id": "dnd5e-durability-crafting",
+      "version": "0.14.0",
+      "type": "JavaScript/compendios",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "README_LANGUAGE_LINK",
+          "message": "README.md no enlaza a README.en.md"
+        },
+        {
+          "level": "review",
+          "code": "README_MANIFEST",
+          "message": "README.md no incluye el manifiesto de la última release"
+        },
+        {
+          "level": "review",
+          "code": "README_EN_MISSING",
+          "message": "Falta README.en.md; consulta DOCUMENTATION.md"
+        },
+        {
+          "level": "review",
+          "code": "CHANGELOG_TITLE",
+          "message": "CHANGELOG.md debe comenzar con # Changelog"
+        },
+        {
+          "level": "review",
+          "code": "CHANGELOG_UNRELEASED",
+          "message": "Falta la sección ## [Unreleased]"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-spell-advancement",
+      "tag": "v1.14.7",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-spell-advancement/releases/tag/v1.14.7",
+      "prerelease": false,
+      "sha": "55dded5ad24a0a96098f09facab694a3a1cbb191",
+      "id": "dnd5e-spell-advancement",
+      "version": "1.14.7",
+      "type": "JavaScript/compendios",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/patrol-intelligence",
+      "tag": "v0.14.0",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/patrol-intelligence/releases/tag/v0.14.0",
+      "prerelease": false,
+      "sha": "2017c07f2cf889bee5130db46f023f861e9c8202",
+      "id": "patrol-intelligence",
+      "version": "0.14.0",
+      "type": "JavaScript/compendios",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "README_LANGUAGE_LINK",
+          "message": "README.md no enlaza a README.en.md"
+        },
+        {
+          "level": "review",
+          "code": "README_MANIFEST",
+          "message": "README.md no incluye el manifiesto de la última release"
+        },
+        {
+          "level": "review",
+          "code": "README_EN_MISSING",
+          "message": "Falta README.en.md; consulta DOCUMENTATION.md"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: patrol"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es",
+      "tag": "v1.14.2",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es/releases/tag/v1.14.2",
+      "prerelease": false,
+      "sha": "93352c1f0d5bd8900534c8a8cb22cd063ac19872",
+      "id": "translate-dnd5e-cleric-domains-2024-es",
+      "version": "1.14.2",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd5e-2024-cleric-domains, dnd-players-handbook"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es",
+      "tag": "v1.14.3",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es/releases/tag/v1.14.3",
+      "prerelease": true,
+      "sha": "c7f35b2bf2c7d71578f700a0e0854b4df77a1b38",
+      "id": "translate-dnd5e-dm-2024-es",
+      "version": "1.14.3",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "UPSTREAM_PATH",
+          "message": "dev-tools/translation/validate-target-labels.mjs: ruta no encontrada systems/dnd5e/lang/en.js"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-dungeon-masters-guide"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es",
+      "tag": "v1.14.5",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es/releases/tag/v1.14.5",
+      "prerelease": false,
+      "sha": "98e2d5f39cd526c36ad44dcfb833342091da3982",
+      "id": "translate-dnd5e-mm-2024-es",
+      "version": "1.14.5",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-monster-manual"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es",
+      "tag": "v1.14.4",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es/releases/tag/v1.14.4",
+      "prerelease": false,
+      "sha": "2e52cc77657de6ec212c655444b35c2021b33789",
+      "id": "translate-dnd5e-phandelver-below-es",
+      "version": "1.14.4",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-phandelver-below"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-phb-2024-es",
+      "tag": "v1.14.6",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-phb-2024-es/releases/tag/v1.14.6",
+      "prerelease": false,
+      "sha": "dd472074637fb0da2804425b1fb227050337f7c6",
+      "id": "translate-dnd5e-phb-2024-es",
+      "version": "1.14.6",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-players-handbook"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-sdr2-es",
+      "tag": "v1.14.7",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-sdr2-es/releases/tag/v1.14.7",
+      "prerelease": false,
+      "sha": "d523200184ba7d5f9cbd9078ea769361f711ecc2",
+      "id": "translate-dnd5e-sdr2-es",
+      "version": "1.14.7",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron",
+      "tag": "v1.14.6",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron/releases/tag/v1.14.6",
+      "prerelease": false,
+      "sha": "11c9625a7ce83dde12286d98fe0584590d4d44e1",
+      "id": "translate-dnd5e-tashas-cauldron",
+      "version": "1.14.6",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-tashas-cauldron"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es",
+      "tag": "v1.14.3",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es/releases/tag/v1.14.3",
+      "prerelease": false,
+      "sha": "cc970ac45bc119e0c5e5559d0cfc587c9e179228",
+      "id": "translate-dnd5e-tomb-annihilation-es",
+      "version": "1.14.3",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd-tomb-annihilation"
+        }
+      ]
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es",
+      "tag": "v1.14.1",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/releases/tag/v1.14.1",
+      "prerelease": false,
+      "sha": "c5ed46527df23fc5f6cd04dd0a7cc936f6cffc85",
+      "id": "translate-dnd5e-wizard-schools-2024-es",
+      "version": "1.14.1",
+      "type": "Babele + JavaScript",
+      "status": "REVISAR",
+      "findings": [
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
+        },
+        {
+          "level": "review",
+          "code": "UNVERIFIED",
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
+        },
+        {
+          "level": "review",
+          "code": "BABELE_COVERAGE",
+          "message": "JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele"
+        },
+        {
+          "level": "review",
+          "code": "RUNTIME_PENDING",
+          "message": "Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry"
+        },
+        {
+          "level": "review",
+          "code": "DEPENDENCIES",
+          "message": "Dependencias no instaladas en esta auditoría: dnd5e-2024-wizard-schools, dnd-players-handbook"
+        }
+      ]
+    }
+  ],
+  "upstream_sha": "75750bf1b8bd79f8448af40495c8bb5c99f49551",
+  "system_out_of_range": false,
+  "date": "2026-12-08T17:50:22.555146+00:00"
+}
