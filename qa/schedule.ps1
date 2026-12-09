@@ -15,7 +15,7 @@ if ($Run) {
     if ((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).Length -gt 1MB) {
         Move-Item -LiteralPath $log -Destination "$log.previous" -Force
     }
-    Add-Content -LiteralPath $log -Value ("[{0:O}] QA" -f (Get-Date))
+    "[{0:O}] QA" -f (Get-Date) | Out-File -LiteralPath $log -Append -Encoding Unicode
     & $Python -u $scriptPath --config $Config *>> $log
     exit $LASTEXITCODE
 }

@@ -183,7 +183,7 @@ def prepare_core(version, config, work):
                 'docker', 'run', '--rm', '--name', downloader,
                 '--mount', f'type=bind,source={archive.parent},target=/data/container_cache',
                 '--mount', f'type=bind,source={secret},target=/run/secrets/config.json,readonly',
-                image, '--version', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                image, '-e', 'process.exit(0)', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 check=False, timeout=600,
             )
         finally:
