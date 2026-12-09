@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T16:59:17.523223+00:00",
+  "date": "2026-12-09T17:01:12.043286+00:00",
   "request": {
     "foundry": "14.371",
     "system": {
@@ -115,7 +115,7 @@
       }
     ]
   },
-  "status": "retry",
+  "status": "complete",
   "assets": {
     "dnd5e-2024-cleric-domains": {
       "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/download/v1.14.1/dnd5e-2024-cleric-domains.zip",
@@ -127,6 +127,12 @@
       "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/download/v2.14.2/dnd5e-2024-wizard-schools.zip",
       "sha256": "8a87c031d8e0c041b561a0aa745b9817f6c798e7b09a44845a956c7afc67a234",
       "publishedDigest": "sha256:8a87c031d8e0c041b561a0aa745b9817f6c798e7b09a44845a956c7afc67a234",
+      "loaded": true
+    },
+    "dnd5e-death-token-effects": {
+      "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/download/v1.14.7/dnd5e-death-token-effects.zip",
+      "sha256": "4ff0e50acb856870e97e5563b16c7442470f122d6262efeb6312369364a1510b",
+      "publishedDigest": "sha256:4ff0e50acb856870e97e5563b16c7442470f122d6262efeb6312369364a1510b",
       "loaded": true
     },
     "dnd5e-durability-crafting": {
@@ -211,11 +217,6 @@
   },
   "cases": [
     {
-      "id": "zip/dnd5e-death-token-effects",
-      "status": "blocked",
-      "detail": "No se pudo descargar la release pública de dnd5e-death-token-effects (v1.14.7)."
-    },
-    {
       "id": "cleric-pack-and-hook",
       "status": "pass",
       "detail": "19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo"
@@ -232,13 +233,13 @@
     },
     {
       "id": "death-effects-linked",
-      "status": "blocked",
-      "detail": "Dependencias inactivas: dnd5e-death-token-effects"
+      "status": "pass",
+      "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
     },
     {
       "id": "death-effects-unlinked",
-      "status": "blocked",
-      "detail": "Dependencias inactivas: dnd5e-death-token-effects"
+      "status": "pass",
+      "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
     },
     {
       "id": "durability-write",
@@ -278,10 +279,10 @@
           "y": 300
         },
         "to": {
-          "x": 200,
-          "y": 200
+          "x": 300,
+          "y": 400
         },
-        "steps": 2
+        "steps": 1
       }
     },
     {
@@ -312,7 +313,7 @@
     "publishedDigest": "sha256:fd92fd8a4a74faf8ced20e0e419be056d8f73c96463a242c2db7ad1257ce8348"
   },
   "runtime": {
-    "date": "2026-12-09T16:59:43.123Z",
+    "date": "2026-12-09T17:01:38.978Z",
     "world": "qa-compat-14371-612",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
@@ -343,8 +344,8 @@
         "active": true
       },
       "dnd5e-death-token-effects": {
-        "version": null,
-        "active": false
+        "version": "1.14.7",
+        "active": true
       },
       "dnd5e-durability-crafting": {
         "version": "0.14.0",
@@ -386,13 +387,13 @@
       },
       {
         "id": "death-effects-linked",
-        "status": "blocked",
-        "detail": "Dependencias inactivas: dnd5e-death-token-effects"
+        "status": "pass",
+        "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
       },
       {
         "id": "death-effects-unlinked",
-        "status": "blocked",
-        "detail": "Dependencias inactivas: dnd5e-death-token-effects"
+        "status": "pass",
+        "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
       },
       {
         "id": "durability-write",
@@ -417,7 +418,7 @@
     ]
   },
   "patrol": {
-    "date": "2026-12-09T16:59:48.677Z",
+    "date": "2026-12-09T17:01:44.190Z",
     "world": "qa-compat-14371-612",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
@@ -468,10 +469,10 @@
             "y": 300
           },
           "to": {
-            "x": 200,
-            "y": 200
+            "x": 300,
+            "y": 400
           },
-          "steps": 2
+          "steps": 1
         }
       },
       {
@@ -498,8 +499,8 @@
     ]
   },
   "counts": {
-    "pass": 10,
+    "pass": 12,
     "fail": 0,
-    "blocked": 3
+    "blocked": 0
   }
 }
