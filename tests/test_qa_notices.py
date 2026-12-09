@@ -137,3 +137,72 @@ class RegressionNoticesTests(unittest.TestCase):
             self.assertEqual(notify_qa.notify(self.reports, self.repo, self.branch), 0)
             self.assertEqual(recovery.read_text(encoding='utf-8'), linked)
             api.assert_called_once()
+
+    def test_reopens_once_then_closes_again_after_all_recurring_cases_pass(self):
+        wizard = 'wizard-pack-and-hook'
+        extra = 'area-movement'
+        first = self.report('f' * 20, self.evidence('1.14.3', [(wizard, 'fail')]))
+        recovered = self.report('e' * 20, self.evidence(
+            '1.14.4', [(wizard, 'pass')], date='2026-12-09T15:00:00+00:00',
+        ))
+        recurrence = self.report('a' * 20, self.evidence(
+            '1.14.5', [(wizard, 'fail'), (extra, 'fail')], date='2026-12-09T16:00:00+00:00',
+        ))
+        repeated_failure = self.report('b' * 20, self.evidence(
+            '1.14.6', [(wizard, 'fail')], date='2026-12-09T17:00:00+00:00',
+        ))
+        issues = []
+        issue_url = f'https://github.com/{self.repo}/issues/5'
+
+        def write(path, *, method=None, payload):
+            if method == 'PATCH':
+                self.assertEqual(path, f'repos/{self.repo}/issues/5')
+                issues[0].update(payload)
+                return issues[0]
+            self.assertEqual(path, f'repos/{self.repo}/issues')
+            issues.append({**payload, 'number': 5, 'html_url': issue_url, 'state': 'open'})
+            return issues[-1]
+
+        with patch.object(notify_qa, 'pages', return_value=issues), patch.object(notify_qa, 'api', side_effect=write) as api:
+            self.assertEqual(notify_qa.notify(self.reports, self.repo, self.branch), 1)
+            self.assertEqual(issues[0]['state'], 'open')
+            self.assertEqual([call.kwargs['payload'].get('state') for call in api.call_args_list],
+                             [None, 'closed', 'open', None])
+            for path in (first, recovered, recurrence, repeated_failure):
+                self.assertEqual(path.read_text(encoding='utf-8').count(issue_url), 1)
+                self.assertIn(path.name, issues[0]['body'])
+            self.assertEqual(notify_qa.notify(self.reports, self.repo, self.branch), 0)
+            self.assertEqual(api.call_count, 4)
+
+            self.report('c' * 20, self.evidence(
+                '1.14.7', [(wizard, 'pass')], date='2026-12-09T18:00:00+00:00',
+            ))
+            self.assertEqual(notify_qa.notify(self.reports, self.repo, self.branch), 0)
+            self.assertEqual(api.call_count, 4)
+            self.report('d' * 20, self.evidence(
+                '1.14.8', [(wizard, 'pass'), (extra, 'pass')], date='2026-12-09T19:00:00+00:00',
+            ))
+            self.assertEqual(notify_qa.notify(self.reports, self.repo, self.branch), 0)
+            self.assertEqual(issues[0]['state'], 'closed')
+            self.assertEqual(api.call_count, 5)
+
+    def test_recurring_notice_requires_a_related_case_and_verified_later_version(self):
+        wizard = 'wizard-pack-and-hook'
+        failed = self.evidence('1.14.3', [(wizard, 'fail')])
+        recovery = self.evidence('1.14.4', [(wizard, 'pass')], date='2026-12-09T15:00:00+00:00')
+        reports = {'failure': (None, failed), 'recovery': (None, recovery)}
+        notice = notify_qa.Notice({'state': 'closed', 'state_reason': 'completed', 'number': 5},
+                                  [('regression', 'failure'), ('recovery', 'recovery')])
+        later = '2026-12-09T16:00:00+00:00'
+        for candidate in (
+            self.evidence('1.14.5', [('area-movement', 'fail')], date=later),
+            self.evidence('1.14.4', [(wizard, 'fail')], date=later),
+            self.evidence('1.14.5', [(wizard, 'fail')], date=later, foundry='14.370'),
+            self.evidence('1.14.5', [(wizard, 'fail')], date=later, loaded=False),
+        ):
+            self.assertIsNone(notify_qa.related_notice([notice], reports, candidate,
+                                                       notify_qa.failed_cases(candidate)))
+        candidate = self.evidence('1.14.5', [(wizard, 'fail')], date=later)
+        self.assertIs(notify_qa.related_notice([notice], reports, candidate, {wizard}), notice)
+        notice.issue['state_reason'] = 'not_planned'
+        self.assertIsNone(notify_qa.related_notice([notice], reports, candidate, {wizard}))

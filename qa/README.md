@@ -55,6 +55,8 @@ Al publicarse en `main` una ejecución completada con algún fallo en juego, Git
 
 El mismo workflow cierra el Issue como completado cuando una ejecución posterior aprueba todos los casos que motivaron el aviso y verifica los ZIP de la nueva combinación. Debe avanzar alguna versión de Foundry, D&D5e o de los módulos del ciclo y se deben conservar o actualizar las demás. El Issue conserva el enlace a la regresión y recibe el enlace al informe de recuperación, que también referencia al Issue.
 
+Si un caso recuperado vuelve a fallar en una combinación posterior con los ZIP verificados, el workflow reabre el mismo Issue y lo enlaza al nuevo informe. Las repeticiones conservan el historial de fallos y recuperaciones. Los casos que reaparecen deben pasar de nuevo para que el Issue vuelva a cerrarse.
+
 ### Instalación local en Windows
 
 Usa Docker Desktop, Edge, Node.js, Python 3.12 o posterior y una cuenta de Windows con acceso de escritura SSH al repositorio. La tarea corre con esa cuenta mientras su sesión esté iniciada, incluso si está bloqueada. Antes de registrar la tarea, ejecuta `npm ci --prefix qa --ignore-scripts`.

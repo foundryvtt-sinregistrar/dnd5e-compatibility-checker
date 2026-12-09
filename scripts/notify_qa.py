@@ -1,4 +1,5 @@
-"""Publish regression notices and close them when a later QA run verifies recovery."""
+"""Maintain the GitHub issue history for functional QA regressions."""
+from dataclasses import dataclass
 from datetime import datetime
 import os
 from pathlib import Path
@@ -8,7 +9,18 @@ from urllib.parse import quote
 from check import api, load, pages, version
 
 REPORT_NAME = re.compile(r'qa-(foundry-(\d+\.\d+)-dnd5e-(\d+\.\d+\.\d+))-auto-([0-9a-f]{20})')
-RECOVERY_MARKER = re.compile(r'<!-- foundry-qa-recovery:([0-9a-f]{20}) -->')
+EVENT_MARKER = re.compile(r'<!-- foundry-qa-(recovery|recurrence):([0-9a-f]{20}) -->')
+REPORT_LINKS = {
+    'regression': 'Aviso de regresión en GitHub',
+    'recovery': 'Issue de regresión recuperada',
+    'recurrence': 'Aviso de regresión recurrente en GitHub',
+}
+
+
+@dataclass
+class Notice:
+    issue: dict
+    events: list[tuple[str, str]]
 
 
 def functional_cases(evidence):
@@ -19,6 +31,10 @@ def functional_cases(evidence):
         for case in evidence.get(section, {}).get('results', [])
         if case['id'] not in {'environment', 'cleanup'}
     ]
+
+
+def failed_cases(evidence):
+    return {case['id'] for case in functional_cases(evidence) if case['status'] == 'fail'}
 
 
 def version_rank(value):
@@ -59,19 +75,23 @@ def later_combination(failed, candidate):
     return advances
 
 
-def verifies_recovery(failed, candidate, failures):
-    if not candidate.get('request') or not candidate.get('date'):
-        return False
-    cases = functional_cases(candidate)
-    approved = {case['id'] for case in cases if case['status'] == 'pass'}
-    incomplete = {case['id'] for case in cases if case['status'] != 'pass'}
-    if not failures <= (approved - incomplete):
+def verifies_successor(previous, candidate):
+    if candidate['status'] != 'complete' or not all(
+        run.get('request') and run.get('date') for run in (previous, candidate)
+    ):
         return False
     if not all(candidate.get('assets', {}).get(row['id'], {}).get('loaded')
                for row in candidate['request']['modules']):
         return False
-    return (datetime.fromisoformat(candidate['date']) > datetime.fromisoformat(failed['date'])
-            and later_combination(failed['request'], candidate['request']))
+    return (datetime.fromisoformat(candidate['date']) > datetime.fromisoformat(previous['date'])
+            and later_combination(previous['request'], candidate['request']))
+
+
+def verifies_recovery(failed, candidate, failures):
+    cases = functional_cases(candidate)
+    approved = {case['id'] for case in cases if case['status'] == 'pass'}
+    incomplete = {case['id'] for case in cases if case['status'] != 'pass'}
+    return bool(failures) and failures <= (approved - incomplete) and verifies_successor(failed, candidate)
 
 
 def link_notice(report, issue, label):
@@ -81,71 +101,125 @@ def link_notice(report, issue, label):
         report.write_text(f'{contents.rstrip()}\n\n{link}\n', encoding='utf-8')
 
 
-def record_recovery(issue, path, base, reports, failed, failures):
-    saved = RECOVERY_MARKER.search(issue.get('body') or '')
-    if saved:
-        if saved[1] in reports:
-            link_notice(reports[saved[1]][0], issue, 'Issue de regresión recuperada')
-        return
-    if issue.get('state') != 'open' or not failed.get('request') or not failed.get('date'):
-        return
-    for identity, (summary, recovery) in sorted(reports.items(), key=lambda row: row[1][1].get('date', '')):
-        if not verifies_recovery(failed, recovery, failures):
+def episode_failures(notice, reports):
+    events = notice.events
+    if events[-1][0] == 'recovery':
+        events = events[:-1]
+    failures = set()
+    for kind, identity in reversed(events):
+        if kind == 'recovery':
+            break
+        if identity not in reports:
+            return set()
+        failures.update(failed_cases(reports[identity][1]))
+    return failures
+
+
+def related_notice(notices, reports, evidence, failures):
+    related = []
+    for notice in notices:
+        kind, identity = notice.events[-1]
+        state = notice.issue['state']
+        if kind == 'recurrence' and state != 'open':
             continue
-        body = (
-            f'{issue["body"].rstrip()}\n\n'
-            f'<!-- foundry-qa-recovery:{identity} -->\n'
+        if kind == 'recovery' and state == 'closed' and notice.issue.get('state_reason') not in {None, 'completed'}:
+            continue
+        if kind not in {'recovery', 'recurrence'} or identity not in reports:
+            continue
+        previous = reports[identity][1]
+        if failures & episode_failures(notice, reports) and verifies_successor(previous, evidence):
+            rank = (state == 'open', datetime.fromisoformat(previous['date']), -notice.issue['number'])
+            related.append((rank, notice))
+    return max(related, key=lambda match: match[0], default=(None, None))[1]
+
+
+def record_event(notice, issue_path, report, kind, identity, section, **changes):
+    body = f'{notice.issue["body"].rstrip()}\n\n<!-- foundry-qa-{kind}:{identity} -->\n{section}'
+    notice.issue = api(f'{issue_path}/{notice.issue["number"]}', method='PATCH',
+                       payload={'body': body, **changes})
+    notice.events.append((kind, identity))
+    link_notice(report, notice.issue, REPORT_LINKS[kind])
+
+
+def close_recovered(notice, issue_path, base, reports, identity, report, evidence):
+    kind, latest = notice.events[-1]
+    if notice.issue['state'] != 'open' or kind == 'recovery' or latest not in reports:
+        return
+    if verifies_recovery(reports[latest][1], evidence, episode_failures(notice, reports)):
+        section = (
             '### Recuperación verificada en QA\n\n'
             'Los casos que motivaron el aviso pasaron con una combinación posterior de versiones.\n\n'
-            f'[Informe de recuperación]({base}/reports/{summary.name})'
+            f'[Informe de recuperación]({base}/reports/{report.name})'
         )
-        api(f'{path}/{issue["number"]}', method='PATCH',
-            payload={'body': body, 'state': 'closed', 'state_reason': 'completed'})
-        link_notice(summary, issue, 'Issue de regresión recuperada')
-        print(f'Aviso cerrado tras verificar la recuperación en {issue["html_url"]}')
-        return
+        record_event(notice, issue_path, report, 'recovery', identity, section,
+                     state='closed', state_reason='completed')
+        print(f'Aviso cerrado tras verificar la recuperación en {notice.issue["html_url"]}')
 
 
 def notify(reports, repository, branch, *, test=False):
     issue_path = f'repos/{repository}/issues'
     base = f'https://github.com/{repository}/blob/{quote(branch)}'
-    issues = None
-    created = 0
+    prefix = f'<!-- foundry-qa-regression:{quote(branch, safe="")}:'
+    original_marker = re.compile(re.escape(prefix) + r'([0-9a-f]{20}) -->')
     runs = []
     for path in sorted(reports.glob('qa-foundry-*-dnd5e-*-auto-*.json')):
         match = REPORT_NAME.fullmatch(path.stem)
         report = path.with_suffix('.md')
         if match and report.is_file():
             runs.append((match.groups(), report, load(path)))
+    if not any(failed_cases(evidence) for _, _, evidence in runs):
+        return 0
     by_identity = {parts[3]: (report, evidence) for parts, report, evidence in runs}
-    for (static, foundry, system, identity), report, evidence in runs:
-        failures = {case['id'] for case in functional_cases(evidence) if case['status'] == 'fail'}
-        if not failures:
+    notices = []
+    tracked = set()
+    for issue in pages(f'{issue_path}?state=all'):
+        body = issue.get('body') or ''
+        original = original_marker.search(body)
+        if 'pull_request' in issue or not original:
             continue
-        marker = f'<!-- foundry-qa-regression:{quote(branch, safe="")}:{identity} -->'
-        if issues is None:
-            issues = [issue for issue in pages(f'{issue_path}?state=all') if 'pull_request' not in issue]
-        issue = next((entry for entry in issues if marker in (entry.get('body') or '')), None)
-        if issue is None:
-            title = f'Regresión funcional en Foundry {foundry} y D&D5e {system} ({identity})'
-            context = 'Simulación de QA en una rama de prueba.\n\n' if test else ''
-            if test:
-                title = f'[Prueba] {title}'
+        events = [('regression', original[1]), *EVENT_MARKER.findall(body)]
+        notices.append(Notice(issue, events))
+        for kind, identity in events:
+            if identity in by_identity:
+                link_notice(by_identity[identity][0], issue, REPORT_LINKS[kind])
+            if kind != 'recovery':
+                tracked.add(identity)
+
+    created = 0
+    runs.sort(key=lambda row: row[2].get('date', ''))
+    for (static, foundry, system, identity), report, evidence in runs:
+        failures = failed_cases(evidence)
+        if failures and identity not in tracked:
             cases = '\n'.join(f'- `{case}`' for case in sorted(failures))
-            body = (
-                f'{marker}\n{context}'
-                f'Fallaron estos casos del ciclo funcional de QA.\n\n{cases}\n\n'
-                f'[Informe de QA]({base}/reports/{report.name}) · '
-                f'[Auditoría estática]({base}/reports/{static}.md)'
-            )
-            issue = api(issue_path, payload={'title': title, 'body': body})
-            issues.append(issue)
-            created += 1
-            print(f'Aviso creado en {issue["html_url"]}')
-        else:
-            print(f'Aviso existente en {issue["html_url"]}')
-        link_notice(report, issue, 'Aviso de regresión en GitHub')
-        record_recovery(issue, issue_path, base, by_identity, evidence, failures)
+            related = related_notice(notices, by_identity, evidence, failures)
+            if related is None:
+                title = f'Regresión funcional en Foundry {foundry} y D&D5e {system} ({identity})'
+                context = 'Simulación de QA en una rama de prueba.\n\n' if test else ''
+                if test:
+                    title = f'[Prueba] {title}'
+                body = (
+                    f'{prefix}{identity} -->\n{context}'
+                    f'Fallaron estos casos del ciclo funcional de QA.\n\n{cases}\n\n'
+                    f'[Informe de QA]({base}/reports/{report.name}) · '
+                    f'[Auditoría estática]({base}/reports/{static}.md)'
+                )
+                issue = api(issue_path, payload={'title': title, 'body': body})
+                notices.append(Notice(issue, [('regression', identity)]))
+                link_notice(report, issue, REPORT_LINKS['regression'])
+                created += 1
+                print(f'Aviso creado en {issue["html_url"]}')
+            else:
+                section = (
+                    f'### Regresión recurrente en QA\n\n{cases}\n\n'
+                    f'[Nuevo informe de QA]({base}/reports/{report.name})'
+                )
+                changes = {'state': 'open'} if related.issue['state'] == 'closed' else {}
+                record_event(related, issue_path, report, 'recurrence', identity, section, **changes)
+                action = 'reabierto' if changes else 'actualizado'
+                print(f'Aviso {action} por reincidencia en {related.issue["html_url"]}')
+            tracked.add(identity)
+        for notice in notices:
+            close_recovered(notice, issue_path, base, by_identity, identity, report, evidence)
     return created
 
 
