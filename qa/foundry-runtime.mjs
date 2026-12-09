@@ -39,7 +39,7 @@ export async function run({expected = EXPECTED, showReport = true, translations 
       return [id, {version: module?.version ?? null, active: Boolean(module?.active)}];
     })), results,
   };
-  const fixtures = {actors: [], items: [], imports: [], scene: null};
+  const fixtures = {actors: [], items: [], imports: [], messages: [], scene: null};
   const runId = foundry.utils.randomID();
 
   async function check(id, requirements, task) {
@@ -102,14 +102,44 @@ export async function run({expected = EXPECTED, showReport = true, translations 
         const item = documents.find(doc => doc.id === "wz24BenignTrn001");
         const spell = await game.packs.get("dnd5e.spells24").getDocument("phbsplFogCloud00");
         const feature = source(item);
-        feature.system.uses.spent = 1;
+        feature.system.uses.spent = 0;
         const imported = await actor([feature, source(spell)]);
         const feat = imported.items.get(item.id);
-        const activity = imported.items.get(spell.id)?.system.activities.contents[0];
-        assert(feat?.system.uses.spent === 1 && activity, "Preparación incompleta");
-        Hooks.callAll("dnd5e.postUseActivity", activity, {scaling: 0}, {});
-        await until(() => feat.system.uses.spent === 0, "No recuperó el uso al lanzar Conjuración");
-        return "24 documentos, importación de Trasposición Benigna y recuperación de un uso";
+        const activity = feat?.system.activities.get("wz24CnjBeniAct01");
+        const conjuration = imported.items.get(spell.id)?.system.activities.contents[0];
+        assert(feat?.system.uses.spent === 0 && activity && conjuration, "Preparación incompleta");
+        const sheet = feat.sheet;
+        let label;
+        try {
+          await sheet.render({force: true});
+          await until(() => sheet.rendered && sheet.element?.isConnected, "No se abrió la ficha del rasgo");
+          sheet.changeTab("activities", "primary");
+          const activityTitle = () => sheet.element.querySelector(`[data-activity-id="${activity.id}"] .activity-name .title`);
+          await until(() => activityTitle()?.getClientRects().length, "La etiqueta de la actividad no se mostró");
+          label = activityTitle().textContent.trim();
+          assert(label === activity.name, `Etiqueta inesperada en la ficha: ${label}`);
+        } finally {
+          await sheet.close();
+        }
+        const dialog = {configure: false};
+        const message = {create: false};
+        const used = await activity.use({subsequentActions: false}, dialog, message);
+        assert(used && feat.system.uses.spent === 1, "La actividad no consumió exactamente un uso");
+        const spent = feat.system.uses.spent;
+        const onMessage = Hooks.on("createChatMessage", doc => {
+          if (doc.speaker.actor === imported.id) fixtures.messages.push(doc.id);
+        });
+        try {
+          const cast = await conjuration.use({
+            create: false, consume: {spellSlot: false}, concentration: {begin: false}, subsequentActions: false,
+          }, dialog, message);
+          assert(cast, "No se pudo lanzar el conjuro de Conjuración de prueba");
+          await until(() => feat.system.uses.spent === 0 && fixtures.messages.length,
+            "El conjuro no recuperó el uso o faltó el mensaje de recuperación");
+        } finally {
+          Hooks.off("createChatMessage", onMessage);
+        }
+        return {documents: documents.length, label, spent, recovered: feat.system.uses.spent === 0};
       });
 
       await check("spell-advancement", ["dnd5e-spell-advancement", "dnd-players-handbook"], async () => {
@@ -259,6 +289,7 @@ export async function run({expected = EXPECTED, showReport = true, translations 
           () => fixtures.scene?.delete(),
           () => fixtures.actors.length && Actor.implementation.deleteDocuments(fixtures.actors),
           () => fixtures.items.length && Item.implementation.deleteDocuments(fixtures.items),
+          () => fixtures.messages.length && ChatMessage.implementation.deleteDocuments(fixtures.messages),
           () => Promise.all(fixtures.imports.map(doc => doc.delete())),
         ];
         for (const remove of deletions) {

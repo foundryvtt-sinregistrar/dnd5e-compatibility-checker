@@ -247,6 +247,8 @@ def qa_markdown(report, reports):
             cycles = [('Ciclo inicial', qa, '')]
             if clean_cycle := qa.get('cleanReleaseCycle'):
                 cycles.append(('Instalación limpia desde ZIP', clean_cycle, '#ciclo-con-los-siete-zip-publicados'))
+            for candidate in qa.get('candidateCycles', []):
+                cycles.append((candidate['label'], candidate, f'#{candidate["anchor"]}'))
             for label, cycle, anchor in cycles:
                 root_run = cycle['runtime']
                 if (root_run['foundry'], root_run['dnd5e']) != (foundry, dnd5e):

@@ -32,6 +32,7 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.json) |
 | 2026-12-09 | Ciclo inicial | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 | 2026-12-09 | Instalación limpia desde ZIP | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
+| 2026-12-09 | ZIP candidato de Escuelas de Mago | 2 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#zip-candidato-de-escuelas-de-mago) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 
 ## foundryvtt-sinregistrar/dnd5e-2024-cleric-domains
 - **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370

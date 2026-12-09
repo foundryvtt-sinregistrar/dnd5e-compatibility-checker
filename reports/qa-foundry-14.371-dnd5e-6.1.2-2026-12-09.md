@@ -79,3 +79,16 @@ Se aplicó el [parche documentado](../qa/patch_patrol_sheet.py) solo a la depend
 Antes del arranque, cada archivo instalado coincidía byte por byte con su entrada en el ZIP. Tras el ciclo, las diferencias se limitaron a los archivos internos de LevelDB de Dominios y Escuelas. El contenedor limpio quedó detenido con sus datos conservados. El contenedor de desarrollo siguió activo.
 
 Este informe complementa la [auditoría estática de GitHub](foundry-14.371-dnd5e-6.1.2.md). La [macro de QA](../qa/foundry-runtime.mjs) documenta las aserciones exactas de cada caso.
+
+## ZIP candidato de Escuelas de Mago
+
+La instancia limpia de QA ejecutó el ciclo en Foundry 14.371, D&D5e 6.1.2, Babele 2.9.1 y con el cliente en español. Se usaron los ZIP publicados para los otros 14 módulos. El traductor de Escuelas de Mago se construyó con el [commit del módulo](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/commit/437317517db19b7b789842dd3347806b82be97bb), manifiesto 1.14.1 y SHA-256 `fcaae8ca5c8a17ba609ae9340882d26ce98869f4977298c0f7ec69ebd4b6ac4b`.
+
+| Comprobación | Resultado |
+|---|---|
+| Referencia publicada `v1.14.1` | `Use` en la actividad `wz24CnjBeniAct01`. [Evidencia del ciclo automático](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.md) |
+| Etiqueta del ZIP candidato | **Usar** en la pestaña Actividades de la ficha y en el rasgo importado. |
+| Uso del rasgo | La actividad consumió exactamente un uso. |
+| Recuperación | Lanzar un conjuro de Conjuración de nivel 1 devolvió el gasto a cero y generó el mensaje de recuperación. |
+
+El ciclo completo obtuvo **20 aprobados, 0 fallos y 0 bloqueos**. Se retiraron los documentos y el mensaje de prueba. [Auditoría estática](foundry-14.371-dnd5e-6.1.2.md)

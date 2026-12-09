@@ -112,7 +112,7 @@ class ReleaseAuditTests(unittest.TestCase):
                          {('14.371', 'release-6.1.2'), ('14.372', 'release-6.1.2'), ('14.372', 'release-6.1.3')})
 
     def test_links_functional_results_for_the_same_version_pair(self):
-        def record(stem, foundry, dnd5e, follow_ups=None, clean=None):
+        def record(stem, foundry, dnd5e, follow_ups=None, clean=None, candidates=None):
             path = self.reports / f'{stem}.json'
             path.write_text(json.dumps({'runtime': {
                 'foundry': foundry,
@@ -123,7 +123,8 @@ class ReleaseAuditTests(unittest.TestCase):
                     {'id': 'translation', 'status': 'blocked'},
                     {'id': 'cleanup', 'status': 'pass'},
                 ],
-            }, 'followUps': follow_ups or [], 'cleanReleaseCycle': clean}), encoding='utf-8')
+            }, 'followUps': follow_ups or [], 'cleanReleaseCycle': clean,
+                'candidateCycles': candidates or []}), encoding='utf-8')
             path.with_suffix('.md').write_text('# QA', encoding='utf-8')
 
         match = 'qa-foundry-14.371-dnd5e-6.1.2-2026-12-09'
@@ -144,7 +145,12 @@ class ReleaseAuditTests(unittest.TestCase):
             {'runtime': {'foundry': '14.372', 'dnd5e': '6.1.2', 'results': [
                 {'id': 'patrol-edge', 'status': 'fail'},
             ]}},
-        ], clean=clean)
+        ], clean=clean, candidates=[{
+            'label': 'ZIP candidato de Escuelas de Mago', 'anchor': 'zip-candidato-de-escuelas-de-mago',
+            'runtime': {'foundry': '14.371', 'dnd5e': '6.1.2', 'results': [
+                {'id': 'wizard-label', 'status': 'pass'}, {'id': 'cleanup', 'status': 'pass'},
+            ]},
+        }])
         record(other, '14.372', '6.1.2')
         record(mismatch, '14.371', '6.1.3')
         automated = 'qa-foundry-14.371-dnd5e-6.1.2-auto-12345678901234567890'
@@ -159,6 +165,8 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertIn(f'| 2026-12-09 | Ciclo inicial | 2 | 0 | 1 | [Informe]({match}.md) · [JSON]({match}.json) |', rendered)
         self.assertIn(f'| 2026-12-09 | Instalación limpia desde ZIP | 1 | 1 | 0 | '
                       f'[Informe]({match}.md#ciclo-con-los-siete-zip-publicados) · [JSON]({match}.json) |', rendered)
+        self.assertIn(f'| 2026-12-09 | ZIP candidato de Escuelas de Mago | 1 | 0 | 0 | '
+                      f'[Informe]({match}.md#zip-candidato-de-escuelas-de-mago) · [JSON]({match}.json) |', rendered)
         self.assertNotIn(other, rendered)
         self.assertNotIn(mismatch, rendered)
         self.assertIn(f'| 2026-12-09 | QA automatizada | 12 | 0 | 0 | [Informe]({automated}.md)', rendered)
