@@ -29,6 +29,7 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 
 | Fecha del ciclo | Ejecución | Casos aprobados | Fallos | Bloqueados | Evidencia |
 |---|---|---:|---:|---:|---|
+| 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.json) |
 | 2026-12-09 | Ciclo inicial | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 | 2026-12-09 | Instalación limpia desde ZIP | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
