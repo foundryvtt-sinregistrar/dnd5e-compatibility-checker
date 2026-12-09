@@ -1,0 +1,116 @@
+{
+  "foundry": "14.371",
+  "system": {
+    "repo": "foundryvtt/dnd5e",
+    "tag": "release-6.1.2",
+    "sha": "75750bf1b8bd79f8448af40495c8bb5c99f49551"
+  },
+  "modules": [
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-2024-cleric-domains",
+      "id": "dnd5e-2024-cleric-domains",
+      "tag": "v1.14.1",
+      "version": "1.14.1",
+      "sha": "ff7c653b4bebb3a383b56e780596017fe23e4588"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-2024-wizard-schools",
+      "id": "dnd5e-2024-wizard-schools",
+      "tag": "v2.14.2",
+      "version": "2.14.2",
+      "sha": "d37abe382d9a4d005d5871b8bbbba61949afb8d9"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-death-token-effects",
+      "id": "dnd5e-death-token-effects",
+      "tag": "v1.14.7",
+      "version": "1.14.7",
+      "sha": "baca8ccbaf7d7666abe0cb9fee6d405dd85fdd95"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-durability-crafting",
+      "id": "dnd5e-durability-crafting",
+      "tag": "v0.14.0",
+      "version": "0.14.0",
+      "sha": "c672034b0767a7448f24db7beaff167cb000bf65"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/dnd5e-spell-advancement",
+      "id": "dnd5e-spell-advancement",
+      "tag": "v1.14.7",
+      "version": "1.14.7",
+      "sha": "55dded5ad24a0a96098f09facab694a3a1cbb191"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/patrol-intelligence",
+      "id": "patrol-intelligence",
+      "tag": "v0.14.0",
+      "version": "0.14.0",
+      "sha": "2017c07f2cf889bee5130db46f023f861e9c8202"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es",
+      "id": "translate-dnd5e-cleric-domains-2024-es",
+      "tag": "v1.14.2",
+      "version": "1.14.2",
+      "sha": "93352c1f0d5bd8900534c8a8cb22cd063ac19872"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es",
+      "id": "translate-dnd5e-dm-2024-es",
+      "tag": "v1.14.3",
+      "version": "1.14.3",
+      "sha": "c7f35b2bf2c7d71578f700a0e0854b4df77a1b38"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es",
+      "id": "translate-dnd5e-mm-2024-es",
+      "tag": "v1.14.5",
+      "version": "1.14.5",
+      "sha": "98e2d5f39cd526c36ad44dcfb833342091da3982"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es",
+      "id": "translate-dnd5e-phandelver-below-es",
+      "tag": "v1.14.4",
+      "version": "1.14.4",
+      "sha": "2e52cc77657de6ec212c655444b35c2021b33789"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-phb-2024-es",
+      "id": "translate-dnd5e-phb-2024-es",
+      "tag": "v1.14.6",
+      "version": "1.14.6",
+      "sha": "dd472074637fb0da2804425b1fb227050337f7c6"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-sdr2-es",
+      "id": "translate-dnd5e-sdr2-es",
+      "tag": "v1.14.7",
+      "version": "1.14.7",
+      "sha": "d523200184ba7d5f9cbd9078ea769361f711ecc2"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron",
+      "id": "translate-dnd5e-tashas-cauldron",
+      "tag": "v1.14.6",
+      "version": "1.14.6",
+      "sha": "11c9625a7ce83dde12286d98fe0584590d4d44e1"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es",
+      "id": "translate-dnd5e-tomb-annihilation-es",
+      "tag": "v1.14.3",
+      "version": "1.14.3",
+      "sha": "cc970ac45bc119e0c5e5559d0cfc587c9e179228"
+    },
+    {
+      "repo": "foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es",
+      "id": "translate-dnd5e-wizard-schools-2024-es",
+      "tag": "v1.14.1",
+      "version": "1.14.1",
+      "sha": "c5ed46527df23fc5f6cd04dd0a7cc936f6cffc85"
+    }
+  ],
+  "date": "2026-12-09T15:30:33.836038+00:00"
+}
