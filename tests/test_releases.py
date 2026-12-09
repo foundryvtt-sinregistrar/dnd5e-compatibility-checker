@@ -60,7 +60,10 @@ class ReleaseAuditTests(unittest.TestCase):
             return f'sha-{tag}'
 
         self.clone = self.enterContext(patch('check.clone', side_effect=clone))
-        self.enterContext(patch('check.audit', return_value={'status': 'PASS ESTÁTICO', 'findings': []}))
+        def audit(root, *args):
+            return {'id': root.name, 'version': '1.0', 'status': 'PASS ESTÁTICO', 'findings': []}
+
+        self.enterContext(patch('check.audit', side_effect=audit))
         self.enterContext(patch('builtins.print'))
 
     def module_clones(self):
@@ -81,6 +84,9 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertEqual(self.module_clones(), [('owner/a', 'v2')])
         rows = load(Path(outputs['json_report']))['modules']
         self.assertEqual([(row['repo'], row['tag']) for row in rows], [('owner/a', 'v2'), ('owner/b', 'v1')])
+        requests = [load(path) for path in (self.reports / 'qa-requests').glob('*.json')]
+        self.assertEqual(len(requests), 2)
+        self.assertEqual({row['modules'][0]['tag'] for row in requests}, {'v1', 'v2'})
 
     def test_new_core_or_system_and_force_reaudit_all(self):
         run_audit(self.config, self.reports)
@@ -100,6 +106,10 @@ class ReleaseAuditTests(unittest.TestCase):
         self.clone.reset_mock()
         run_audit(self.config, self.reports, force=True)
         self.assertEqual(self.module_clones(), [('owner/a', 'v1'), ('owner/b', 'v1')])
+        requests = [load(path) for path in (self.reports / 'qa-requests').glob('*.json')]
+        self.assertEqual(len(requests), 3)
+        self.assertEqual({(row['foundry'], row['system']['tag']) for row in requests},
+                         {('14.371', 'release-6.1.2'), ('14.372', 'release-6.1.2'), ('14.372', 'release-6.1.3')})
 
     def test_links_functional_results_for_the_same_version_pair(self):
         def record(stem, foundry, dnd5e, follow_ups=None, clean=None):
@@ -137,6 +147,11 @@ class ReleaseAuditTests(unittest.TestCase):
         ], clean=clean)
         record(other, '14.372', '6.1.2')
         record(mismatch, '14.371', '6.1.3')
+        automated = 'qa-foundry-14.371-dnd5e-6.1.2-auto-12345678901234567890'
+        auto_path = self.reports / f'{automated}.json'
+        auto_path.write_text(json.dumps({'date': '2026-12-09T14:00:00Z', 'status': 'complete',
+                                        'counts': {'pass': 12, 'fail': 0, 'blocked': 0}}), encoding='utf-8')
+        auto_path.with_suffix('.md').write_text('# QA automática', encoding='utf-8')
 
         outputs, status = run_audit(self.config, self.reports, force=True)
         self.assertEqual(status, 0)
@@ -146,11 +161,13 @@ class ReleaseAuditTests(unittest.TestCase):
                       f'[Informe]({match}.md#ciclo-con-los-siete-zip-publicados) · [JSON]({match}.json) |', rendered)
         self.assertNotIn(other, rendered)
         self.assertNotIn(mismatch, rendered)
+        self.assertIn(f'| 2026-12-09 | QA automatizada | 12 | 0 | 0 | [Informe]({automated}.md)', rendered)
 
     def test_first_failure_is_reported_once_and_only_pending_module_retries(self):
         self.fail_repos.add('owner/b')
         first, status = run_audit(self.config, self.reports)
         self.assertEqual((first['changed'], first['new_failure'], status), ('true', 'true', 2))
+        self.assertFalse((self.reports / 'qa-requests').exists())
 
         self.clone.reset_mock()
         retry, status = run_audit(self.config, self.reports)

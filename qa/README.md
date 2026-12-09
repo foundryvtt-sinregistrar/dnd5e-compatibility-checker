@@ -39,3 +39,30 @@ python qa/patch_patrol_sheet.py "C:/docker/foundryvtt/foundryvtt-14.371-dev/data
 El parche comprueba la versión y el SHA-256 del archivo distribuido antes de escribir. Registra la hoja bajo `patrol.patrolArea` y la marca como predeterminada. Se puede deshacer con `--revert` aplicado al mismo directorio.
 
 Recarga Foundry y ejecuta la macro con `run({expectSpecificSheet: true})`. El caso de guardado exigirá que Foundry seleccione `PatrolRegionBehaviorConfig`. Si reinstalas Patrol 5.0.12, vuelve a aplicar el parche para repetir la prueba.
+## Ejecución automática
+
+GitHub Actions guarda una solicitud con la build de Foundry, el tag y el commit de D&D5e y los tags y commits de los módulos auditados. Cada combinación queda en `reports/qa-requests/` con una huella estable. El equipo Windows conserva y consume las solicitudes pendientes al volver a estar disponible.
+
+La tarea local arranca un contenedor desechable en `127.0.0.1:33711`. Copia el mundo limpio y las cinco dependencias de QA. Instala D&D5e y los módulos desde sus assets públicos, coteja el SHA-256 cuando GitHub lo proporciona y comprueba los manifiestos contra la auditoría. Edge ejecuta los ocho escenarios de juego y los cuatro de Patrol, incluido el guardado real de la hoja `patrol.patrolArea`. El resto de módulos auditados se instala y se verifica en el registro de paquetes de Foundry.
+
+Cada informe enlaza a su auditoría estática y conserva la solicitud exacta, el detalle de los casos y la procedencia de los ZIP. Una regresión que llegó a ejecutarse queda registrada en esa combinación. Un prerrequisito pendiente se reintenta cada quince minutos y solo se publica de nuevo cuando cambia el bloqueo o termina el ciclo. GitHub Issues sigue disponible mediante ejecución manual del checker.
+
+### Instalación local en Windows
+
+Usa Docker Desktop, Edge, Node.js, Python 3.12 o posterior y una cuenta de Windows con acceso de escritura SSH al repositorio. La tarea corre con esa cuenta mientras su sesión esté iniciada, incluso si está bloqueada. Antes de registrar la tarea, ejecuta `npm ci --prefix qa --ignore-scripts`.
+
+Guarda un JSON local fuera del repositorio y pásalo a `qa/schedule.ps1 -Config`. Sus campos son:
+
+| Campo | Valor |
+|---|---|
+| `templateData` | Carpeta `data` de la instancia dedicada y detenida con la licencia aceptada, el mundo de QA y sus dependencias. |
+| `hostname` | Hostname del contenedor de esa instancia. Se obtiene con `docker inspect --format '{{.Config.Hostname}}' <contenedor>`. |
+| `foundryCache` | Caché local con los ZIP autorizados `foundryvtt-<build>.zip`. |
+| `port` | Puerto libre para QA. La configuración actual utiliza 33711. |
+| `node` | Ruta absoluta a `node.exe`. |
+| `workRoot` | Carpeta privada para archivos transitorios, caché de releases y `worker.log`. |
+| `downloadEnvFile` | Ruta opcional al archivo privado de Docker Compose con `FOUNDRY_USERNAME` y `FOUNDRY_PASSWORD`. Cuando falta el ZIP autorizado se entregan esos dos valores al contenedor descargador mediante un fichero temporal. |
+
+Si una build requiere renovar la aceptación de la licencia, acéptala en la instancia QA dedicada y actualiza la plantilla local antes del siguiente intento. Puedes iniciar un paso del worker con `Start-ScheduledTask -TaskName FoundryQA-Compatibility`.
+
+Para verificar la automatización sin publicar, ejecuta `python qa/run-cycle.py --config <config> --local-reports <copia-de-reports>`. La copia debe incluir las solicitudes y los informes estáticos.

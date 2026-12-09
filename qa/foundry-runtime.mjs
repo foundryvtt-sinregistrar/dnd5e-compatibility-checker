@@ -26,7 +26,7 @@ function source(doc) {
 }
 
 /** Execute this module from a Foundry Script macro in the dedicated QA world. */
-export async function run() {
+export async function run({expected = EXPECTED, showReport = true} = {}) {
   assert(game.user?.isGM && game.world.id === WORLD, `Ejecutar como GM en ${WORLD}`);
 
   const results = [];
@@ -74,7 +74,7 @@ export async function run() {
     return placed;
   }
 
-  const compatible = report.foundry === EXPECTED.foundry && report.dnd5e === EXPECTED.dnd5e;
+  const compatible = report.foundry === expected.foundry && report.dnd5e === expected.dnd5e;
   results.push({id: "environment", status: compatible ? "pass" : "blocked",
     detail: `Foundry ${report.foundry} / D&D5e ${report.dnd5e}`});
 
@@ -216,6 +216,7 @@ export async function run() {
     }
   }
 
+  if (!showReport) return report;
   const {escapeHTML} = foundry.utils;
   const json = JSON.stringify(report, null, 2);
   console.info(`QA_FOUNDRY_REPORT ${JSON.stringify(report)}`);

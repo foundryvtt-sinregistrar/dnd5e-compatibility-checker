@@ -15,7 +15,8 @@ async function until(test, message, timeout = 6000) {
   throw new Error(message);
 }
 
-export async function run({expectSpecificSheet = false} = {}) {
+export async function run({expectSpecificSheet = false, foundryVersion = "14.371", dnd5eVersion = "6.1.2",
+  showReport = true} = {}) {
   assert(game.user?.isGM && game.world.id === WORLD, `Ejecutar como GM en ${WORLD}`);
   const module = game.modules.get("patrol");
   const patrol = module?.API?.patrol;
@@ -60,7 +61,7 @@ export async function run({expectSpecificSheet = false} = {}) {
   }
 
   try {
-    assert(report.foundry === "14.371" && report.dnd5e === "6.1.2" && report.patrol === "5.0.12", "Combinación inesperada");
+    assert(report.foundry === foundryVersion && report.dnd5e === dnd5eVersion && report.patrol === "5.0.12", "Combinación inesperada");
     assert(module.active && patrol && !patrol.stepping && !game.combat?.started, "Patrol debe estar activo, sin bucle de movimiento ni combate");
     const {dataModels, sheetClasses} = CONFIG.RegionBehavior;
     report.registration = {
@@ -92,7 +93,7 @@ export async function run({expectSpecificSheet = false} = {}) {
         const find = field => sheet.element?.querySelector(`[name="system.${field}"]`);
         await until(() => sheet.rendered && find("type") && find("weight"), "No se mostraron los controles del tipo y del peso");
         report.registration.sheetFields = [...sheet.element.querySelectorAll('[name^="system."]')].map(e => e.getAttribute("name"));
-        // The GM enters 73 and submits the actual sheet while the macro waits.
+        // The GM or browser test submits 73 using the actual sheet.
         const persisted = () => game.scenes.get(fixtures.scene.id).regions.get(area.region.id).behaviors.get(area.behavior.id);
         await until(() => persisted().system.weight === 73, "La hoja no guardó el peso 73", 60000);
         assert(persisted().system.whitelist.has(area.token.id), "El guardado perdió la lista de permitidos");
@@ -168,6 +169,7 @@ export async function run({expectSpecificSheet = false} = {}) {
     });
   }
 
+  if (!showReport) return report;
   const json = JSON.stringify(report, null, 2);
   console.info(`QA_PATROL_REGIONS ${JSON.stringify(report)}`);
   await foundry.applications.api.DialogV2.prompt({window: {title: "QA Patrol · regiones"},

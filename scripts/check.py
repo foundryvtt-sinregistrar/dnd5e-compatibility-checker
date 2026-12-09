@@ -4,6 +4,7 @@ import argparse, datetime, json, os, re, subprocess, tempfile, urllib.request
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from qa_requests import queue
 
 API = 'https://api.github.com/'
 FOUNDRY_RELEASES = 'https://foundryvtt.com/releases/'
@@ -228,10 +229,18 @@ def qa_markdown(report, reports):
     for evidence in sorted(reports.glob(f'{prefix}*.json'), reverse=True):
         date = evidence.stem.removeprefix(prefix)
         summary = evidence.with_suffix('.md')
-        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) or not summary.is_file():
+        if not summary.is_file():
             continue
         try:
             qa = load(evidence)
+            if re.fullmatch(r'auto-[0-9a-f]{20}', date):
+                counts = qa['counts']
+                label = 'QA automatizada' if qa['status'] != 'retry' else 'QA automatizada (pendiente de reintento)'
+                rows.append(f'| {qa["date"][:10]} | {label} | {counts["pass"]} | {counts["fail"]} | {counts["blocked"]} | '
+                            f'[Informe]({summary.name}) · [JSON]({evidence.name}) |')
+                continue
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
+                continue
             runtime = qa['runtime']
             if (runtime['foundry'], runtime['dnd5e']) != (foundry, dnd5e):
                 continue
@@ -308,6 +317,8 @@ def run_audit(config, reports, *, force=False):
     outputs = {'changed': 'false', 'report': str(markdown_path), 'json_report': str(report_path),
                'tag': tag, 'foundry': foundry}
     if saved_report and not pending:
+        if queue(saved_report, config['upstream'], reports):
+            outputs['changed'] = 'true'
         print(f'Sin nuevas versiones publicadas para Foundry {foundry} / D&D5e {target}')
         return outputs, 0
 
@@ -358,6 +369,8 @@ def run_audit(config, reports, *, force=False):
     content = markdown(report, reports)
     markdown_path.write_text(content, encoding='utf-8')
     state_path.write_text(json.dumps(target_state)+'\n', encoding='utf-8')
+    if not failed:
+        queue(report, config['upstream'], reports)
     outputs['changed'] = 'true'
     print(content)
     return outputs, 2 if failed else 0

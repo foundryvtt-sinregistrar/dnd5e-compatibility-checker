@@ -20,6 +20,8 @@ El workflow consulta cada seis horas UTC la última versión estable de [Foundry
 
 Los pushes a las ramas de los módulos y los borradores de GitHub Releases quedan fuera del disparador. Las ejecuciones programadas registran los informes en Actions y Git. Los Issues se publican desde la ejecución manual con `publish_issue`.
 
+Cada combinación nueva deja una solicitud de QA funcional. La tarea de Windows la ejecuta con los ZIP publicados en un contenedor local desechable y añade los resultados al informe de compatibilidad. [Instalación y operación del ciclo automático](qa/README.md#ejecución-automática).
+
 ## Alcance y estados
 
 | Estado | Significado |
