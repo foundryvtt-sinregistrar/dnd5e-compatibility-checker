@@ -49,7 +49,9 @@ Las pruebas de traducción requieren las copias autorizadas de Player’s Handbo
 
 El caso de Trasposición Benigna exige que la etiqueta visible en la pestaña Actividades sea «Usar» desde la versión 1.14.2 del traductor de Escuelas de Mago. El caso comprueba el consumo y la recuperación del uso también con las versiones anteriores.
 
-Cada informe enlaza a su auditoría estática y conserva la solicitud exacta, el detalle de los casos y la procedencia de los ZIP. Una regresión que llegó a ejecutarse queda registrada en esa combinación. Un prerrequisito pendiente se reintenta cada quince minutos y solo se publica de nuevo cuando cambia el bloqueo o termina el ciclo. GitHub Issues sigue disponible mediante ejecución manual del checker.
+Cada informe enlaza a su auditoría estática y conserva la solicitud exacta, el detalle de los casos y la procedencia de los ZIP. Un prerrequisito pendiente se reintenta cada quince minutos y solo se publica de nuevo cuando cambia el bloqueo o termina el ciclo.
+
+Al publicarse en `main` una ejecución completada con algún fallo en juego, GitHub abre un Issue por huella de QA y lo enlaza al informe en ambos sentidos. La repetición conserva el mismo Issue aunque esté cerrado. Los bloqueos y fallos de instalación o limpieza quedan registrados en el informe. El workflow **Avisos de regresión funcional de QA** permite repetir manualmente la publicación.
 
 ### Instalación local en Windows
 

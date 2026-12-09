@@ -18,7 +18,7 @@ El workflow consulta cada seis horas UTC la última versión estable de [Foundry
 | Nuevo tag publicado de un módulo | Solo ese módulo. Se incluyen las versiones preliminares publicadas y se identifican en el informe. |
 | Mismos tags y versiones | Consulta de metadatos. La auditoría y la creación de artefactos se omiten, salvo si quedan módulos pendientes de reintento. |
 
-Los pushes a las ramas de los módulos y los borradores de GitHub Releases quedan fuera del disparador. Las ejecuciones programadas registran los informes en Actions y Git. Los Issues se publican desde la ejecución manual con `publish_issue`.
+Los pushes a las ramas de los módulos y los borradores de GitHub Releases quedan fuera del disparador. Las ejecuciones programadas registran los informes en Actions y Git. Los Issues de auditoría estática se publican desde la ejecución manual con `publish_issue`. Un fallo funcional en un ciclo de QA completado abre un único Issue enlazado desde su informe.
 
 Cada combinación nueva deja una solicitud de QA funcional. La tarea de Windows la ejecuta con los ZIP publicados en un contenedor local desechable y añade los resultados al informe de compatibilidad. [Instalación y operación del ciclo automático](qa/README.md#ejecución-automática).
 

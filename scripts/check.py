@@ -9,10 +9,14 @@ from qa_requests import queue
 API = 'https://api.github.com/'
 FOUNDRY_RELEASES = 'https://foundryvtt.com/releases/'
 
-def api(path):
+def api(path, *, payload=None):
     headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'dnd5e-compatibility-checker'}
     if os.environ.get('GH_TOKEN'): headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
-    with urllib.request.urlopen(urllib.request.Request(API + path, headers=headers), timeout=60) as response:
+    data = None
+    if payload is not None:
+        headers['Content-Type'] = 'application/json'
+        data = json.dumps(payload).encode('utf-8')
+    with urllib.request.urlopen(urllib.request.Request(API + path, data=data, headers=headers), timeout=60) as response:
         return json.load(response)
 
 def pages(path):
