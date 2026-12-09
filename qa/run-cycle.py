@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -111,7 +112,7 @@ def release_zip(cache, row, package_id):
             partial.replace(archive)
         finally:
             partial.unlink(missing_ok=True)
-    except URLError as error:
+    except (URLError, HTTPException, ConnectionError, TimeoutError) as error:
         raise Retry(f'No se pudo descargar la release pública de {package_id} ({tag}).') from error
     evidence = {'url': url, 'sha256': digest, 'publishedDigest': published}
     save(record, evidence)
