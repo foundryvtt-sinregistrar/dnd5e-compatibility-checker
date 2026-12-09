@@ -81,6 +81,52 @@
           {"id": "edge-movement", "status": "pass", "detail": {"from": {"x": 900, "y": 200}, "steps": 16, "to": {"x": 900, "y": 200}, "corners": 4}},
           {"id": "cleanup", "status": "pass", "detail": "Pausa restaurada y escena, regiones, tokens y actor eliminados"}
         ]
+      },
+      "recheckAfterPatch": {
+        "patch": {
+          "path": "qa/patch_patrol_sheet.py",
+          "version": "5.0.12",
+          "scope": "local-qa-installation",
+          "originalIndexSha256": "2642285b0d1268f72d394c6c939c52ae01f5c3fb970aa2c2490206e46d20140a",
+          "patchedIndexSha256": "e22a71c58371d50200c4e71d7750f0e01503f9b744240b3aa480aeea802ad4c2",
+          "registeredSheetType": "patrol.patrolArea",
+          "makeDefault": true
+        },
+        "runner": {
+          "path": "qa/patrol-regions.mjs",
+          "sha256": "7d9fd556ab8247e8dbec75761aded39e58ab296c8f3aef35e34c3f17f0e2cee6"
+        },
+        "startup": {
+          "reloadAt": "2026-12-09T14:21:17.999Z",
+          "checkedWarning": "PatrolRegionBehaviorConfig",
+          "matchingWarnings": []
+        },
+        "runtime": {
+          "date": "2026-12-09T14:21:35.401Z",
+          "world": "qa-compat-14371-612",
+          "foundry": "14.371",
+          "dnd5e": "6.1.2",
+          "patrol": "5.0.12",
+          "patrolIntelligence": "0.14.0",
+          "registration": {
+            "bareModel": false,
+            "defaultSheetId": "patrol.PatrolRegionBehaviorConfig",
+            "qualifiedModel": true,
+            "qualifiedSheetIds": ["core.RegionBehaviorConfig", "patrol.PatrolRegionBehaviorConfig"],
+            "selectedSheet": "PatrolRegionBehaviorConfig",
+            "sheetFields": [
+              "system.type", "system.backAndForth", "system.whitelist", "system.blacklist",
+              "system.weight", "system.doorBehavior", "system.leaveDoorOpen", "system.darkness.min", "system.darkness.max"
+            ]
+          },
+          "results": [
+            {"id": "registered-model-and-sheet", "status": "pass", "detail": {"sheet": "PatrolRegionBehaviorConfig", "type": "patrol.patrolArea", "weight": 73}},
+            {"id": "region-filters", "status": "pass", "detail": "Listas de permitidos y excluidos, deshabilitación y reactivación aplicadas"},
+            {"id": "area-movement", "status": "pass", "detail": {"from": {"x": 300, "y": 300}, "steps": 3, "to": {"x": 500, "y": 400}}},
+            {"id": "edge-movement", "status": "pass", "detail": {"from": {"x": 900, "y": 200}, "steps": 16, "to": {"x": 900, "y": 200}, "corners": 4}},
+            {"id": "cleanup", "status": "pass", "detail": "Pausa restaurada y escena, regiones, tokens y actor eliminados"}
+          ]
+        }
       }
     }
   ],

@@ -21,7 +21,7 @@ Los casos con Player’s Handbook usaron la copia autorizada del entorno. El res
 
 El 9 de diciembre a las 15:13 CET, los **cuatro casos de regiones** pasaron en el mismo mundo con Patrol 5.0.12 y Patrol Intelligence 0.14.0. La limpieza y la restauración de la pausa también pasaron. [Resultados y procedencia en JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json)
 
-Al recargar Foundry se reprodujo el aviso. El código instalado de Patrol registra el modelo como `patrol.patrolArea` y solicita su hoja específica con `types: ["patrolArea"]`. Foundry solo tenía el modelo cualificado y rechazó ese registro de hoja. En ejecución, la hoja disponible fue `core.RegionBehaviorConfig`. Esta hoja genérica mostró los controles de Patrol a partir del modelo y guardó los cambios desde la interfaz. [Documentación de registro de hojas de Foundry 14](https://foundryvtt.com/api/v14/modules/foundry.applications.sheets.html#registration)
+Antes de aplicar la corrección, el aviso se reprodujo al recargar Foundry. Patrol registraba el modelo como `patrol.patrolArea` y solicitaba su hoja específica con `types: ["patrolArea"]`. Foundry solo tenía el modelo cualificado y rechazaba ese registro de hoja. La hoja disponible era `core.RegionBehaviorConfig`. Esta hoja genérica mostró los controles de Patrol a partir del modelo y guardó los cambios desde la interfaz. [Documentación de registro de hojas de Foundry 14](https://foundryvtt.com/api/v14/modules/foundry.applications.sheets.html#registration)
 
 | Caso | Resultado observado |
 | --- | --- |
@@ -31,6 +31,19 @@ Al recargar Foundry se reprodujo el aviso. El código instalado de Patrol regist
 | Modo de borde | El token recorrió los cuatro vértices en 16 pasos y volvió a su posición inicial. |
 
 La comprobación cubrió regiones rectangulares en cuadrícula, sin combate, muros ni puertas. El primer intento de automatizar la entrada del peso mediante el campo numérico no guardó el cambio. La repetición con el control deslizante confirmó el valor antes de enviar el formulario y verificó su persistencia. [Guion reproducible de regiones](../qa/patrol-regions.mjs)
+
+### Verificación de la corrección
+
+En la repetición de las 15:21 CET se probó un [parche reversible para la copia de Patrol 5.0.12 instalada en QA](../qa/patch_patrol_sheet.py). El registro usa la misma clave `patrol.patrolArea` que el modelo y declara la hoja específica como predeterminada. Tras recargar, el aviso de subtipo desconocido dejó de aparecer y el cliente seleccionó `patrol.PatrolRegionBehaviorConfig`.
+
+| Caso repetido | Resultado con el parche |
+| --- | --- |
+| Hoja y persistencia | Se abrió `PatrolRegionBehaviorConfig`. Guardó el peso 73 y conservó la lista de permitidos. |
+| Filtros | Se respetaron las listas de permitidos y excluidos, la deshabilitación y la reactivación. |
+| Modo de área | El token completó los 3 pasos calculados dentro de la región. |
+| Modo de borde | El token completó los 16 pasos, pasó por los cuatro vértices y volvió al origen. |
+
+También se restauró la pausa y se eliminaron la escena, las regiones, los tokens y el actor temporales. El JSON conserva el antes y el después, incluido el SHA-256 del archivo corregido. El resumen combinado cuenta cada caso funcional una vez. [Evidencia en JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json)
 
 ## Procedencia de los paquetes
 

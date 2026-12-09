@@ -1,5 +1,6 @@
 const WORLD = "qa-compat-14371-612";
 const BEHAVIOR = "patrol.patrolArea";
+const SPECIFIC_SHEET = "patrol.PatrolRegionBehaviorConfig";
 const SIZE = 100;
 
 function assert(condition, message) {
@@ -14,7 +15,7 @@ async function until(test, message, timeout = 6000) {
   throw new Error(message);
 }
 
-export async function run() {
+export async function run({expectSpecificSheet = false} = {}) {
   assert(game.user?.isGM && game.world.id === WORLD, `Ejecutar como GM en ${WORLD}`);
   const module = game.modules.get("patrol");
   const patrol = module?.API?.patrol;
@@ -66,6 +67,7 @@ export async function run() {
       qualifiedModel: Object.hasOwn(dataModels, BEHAVIOR),
       bareModel: Object.hasOwn(dataModels, "patrolArea"),
       qualifiedSheetIds: Object.keys(sheetClasses[BEHAVIOR] ?? {}),
+      defaultSheetId: foundry.applications.apps.DocumentSheetConfig.getSheetClassesForSubType("RegionBehavior", BEHAVIOR).defaultClass,
     };
     assert(report.registration.qualifiedModel, "No está registrado el modelo patrol.patrolArea");
 
@@ -81,6 +83,10 @@ export async function run() {
       const sheet = area.behavior.sheet;
       assert(sheet, "Foundry no asignó una hoja al comportamiento");
       report.registration.selectedSheet = sheet.constructor.name;
+      if (expectSpecificSheet) {
+        assert(report.registration.qualifiedSheetIds.includes(SPECIFIC_SHEET), "Falta el registro cualificado de la hoja de Patrol");
+        assert(sheet.constructor.name === "PatrolRegionBehaviorConfig", "Foundry no seleccionó la hoja específica de Patrol");
+      }
       try {
         await sheet.render({force: true});
         const find = field => sheet.element?.querySelector(`[name="system.${field}"]`);

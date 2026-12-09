@@ -25,3 +25,15 @@ await (await import("/qa-reports/compatibility-cycle/patrol-regions.mjs")).run()
 ```
 
 Cuando se abra la hoja de la región, sube el control **Weight** a **73** y pulsa **Actualizar comportamiento de región**. El guion comprueba el guardado, los filtros de región y el recorrido completo en los modos de área y borde. Al terminar restaura el estado de pausa y elimina la escena, las regiones, los tokens y el actor de prueba.
+
+### Corrección local para Patrol 5.0.12
+
+Ejecuta el [parche](patch_patrol_sheet.py) sobre el directorio de Patrol instalado en QA.
+
+```powershell
+python qa/patch_patrol_sheet.py "C:/docker/foundryvtt/foundryvtt-14.371-dev/data/Data/modules/patrol"
+```
+
+El parche comprueba la versión y el SHA-256 del archivo distribuido antes de escribir. Registra la hoja bajo `patrol.patrolArea` y la marca como predeterminada. Se puede deshacer con `--revert` aplicado al mismo directorio.
+
+Recarga Foundry y ejecuta la macro con `run({expectSpecificSheet: true})`. El caso de guardado exigirá que Foundry seleccione `PatrolRegionBehaviorConfig`. Si reinstalas Patrol 5.0.12, vuelve a aplicar el parche para repetir la prueba.
