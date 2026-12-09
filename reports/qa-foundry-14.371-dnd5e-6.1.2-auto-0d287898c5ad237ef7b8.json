@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T15:08:03.339478+00:00",
+  "date": "2026-12-09T21:05:52.719305+00:00",
   "request": {
     "foundry": "14.371",
     "system": {
@@ -213,7 +213,12 @@
     "lib-wrapper": "1.13.5.1",
     "dnd-players-handbook": "3.0.0",
     "patrol": "5.0.12",
-    "foundryvtt-es": "14.370.1"
+    "foundryvtt-es": "14.370.1",
+    "dnd-dungeon-masters-guide": "3.0.0",
+    "dnd-monster-manual": "1.4.0",
+    "dnd-phandelver-below": "3.1.0",
+    "dnd-tashas-cauldron": "4.0.0",
+    "dnd-tomb-annihilation": "2.0.0"
   },
   "cases": [
     {
@@ -257,6 +262,109 @@
       "detail": "Proyectil mágico traducido en el compendio y en la ficha"
     },
     {
+      "id": "translate-dnd5e-cleric-domains-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd5e-2024-cleric-domains.classes24",
+        "id": "cl24WrathStorm01",
+        "original": "Wrath of the Storm",
+        "name": "Ira de la Tormenta",
+        "activity": "Ira de la Tormenta",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-wizard-schools-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd5e-2024-wizard-schools.classes24",
+        "id": "wz24BenignTrn001",
+        "original": "Benign Transposition",
+        "name": "Trasposición Benigna",
+        "activity": "Use",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-dm-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-dungeon-masters-guide.tables",
+        "id": "dmgAdventureClim",
+        "original": "Adventure Climax",
+        "name": "Clímax para aventuras",
+        "roll": {
+          "total": 1,
+          "resultId": "Lei7pLDJJa4lvIom",
+          "translated": true
+        },
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-mm-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-monster-manual.actors",
+        "id": "mmAdultBlackDrag",
+        "original": "Adult Black Dragon",
+        "name": "Dragón negro adulto",
+        "attack": "Aliento ácido",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-phandelver-below-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-phandelver-below.pbso-bestiary",
+        "id": "7EmUVycEASn7SFL0",
+        "original": "Violet Fungus",
+        "name": "Hongo violeta",
+        "attack": "Toque putrefacto",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-phb-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-players-handbook.spells",
+        "id": "phbsplAlarm00000",
+        "original": "Alarm",
+        "name": "Alarma",
+        "activity": "Lanzar sobre un área",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-tashas-cauldron",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-tashas-cauldron.tcoe-magic-items",
+        "id": "tcoeArcgrimp1000",
+        "original": "Arcane Grimoire +1",
+        "name": "Grimorio arcano +1",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-tomb-annihilation-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-tomb-annihilation.tables",
+        "id": "dmgRanEncDeadExp",
+        "original": "Dead Explorers",
+        "name": "Exploradores muertos",
+        "roll": {
+          "total": 1,
+          "resultId": "JMde8tQuLzKkkRyE",
+          "translated": true
+        },
+        "sheet": true
+      }
+    },
+    {
       "id": "registered-model-and-sheet",
       "status": "pass",
       "detail": {
@@ -280,7 +388,7 @@
         },
         "to": {
           "x": 300,
-          "y": 400
+          "y": 200
         },
         "steps": 1
       }
@@ -313,7 +421,7 @@
     "publishedDigest": "sha256:fd92fd8a4a74faf8ced20e0e419be056d8f73c96463a242c2db7ad1257ce8348"
   },
   "runtime": {
-    "date": "2026-12-09T15:08:29.778Z",
+    "date": "2026-12-09T21:06:42.364Z",
     "world": "qa-compat-14371-612",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
@@ -361,6 +469,58 @@
       },
       "translate-dnd5e-sdr2-es": {
         "version": "1.14.7",
+        "active": true
+      },
+      "translate-dnd5e-cleric-domains-2024-es": {
+        "version": "1.14.2",
+        "active": true
+      },
+      "translate-dnd5e-wizard-schools-2024-es": {
+        "version": "1.14.1",
+        "active": true
+      },
+      "translate-dnd5e-dm-2024-es": {
+        "version": "1.14.3",
+        "active": true
+      },
+      "dnd-dungeon-masters-guide": {
+        "version": "3.0.0",
+        "active": true
+      },
+      "translate-dnd5e-mm-2024-es": {
+        "version": "1.14.5",
+        "active": true
+      },
+      "dnd-monster-manual": {
+        "version": "1.4.0",
+        "active": true
+      },
+      "translate-dnd5e-phandelver-below-es": {
+        "version": "1.14.4",
+        "active": true
+      },
+      "dnd-phandelver-below": {
+        "version": "3.1.0",
+        "active": true
+      },
+      "translate-dnd5e-phb-2024-es": {
+        "version": "1.14.6",
+        "active": true
+      },
+      "translate-dnd5e-tashas-cauldron": {
+        "version": "1.14.6",
+        "active": true
+      },
+      "dnd-tashas-cauldron": {
+        "version": "4.0.0",
+        "active": true
+      },
+      "translate-dnd5e-tomb-annihilation-es": {
+        "version": "1.14.3",
+        "active": true
+      },
+      "dnd-tomb-annihilation": {
+        "version": "2.0.0",
         "active": true
       }
     },
@@ -411,6 +571,109 @@
         "detail": "Proyectil mágico traducido en el compendio y en la ficha"
       },
       {
+        "id": "translate-dnd5e-cleric-domains-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd5e-2024-cleric-domains.classes24",
+          "id": "cl24WrathStorm01",
+          "original": "Wrath of the Storm",
+          "name": "Ira de la Tormenta",
+          "activity": "Ira de la Tormenta",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-wizard-schools-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd5e-2024-wizard-schools.classes24",
+          "id": "wz24BenignTrn001",
+          "original": "Benign Transposition",
+          "name": "Trasposición Benigna",
+          "activity": "Use",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-dm-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-dungeon-masters-guide.tables",
+          "id": "dmgAdventureClim",
+          "original": "Adventure Climax",
+          "name": "Clímax para aventuras",
+          "roll": {
+            "total": 1,
+            "resultId": "Lei7pLDJJa4lvIom",
+            "translated": true
+          },
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-mm-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-monster-manual.actors",
+          "id": "mmAdultBlackDrag",
+          "original": "Adult Black Dragon",
+          "name": "Dragón negro adulto",
+          "attack": "Aliento ácido",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-phandelver-below-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-phandelver-below.pbso-bestiary",
+          "id": "7EmUVycEASn7SFL0",
+          "original": "Violet Fungus",
+          "name": "Hongo violeta",
+          "attack": "Toque putrefacto",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-phb-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-players-handbook.spells",
+          "id": "phbsplAlarm00000",
+          "original": "Alarm",
+          "name": "Alarma",
+          "activity": "Lanzar sobre un área",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-tashas-cauldron",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-tashas-cauldron.tcoe-magic-items",
+          "id": "tcoeArcgrimp1000",
+          "original": "Arcane Grimoire +1",
+          "name": "Grimorio arcano +1",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-tomb-annihilation-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-tomb-annihilation.tables",
+          "id": "dmgRanEncDeadExp",
+          "original": "Dead Explorers",
+          "name": "Exploradores muertos",
+          "roll": {
+            "total": 1,
+            "resultId": "JMde8tQuLzKkkRyE",
+            "translated": true
+          },
+          "sheet": true
+        }
+      },
+      {
         "id": "cleanup",
         "status": "pass",
         "detail": "Eliminación de la escena y documentos temporales"
@@ -418,7 +681,7 @@
     ]
   },
   "patrol": {
-    "date": "2026-12-09T15:08:36.074Z",
+    "date": "2026-12-09T21:07:17.244Z",
     "world": "qa-compat-14371-612",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
@@ -470,7 +733,7 @@
           },
           "to": {
             "x": 300,
-            "y": 400
+            "y": 200
           },
           "steps": 1
         }
@@ -499,7 +762,7 @@
     ]
   },
   "counts": {
-    "pass": 12,
+    "pass": 20,
     "fail": 0,
     "blocked": 0
   }

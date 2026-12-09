@@ -1,9 +1,10 @@
-import {writeFile} from "node:fs/promises";
+import {readFile, writeFile} from "node:fs/promises";
 import {chromium} from "playwright-core";
 
 const [origin, foundryVersion, dnd5eVersion, output] = process.argv.slice(2);
 const world = "qa-compat-14371-612";
 const scripts = "/qa-reports/compatibility-cycle";
+const translations = JSON.parse(await readFile(new URL("./translation-cases.json", import.meta.url), "utf8"));
 const browser = await chromium.launch({
   channel: "msedge",
   args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
@@ -27,6 +28,25 @@ try {
     await page.waitForFunction(id => window.game?.ready && game.user?.isGM && game.world?.id === id, world,
       {timeout: 120000});
 
+    phase = "activar los módulos de traducción y sus compendios";
+    const changed = await page.evaluate(async cases => {
+      const current = game.settings.get("core", "moduleConfiguration");
+      const next = {...current};
+      for (const {module, pack} of cases) {
+        const source = pack.split(".")[0];
+        if (game.modules.has(source)) next[source] = true;
+        if (game.modules.has(module)) next[module] = Boolean(next[source] && game.modules.has(source));
+      }
+      if (foundry.utils.isEmpty(foundry.utils.diffObject(current, next))) return false;
+      await game.settings.set("core", "moduleConfiguration", next);
+      return true;
+    }, translations);
+    if (changed) {
+      await page.reload();
+      await page.waitForFunction(id => window.game?.ready && game.user?.isGM && game.world?.id === id, world,
+        {timeout: 120000});
+    }
+
     phase = "idioma y lienzo";
     if (await page.evaluate(() => game.i18n.lang !== "es")) {
       await page.evaluate(() => game.settings.set("core", "language", "es"));
@@ -41,10 +61,10 @@ try {
     phase = "escenarios funcionales";
     const installed = await page.evaluate(() => Object.fromEntries(Array.from(game.modules.values(), mod =>
       [mod.id, {version: mod.version, active: mod.active}])));
-    const runtime = await page.evaluate(async ({scripts, foundryVersion, dnd5eVersion}) =>
+    const runtime = await page.evaluate(async ({scripts, foundryVersion, dnd5eVersion, translations}) =>
       (await import(`${scripts}/foundry-runtime.mjs`)).run({
-        expected: {foundry: foundryVersion, dnd5e: dnd5eVersion}, showReport: false,
-      }), {scripts, foundryVersion, dnd5eVersion});
+        expected: {foundry: foundryVersion, dnd5e: dnd5eVersion}, showReport: false, translations,
+      }), {scripts, foundryVersion, dnd5eVersion, translations});
 
     phase = "regiones de Patrol";
     await page.evaluate(async options => {

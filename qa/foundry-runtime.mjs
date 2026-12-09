@@ -26,19 +26,20 @@ function source(doc) {
 }
 
 /** Execute this module from a Foundry Script macro in the dedicated QA world. */
-export async function run({expected = EXPECTED, showReport = true} = {}) {
+export async function run({expected = EXPECTED, showReport = true, translations = []} = {}) {
   assert(game.user?.isGM && game.world.id === WORLD, `Ejecutar como GM en ${WORLD}`);
 
   const results = [];
+  const moduleIds = new Set([...MODULES, ...translations.flatMap(({module, pack}) => [module, pack.split(".")[0]])]);
   const report = {
     date: new Date().toISOString(), world: game.world.id, foundry: `${game.release.generation}.${game.release.build}`,
     dnd5e: game.system.version, language: game.i18n.lang,
-    modules: Object.fromEntries(MODULES.map(id => {
+    modules: Object.fromEntries(Array.from(moduleIds, id => {
       const module = game.modules.get(id);
       return [id, {version: module?.version ?? null, active: Boolean(module?.active)}];
     })), results,
   };
-  const fixtures = {actors: [], items: [], scene: null};
+  const fixtures = {actors: [], items: [], imports: [], scene: null};
   const runId = foundry.utils.randomID();
 
   async function check(id, requirements, task) {
@@ -199,6 +200,58 @@ export async function run({expected = EXPECTED, showReport = true} = {}) {
         assert(imported.items.get(spell.id)?.name === "Proyectil mágico", "La ficha perdió el nombre traducido");
         return "Proyectil mágico traducido en el compendio y en la ficha";
       });
+
+      for (const fixture of translations) {
+        await check(fixture.module, ["babele", fixture.module, fixture.pack.split(".")[0]], async () => {
+          assert(/^es(?:-|$)/i.test(report.language), "El cliente de QA debe estar en español");
+          const pack = game.packs.get(fixture.pack);
+          assert(pack && globalThis.Babele.get().isTranslated(pack.collection), `Compendio sin traducir: ${fixture.pack}`);
+          const indexed = (await pack.getIndex()).get(fixture.id);
+          const doc = await pack.getDocument(fixture.id);
+          assert(indexed?.name === fixture.name && doc?.name === fixture.name,
+            `Se esperaba «${fixture.name}». Índice: ${indexed?.name}. Documento: ${doc?.name}.`);
+          const originalName = doc.flags.babele?.originalName;
+          assert(originalName && originalName !== doc.name, "Babele no conserva un nombre original distinto");
+
+          const collection = game.collections.get(pack.documentName);
+          const imported = await collection.importFromCompendium(pack, doc.id);
+          fixtures.imports.push(imported);
+          assert(collection.get(imported.id)?.name === fixture.name && imported._stats.compendiumSource === doc.uuid,
+            "La importación perdió la traducción o el origen");
+
+          const detail = {pack: pack.collection, id: doc.id, original: originalName, name: imported.name};
+          if (fixture.activity) {
+            const activity = imported.system.activities?.get(fixture.activity.id);
+            assert(activity && (!fixture.activity.name || activity.name === fixture.activity.name),
+              `Actividad ausente o sin traducir: ${activity?.name}`);
+            detail.activity = activity.name;
+          }
+          if (fixture.item) {
+            const item = imported.items.get(fixture.item.id);
+            assert(item?.name === fixture.item.name && item.system.activities?.size,
+              `Ataque ausente o sin traducir: ${item?.name}`);
+            detail.attack = item.name;
+          }
+          if (fixture.tableResult) {
+            const row = imported.results.get(fixture.tableResult.id);
+            assert(row, "La tabla importada perdió el resultado de prueba");
+            const roll = Roll.defaultImplementation.create(String(row.range[0]));
+            const draw = await imported.roll({roll, recursive: false});
+            const result = draw.results.find(entry => entry.id === row.id);
+            assert(result?.description?.includes(fixture.tableResult.text), "La tirada no devolvió el resultado traducido");
+            detail.roll = {total: draw.roll.total, resultId: result.id, translated: true};
+          }
+          const sheet = imported.sheet;
+          try {
+            await sheet.render({force: true});
+            await until(() => sheet.rendered && sheet.element?.isConnected, "No se abrió la ficha importada");
+            detail.sheet = true;
+          } finally {
+            await sheet.close();
+          }
+          return detail;
+        });
+      }
     } finally {
       await check("cleanup", [], async () => {
         const failures = [];
@@ -206,6 +259,7 @@ export async function run({expected = EXPECTED, showReport = true} = {}) {
           () => fixtures.scene?.delete(),
           () => fixtures.actors.length && Actor.implementation.deleteDocuments(fixtures.actors),
           () => fixtures.items.length && Item.implementation.deleteDocuments(fixtures.items),
+          () => Promise.all(fixtures.imports.map(doc => doc.delete())),
         ];
         for (const remove of deletions) {
           try { await remove(); } catch (error) { failures.push(error.message); }

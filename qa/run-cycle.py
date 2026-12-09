@@ -26,10 +26,15 @@ from qa_requests import fingerprint
 
 WORLD = 'qa-compat-14371-612'
 DEPENDENCIES = ('babele', 'lib-wrapper', 'dnd-players-handbook', 'patrol', 'foundryvtt-es')
+TRANSLATION_SOURCES = {
+    case['module']: case['pack'].split('.')[0] for case in load(ROOT / 'qa/translation-cases.json')
+}
 SCENARIOS = {
     'dnd5e-2024-cleric-domains', 'dnd5e-2024-wizard-schools', 'dnd5e-death-token-effects',
     'dnd5e-durability-crafting', 'dnd5e-spell-advancement', 'patrol-intelligence', 'translate-dnd5e-sdr2-es',
+    *TRANSLATION_SOURCES,
 }
+LICENSED_SOURCES = sorted(set(TRANSLATION_SOURCES.values()) - set(DEPENDENCIES) - SCENARIOS)
 ORIGIN = 'git@github-foundryvtt:foundryvtt-sinregistrar/dnd5e-compatibility-checker.git'
 OWNER = 'foundryvtt-sinregistrar/'
 
@@ -213,8 +218,11 @@ def run_suite(request, config, work, evidence):
     options.update(world=WORLD, upnp=False, language='es.foundryvtt-es', telemetry=False, noBackups=True)
     save(options_path, options)
     shutil.copytree(template / 'Data/worlds' / WORLD, data / 'Data/worlds' / WORLD)
-    for package_id in DEPENDENCIES:
+    for package_id in (*DEPENDENCIES, *LICENSED_SOURCES):
         source = template / 'Data/modules' / package_id
+        if package_id in LICENSED_SOURCES and not (source / 'module.json').is_file():
+            evidence['status'] = 'retry'
+            continue
         evidence['dependencies'][package_id] = load(source / 'module.json')['version']
         shutil.copytree(source, data / 'Data/modules' / package_id)
     evidence['patrolBundleSha256'] = sha256(data / 'Data/modules/patrol/index.js')
@@ -276,7 +284,8 @@ def run_suite(request, config, work, evidence):
                 continue
             module = browser['installed'].get(package_id, {})
             valid = module.get('version') == row['version']
-            if package_id in SCENARIOS:
+            source = TRANSLATION_SOURCES.get(package_id)
+            if package_id in SCENARIOS and (not source or source in evidence['dependencies'] or source in evidence['assets']):
                 valid = valid and module.get('active')
             evidence['assets'][package_id]['loaded'] = bool(valid)
             if not valid:
@@ -310,8 +319,8 @@ def render(evidence, static_name):
         detail = detail.replace('|', r'\|').replace('\n', ' ')
         rows.append(f'| {case["id"]} | {case["status"]} | {detail} |')
     rows += ['', '## Versiones y ZIP', '',
-             'Los siete módulos del ciclo tienen pruebas de juego. En las demás releases se valida el ZIP '
-             'y que Foundry reconozca su manifiesto.', '',
+             'La cobertura «Escenarios» indica que el ciclo incluye una prueba en juego para el módulo. '
+             'La columna de SHA-256 identifica cada ZIP instalado.', '',
              '| Módulo | Versión | Cobertura | SHA-256 |', '|---|---|---|---|']
     for row in request['modules']:
         package_id = row['id']

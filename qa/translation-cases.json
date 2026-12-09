@@ -1,0 +1,57 @@
+[
+  {
+    "module": "translate-dnd5e-cleric-domains-2024-es",
+    "pack": "dnd5e-2024-cleric-domains.classes24",
+    "id": "cl24WrathStorm01",
+    "name": "Ira de la Tormenta",
+    "activity": {"id": "cl24WrathAct0001", "name": "Ira de la Tormenta"}
+  },
+  {
+    "module": "translate-dnd5e-wizard-schools-2024-es",
+    "pack": "dnd5e-2024-wizard-schools.classes24",
+    "id": "wz24BenignTrn001",
+    "name": "Trasposición Benigna",
+    "activity": {"id": "wz24CnjBeniAct01"}
+  },
+  {
+    "module": "translate-dnd5e-dm-2024-es",
+    "pack": "dnd-dungeon-masters-guide.tables",
+    "id": "dmgAdventureClim",
+    "name": "Clímax para aventuras",
+    "tableResult": {"id": "Lei7pLDJJa4lvIom", "text": "Los aventureros se enfrentan a un villano"}
+  },
+  {
+    "module": "translate-dnd5e-mm-2024-es",
+    "pack": "dnd-monster-manual.actors",
+    "id": "mmAdultBlackDrag",
+    "name": "Dragón negro adulto",
+    "item": {"id": "mmAcidBreath0000", "name": "Aliento ácido"}
+  },
+  {
+    "module": "translate-dnd5e-phandelver-below-es",
+    "pack": "dnd-phandelver-below.pbso-bestiary",
+    "id": "7EmUVycEASn7SFL0",
+    "name": "Hongo violeta",
+    "item": {"id": "OEx9iy4HDipiYsPt", "name": "Toque putrefacto"}
+  },
+  {
+    "module": "translate-dnd5e-phb-2024-es",
+    "pack": "dnd-players-handbook.spells",
+    "id": "phbsplAlarm00000",
+    "name": "Alarma",
+    "activity": {"id": "dnd5eactivity000", "name": "Lanzar sobre un área"}
+  },
+  {
+    "module": "translate-dnd5e-tashas-cauldron",
+    "pack": "dnd-tashas-cauldron.tcoe-magic-items",
+    "id": "tcoeArcgrimp1000",
+    "name": "Grimorio arcano +1"
+  },
+  {
+    "module": "translate-dnd5e-tomb-annihilation-es",
+    "pack": "dnd-tomb-annihilation.tables",
+    "id": "dmgRanEncDeadExp",
+    "name": "Exploradores muertos",
+    "tableResult": {"id": "JMde8tQuLzKkkRyE", "text": "El cadáver hinchado de un mediano"}
+  }
+]

@@ -43,7 +43,9 @@ Recarga Foundry y ejecuta la macro con `run({expectSpecificSheet: true})`. El ca
 
 GitHub Actions guarda una solicitud con la build de Foundry, el tag y el commit de D&D5e y los tags y commits de los módulos auditados. Cada combinación queda en `reports/qa-requests/` con una huella estable. El equipo Windows conserva y consume las solicitudes pendientes al volver a estar disponible.
 
-La tarea local arranca un contenedor desechable en `127.0.0.1:33711`. Copia el mundo limpio y las cinco dependencias de QA. Instala D&D5e y los módulos desde sus assets públicos, coteja el SHA-256 cuando GitHub lo proporciona y comprueba los manifiestos contra la auditoría. Edge ejecuta los ocho escenarios de juego y los cuatro de Patrol, incluido el guardado real de la hoja `patrol.patrolArea`. El resto de módulos auditados se instala y se verifica en el registro de paquetes de Foundry.
+La tarea local arranca un contenedor desechable en `127.0.0.1:33711`. Copia el mundo limpio y las dependencias de QA. Instala D&D5e y los módulos desde sus assets públicos, coteja el SHA-256 cuando GitHub lo proporciona y comprueba los manifiestos contra la auditoría. Edge ejecuta 20 casos para los 15 módulos actuales. Incluyen el guardado de la hoja `patrol.patrolArea` y la importación de documentos de ocho compendios traducidos. Estos últimos comprueban el nombre en el índice y en la ficha importada, y ejercitan actividades, ataques o tiradas cuando corresponde. Los documentos de prueba se eliminan al terminar.
+
+Las pruebas de traducción requieren las copias autorizadas de Player’s Handbook, Dungeon Master’s Guide, Monster Manual, Phandelver and Below, Tasha’s Cauldron of Everything y Tomb of Annihilation en `Data/modules` de la plantilla QA. Los compendios fuente y sus recursos se conservan en el equipo local. Si falta uno de los compendios licenciados nuevos, el caso correspondiente queda bloqueado y la tarea lo reintenta. Los [casos de traducción](translation-cases.json) identifican el pack, el documento y el resultado esperado.
 
 Cada informe enlaza a su auditoría estática y conserva la solicitud exacta, el detalle de los casos y la procedencia de los ZIP. Una regresión que llegó a ejecutarse queda registrada en esa combinación. Un prerrequisito pendiente se reintenta cada quince minutos y solo se publica de nuevo cuando cambia el bloqueo o termina el ciclo. GitHub Issues sigue disponible mediante ejecución manual del checker.
 
@@ -65,4 +67,4 @@ Guarda un JSON local fuera del repositorio y pásalo a `qa/schedule.ps1 -Config`
 
 Si una build requiere renovar la aceptación de la licencia, acéptala en la instancia QA dedicada y actualiza la plantilla local antes del siguiente intento. Puedes iniciar un paso del worker con `Start-ScheduledTask -TaskName FoundryQA-Compatibility`.
 
-Para verificar la automatización sin publicar, ejecuta `python qa/run-cycle.py --config <config> --local-reports <copia-de-reports>`. La copia debe incluir las solicitudes y los informes estáticos.
+Para verificar la automatización sin publicar, ejecuta `python qa/run-cycle.py --config <config> --local-reports <copia-de-reports>`. La copia debe incluir las solicitudes y los informes estáticos. Si quieres repetir una combinación ya completada, retira de la copia los dos archivos de su informe automático (`*-auto-*.json` y `*-auto-*.md`).
