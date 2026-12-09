@@ -1,0 +1,130 @@
+{
+  "runner": {
+    "path": "qa/foundry-runtime.mjs",
+    "revision": "921c0ca71761e84875bcf1093260a4ec377daa30",
+    "sha256": "73ef665b9680d0c467576ac242d78ab06fb6a69455ef1ca717cfa6aa273c4001"
+  },
+  "runtime": {
+    "date": "2026-12-09T13:48:26.953Z",
+    "world": "qa-compat-14371-612",
+    "foundry": "14.371",
+    "dnd5e": "6.1.2",
+    "language": "es",
+    "modules": {
+      "babele": {"active": true, "version": "2.9.1"},
+      "dnd-players-handbook": {"active": true, "version": "3.0.0"},
+      "dnd5e-2024-cleric-domains": {"active": true, "version": "1.14.1"},
+      "dnd5e-2024-wizard-schools": {"active": true, "version": "2.14.2"},
+      "dnd5e-death-token-effects": {"active": true, "version": "1.14.7"},
+      "dnd5e-durability-crafting": {"active": true, "version": "0.14.0"},
+      "dnd5e-spell-advancement": {"active": true, "version": "1.14.7"},
+      "lib-wrapper": {"active": true, "version": "1.13.5.1"},
+      "patrol": {"active": true, "version": "5.0.12"},
+      "patrol-intelligence": {"active": true, "version": "0.14.0"},
+      "translate-dnd5e-sdr2-es": {"active": true, "version": "1.14.7"}
+    },
+    "results": [
+      {"id": "environment", "status": "pass", "detail": "Foundry 14.371 / D&D5e 6.1.2"},
+      {"id": "cleric-pack-and-hook", "status": "pass", "detail": "19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo"},
+      {"id": "wizard-pack-and-hook", "status": "pass", "detail": "24 documentos, importación de Trasposición Benigna y recuperación de un uso"},
+      {"id": "spell-advancement", "status": "pass", "detail": "Tramposo Arcano de nivel 3 con solo el avance de conjuros preparados pendiente"},
+      {"id": "death-effects-linked", "status": "pass", "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"},
+      {"id": "death-effects-unlinked", "status": "pass", "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"},
+      {"id": "durability-write", "status": "pass", "detail": "Desgaste idempotente y coste de reparación calculado"},
+      {"id": "patrol-token-mode", "status": "pass", "detail": "Modo DM → AUTO → DM persistido"},
+      {"id": "babele-srd-spell", "status": "pass", "detail": "Proyectil mágico traducido en el compendio y en la ficha"},
+      {"id": "cleanup", "status": "pass", "detail": "Eliminación de la escena y documentos temporales"}
+    ]
+  },
+  "additionalRuntimeModule": {"id": "foundryvtt-es", "version": "14.370.1", "active": true},
+  "startupObservations": [
+    {"module": "patrol", "level": "warning", "message": "Unable to register sheet \"patrol.PatrolRegionBehaviorConfig\" for unknown RegionBehavior sub-type \"patrolArea\"."}
+  ],
+  "packageComparison": {
+    "runtimeSource": "development-bind-mounts",
+    "archiveSource": "cached-public-release-assets-2026-11-27",
+    "archiveChecks": [
+      {
+        "module": "dnd5e-2024-cleric-domains",
+        "zip": "dnd5e-2024-cleric-domains-1.14.1.zip",
+        "sha256": "96cb112f6a5d21de53b882146651ce039283085f7fb8ea61741babdedc7225e2",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 35,
+        "differences": {
+          "missing": ["packs/classes24/000037.log", "packs/classes24/MANIFEST-000036"],
+          "different": ["packs/classes24/CURRENT", "packs/classes24/LOG", "packs/classes24/LOG.old"]
+        },
+        "extractedPack": {"reader": "classic-level", "manifest": "MANIFEST-000036", "items": 19, "folders": 3}
+      },
+      {
+        "module": "dnd5e-2024-wizard-schools",
+        "zip": "dnd5e-2024-wizard-schools-2.14.2.zip",
+        "sha256": "8a87c031d8e0c041b561a0aa745b9817f6c798e7b09a44845a956c7afc67a234",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 50,
+        "differences": {
+          "missing": ["packs/classes24/000039.log", "packs/classes24/MANIFEST-000038"],
+          "different": ["packs/classes24/CURRENT", "packs/classes24/LOG", "packs/classes24/LOG.old"]
+        },
+        "extractedPack": {"reader": "classic-level", "manifest": "MANIFEST-000038", "items": 24, "folders": 4, "itemEffects": 3}
+      },
+      {
+        "module": "dnd5e-death-token-effects",
+        "zip": "dnd5e-death-token-effects-1.14.7.zip",
+        "sha256": "4ff0e50acb856870e97e5563b16c7442470f122d6262efeb6312369364a1510b",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 15,
+        "differences": {}
+      },
+      {
+        "module": "dnd5e-durability-crafting",
+        "zip": "dnd5e-durability-crafting-v0.14.0.zip",
+        "sha256": "b0e17d229873d8a0df9208504550cf0b7673caf35e65eeb393d240d86f9cefd1",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 62,
+        "differences": {}
+      },
+      {
+        "module": "dnd5e-spell-advancement",
+        "zip": "dnd5e-spell-advancement-1.14.7.zip",
+        "sha256": "fb53ca4a0a8648e27533bbe94fefc129274e543217a1da6bb31411d80a596fa0",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 38,
+        "differences": {"lineEndingsOnly": ["README.md"]}
+      },
+      {
+        "module": "patrol-intelligence",
+        "zip": "patrol-intelligence.zip",
+        "sha256": "d29259ec85cce11fe082a442b4d42ada49a957d8f5b85811d0027a738d3aa294",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 27,
+        "differences": {
+          "lineEndingsOnly": [
+            "docs/PATROL-INTELLIGENCE-ESPECIFICACION-CODEX.md",
+            "lang/en.json", "lang/es.json", "scripts/constants.mjs",
+            "scripts/control/authority-manager.mjs", "scripts/control/control-manager.mjs", "scripts/control/token-config.mjs",
+            "scripts/engine/behavior-profiles.mjs", "scripts/engine/cooldown-tracker.mjs", "scripts/engine/decision-engine.mjs",
+            "scripts/engine/proposal-queue.mjs", "scripts/engine/state-machine.mjs",
+            "scripts/integrations/detection-context.mjs", "scripts/integrations/dnd5e-adapter.mjs",
+            "scripts/integrations/patrol-adapter.mjs", "scripts/main.mjs", "scripts/settings.mjs"
+          ]
+        }
+      },
+      {
+        "module": "translate-dnd5e-sdr2-es",
+        "zip": "translate-dnd5e-sdr2-es-1.14.7.zip",
+        "sha256": "2317d9a56cfc21abd80c3875b461ac6e4639c419fe3e851a471d9799eb3af4c7",
+        "matchesRecordedPublicHash": true,
+        "crcOk": true,
+        "files": 28,
+        "differences": {}
+      }
+    ]
+  }
+}
