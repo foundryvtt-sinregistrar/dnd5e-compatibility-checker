@@ -1,0 +1,227 @@
+const WORLD = "qa-compat-14371-612";
+const EXPECTED = {foundry: "14.371", dnd5e: "6.1.2", babele: "2.9.1"};
+const MODULES = [
+  "babele", "lib-wrapper", "dnd-players-handbook", "dnd5e-2024-cleric-domains",
+  "dnd5e-2024-wizard-schools", "dnd5e-spell-advancement", "dnd5e-death-token-effects",
+  "dnd5e-durability-crafting", "patrol", "patrol-intelligence", "translate-dnd5e-sdr2-es",
+];
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function until(test, message) {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (test()) return;
+    await new Promise(resolve => setTimeout(resolve, 150));
+  }
+  throw new Error(message);
+}
+
+function source(doc) {
+  assert(doc, "Falta el documento fuente");
+  const data = doc.toObject();
+  data._stats = {...data._stats, compendiumSource: doc.uuid};
+  return data;
+}
+
+/** Execute this module from a Foundry Script macro in the dedicated QA world. */
+export async function run() {
+  assert(game.user?.isGM && game.world.id === WORLD, `Ejecutar como GM en ${WORLD}`);
+
+  const results = [];
+  const report = {
+    date: new Date().toISOString(), world: game.world.id, foundry: `${game.release.generation}.${game.release.build}`,
+    dnd5e: game.system.version, language: game.i18n.lang,
+    modules: Object.fromEntries(MODULES.map(id => {
+      const module = game.modules.get(id);
+      return [id, {version: module?.version ?? null, active: Boolean(module?.active)}];
+    })), results,
+  };
+  const fixtures = {actors: [], items: [], scene: null};
+  const runId = foundry.utils.randomID();
+
+  async function check(id, requirements, task) {
+    const missing = requirements.filter(module => !report.modules[module]?.active);
+    if (missing.length) {
+      results.push({id, status: "blocked", detail: `Dependencias inactivas: ${missing.join(", ")}`});
+      return;
+    }
+    try {
+      results.push({id, status: "pass", detail: await task()});
+    } catch (error) {
+      results.push({id, status: "fail", detail: error.message});
+    }
+  }
+
+  async function actor(items = []) {
+    const fixture = await Actor.implementation.create({name: `QA ${runId}`, type: "character", items,
+      system: {attributes: {hp: {max: 12, value: 12}}}});
+    fixtures.actors.push(fixture.id);
+    return fixture;
+  }
+
+  async function token(baseActor, actorLink) {
+    if (!fixtures.scene) {
+      fixtures.scene = await Scene.implementation.create({name: `QA ${runId}`, width: 1200, height: 900, padding: 0});
+      await fixtures.scene.view();
+      await until(() => canvas.ready && canvas.scene?.id === fixtures.scene.id, "La escena de prueba no quedó lista");
+    }
+    const scene = fixtures.scene;
+    const document = await baseActor.getTokenDocument({actorLink, hidden: true,
+      x: scene.dimensions.sceneX, y: scene.dimensions.sceneY});
+    const [placed] = await scene.createEmbeddedDocuments("Token", [document.toObject()]);
+    return placed;
+  }
+
+  const compatible = report.foundry === EXPECTED.foundry && report.dnd5e === EXPECTED.dnd5e;
+  results.push({id: "environment", status: compatible ? "pass" : "blocked",
+    detail: `Foundry ${report.foundry} / D&D5e ${report.dnd5e}`});
+
+  if (compatible) {
+    try {
+      await check("cleric-pack-and-hook", ["dnd5e-2024-cleric-domains", "dnd-players-handbook"], async () => {
+        assert(game.user.targets.size === 0, "Hay objetivos preseleccionados en la sesión");
+        const pack = game.packs.get("dnd5e-2024-cleric-domains.classes24");
+        const documents = await pack.getDocuments();
+        assert(documents.length === 19, `Se esperaban 19 documentos, hay ${documents.length}`);
+        const item = documents.find(doc => doc.system.identifier === "wrath-of-the-storm");
+        const imported = await actor([source(item)]);
+        assert(imported.items.get(item.id), "El rasgo no se importó a la ficha");
+        const activity = item.system.activities.contents[0];
+        assert(activity && Hooks.call("dnd5e.preUseActivity", activity, {}, {}, {}) === false,
+          "La actividad se permitió sin objetivo");
+        return "19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo";
+      });
+
+      await check("wizard-pack-and-hook", ["dnd5e-2024-wizard-schools", "dnd-players-handbook"], async () => {
+        const pack = game.packs.get("dnd5e-2024-wizard-schools.classes24");
+        const documents = await pack.getDocuments();
+        assert(documents.length === 24, `Se esperaban 24 documentos, hay ${documents.length}`);
+        const item = documents.find(doc => doc.id === "wz24BenignTrn001");
+        const spell = await game.packs.get("dnd5e.spells24").getDocument("phbsplFogCloud00");
+        const feature = source(item);
+        feature.system.uses.spent = 1;
+        const imported = await actor([feature, source(spell)]);
+        const feat = imported.items.get(item.id);
+        const activity = imported.items.get(spell.id)?.system.activities.contents[0];
+        assert(feat?.system.uses.spent === 1 && activity, "Preparación incompleta");
+        Hooks.callAll("dnd5e.postUseActivity", activity, {scaling: 0}, {});
+        await until(() => feat.system.uses.spent === 0, "No recuperó el uso al lanzar Conjuración");
+        return "24 documentos, importación de Trasposición Benigna y recuperación de un uso";
+      });
+
+      await check("spell-advancement", ["dnd5e-spell-advancement", "dnd-players-handbook"], async () => {
+        const book = game.packs.get("dnd-players-handbook.classes");
+        const subclass = source(await book.getDocument("phbrgeArcaneTric"));
+        const spellcasting = source(await book.getDocument("phbrgeSpellcasti"));
+        const index = await book.getIndex({fields: ["type", "system.identifier"]});
+        const rogue = index.find(item => item.type === "class" && item.system.identifier === "rogue");
+        assert(rogue, "Clase Pícaro no encontrada");
+        const cls = source(await book.getDocument(rogue._id));
+        cls.system.levels = 3;
+        const fixture = new Actor.implementation({name: `QA ${runId}`, type: "character", items: [cls, subclass, spellcasting]});
+        const api = game.modules.get("dnd5e-spell-advancement").api;
+        const review = api.reviewExistingActorSpellAdvancements([fixture]);
+        const entry = [...review.pending, ...review.reconciled].find(row => row.item.id === subclass._id);
+        assert(entry?.missing.length === 1 && entry.missing[0] === "dsaATSpells00001",
+          `Avances preparados inesperados: ${entry?.missing.join(", ") ?? "sin avance"}`);
+        return "Tramposo Arcano de nivel 3 con solo el avance de conjuros preparados pendiente";
+      });
+
+      for (const linked of [true, false]) {
+        await check(linked ? "death-effects-linked" : "death-effects-unlinked", ["dnd5e-death-token-effects"], async () => {
+          const placed = await token(await actor(), linked);
+          const overlay = () => Boolean(placed.object?.children.find(child => child.name?.startsWith("dnd5e-death-token-effects-overlay-")));
+          await placed.actor.update({"system.attributes.hp.value": 0, "system.attributes.death.failure": 1});
+          await until(overlay, "No se dibujó el indicador con un fallo");
+          await placed.actor.update({"system.attributes.death.failure": 3});
+          const applyDead = game.settings.get("dnd5e-death-token-effects", "applyDeadAtThreeFailures");
+          if (applyDead) await until(() => placed.actor.statuses.has("dead"), "No apareció el estado Muerto");
+          await placed.actor.update({"system.attributes.hp.value": 12});
+          await until(() => !overlay(), "El indicador permaneció después de curar");
+          if (game.settings.get("dnd5e-death-token-effects", "removeDeadWhenHealed")) {
+            await until(() => !placed.actor.statuses.has("dead"), "El estado Muerto permaneció después de curar");
+          }
+          return "Indicador con un fallo, tres fallos y retirada del indicador al curar";
+        });
+      }
+
+      await check("durability-write", ["dnd5e-durability-crafting"], async () => {
+        const module = game.modules.get("dnd5e-durability-crafting");
+        const api = module.api;
+        assert(api, "API de durabilidad ausente");
+        const original = game.settings.get(module.id, "enabled");
+        if (!original) await game.settings.set(module.id, "enabled", true);
+        try {
+          const recipe = api.getMundaneRecipes().find(row => row.id === "dagger");
+          assert(recipe, "No se encontró la receta de daga");
+          const data = source(await fromUuid(recipe.resultUuid));
+          delete data._id;
+          data.name = `QA ${runId}`;
+          data.system.price = {value: 5, denomination: "sp"};
+          const item = await Item.implementation.create(data);
+          fixtures.items.push(item.id);
+          await api.initialize(item, 100);
+          const revision = api.read(item).revision;
+          await api.adjust(item, -25, {operationId: runId, expectedRevision: revision});
+          await api.adjust(item, -25, {operationId: runId, expectedRevision: revision});
+          const state = api.read(item);
+          assert(state.physical.value === 75 && state.revision === revision + 1, "El desgaste se duplicó o no persistió");
+          assert(Number.isFinite(api.quoteRepair(item, 100).costCopper), "Coste de reparación inválido");
+          return "Desgaste idempotente y coste de reparación calculado";
+        } finally {
+          if (!original) await game.settings.set(module.id, "enabled", original);
+        }
+      });
+
+      await check("patrol-token-mode", ["patrol", "patrol-intelligence"], async () => {
+        const api = game.modules.get("patrol-intelligence").api;
+        assert(api, "API de Patrol Intelligence ausente");
+        const placed = await token(await actor(), false);
+        const initial = api.getTokenConfig(placed);
+        assert(initial.mode === "DM" && !initial.enabled, "Estado inicial del token inesperado");
+        const auto = await api.control.setMode(placed, "AUTO");
+        const dm = await api.control.setMode(placed, "DM");
+        assert(auto.generation + 1 === dm.generation && api.getTokenConfig(await fromUuid(placed.uuid)).mode === "DM",
+          "La transición DM → AUTO → DM no quedó guardada");
+        return "Modo DM → AUTO → DM persistido";
+      });
+
+      await check("babele-srd-spell", ["babele", "lib-wrapper", "translate-dnd5e-sdr2-es"], async () => {
+        assert(report.modules.babele.version === EXPECTED.babele, `Se esperaba Babele ${EXPECTED.babele}`);
+        assert(/^es(?:-|$)/i.test(report.language), "El cliente de QA debe estar en español");
+        const pack = game.packs.get("dnd5e.spells24");
+        assert(globalThis.Babele.get().isTranslated(pack.collection), "Babele no marcó el pack SRD como traducido");
+        const spell = await pack.getDocument("phbsplMagicMissi");
+        assert(spell?.name === "Proyectil mágico", `Traducción inesperada: ${spell?.name}`);
+        const imported = await actor([source(spell)]);
+        assert(imported.items.get(spell.id)?.name === "Proyectil mágico", "La ficha perdió el nombre traducido");
+        return "Proyectil mágico traducido en el compendio y en la ficha";
+      });
+    } finally {
+      await check("cleanup", [], async () => {
+        const failures = [];
+        const deletions = [
+          () => fixtures.scene?.delete(),
+          () => fixtures.actors.length && Actor.implementation.deleteDocuments(fixtures.actors),
+          () => fixtures.items.length && Item.implementation.deleteDocuments(fixtures.items),
+        ];
+        for (const remove of deletions) {
+          try { await remove(); } catch (error) { failures.push(error.message); }
+        }
+        assert(!failures.length, failures.join(" | "));
+        return "Eliminación de la escena y documentos temporales";
+      });
+    }
+  }
+
+  const {escapeHTML} = foundry.utils;
+  const json = JSON.stringify(report, null, 2);
+  console.info(`QA_FOUNDRY_REPORT ${JSON.stringify(report)}`);
+  await foundry.applications.api.DialogV2.prompt({window: {title: "QA Foundry · resultados"},
+    content: `<ul>${results.map(result => `<li>${escapeHTML(`${result.id} · ${result.status} · ${result.detail}`)}</li>`).join("")}</ul>
+      <textarea aria-label="Resultados JSON" readonly rows="10">${escapeHTML(json)}</textarea>`,
+    ok: {label: "Cerrar"}, rejectClose: false});
+  return report;
+}
