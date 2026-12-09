@@ -2,7 +2,7 @@ name: Avisos de regresión funcional de QA
 
 on:
   push:
-    branches: [main]
+    branches: [qa/reapertura-regresion-wizard]
     paths:
       - 'reports/qa-foundry-*-dnd5e-*-auto-*.json'
   workflow_dispatch:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   notify:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == 'qa/reapertura-regresion-wizard'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

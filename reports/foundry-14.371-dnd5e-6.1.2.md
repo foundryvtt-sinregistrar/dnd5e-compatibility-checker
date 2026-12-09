@@ -1,6 +1,8 @@
 # Compatibilidad Foundry 14.371 / D&D5e release-6.1.2
 
-Fecha UTC: 2026-12-09T21:24:24.911149+00:00
+> Simulación de regresión y recuperación de Escuelas de Mago (v1.14.3 a v1.14.4).
+
+Fecha UTC: 2026-12-09T22:27:48.901270+00:00
 Comparación de D&D5e: sin línea base → release-6.1.2
 
 Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fallo de datos/rango; REVISAR requiere comprobación humana.
@@ -21,7 +23,7 @@ Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fa
 | foundryvtt-sinregistrar/translate-dnd5e-sdr2-es | [v1.14.7](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-sdr2-es/releases/tag/v1.14.7) | REVISAR | Babele + JavaScript | d523200184ba |
 | foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron | [v1.14.6](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron/releases/tag/v1.14.6) | REVISAR | Babele + JavaScript | 11c9625a7ce8 |
 | foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es | [v1.14.3](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es/releases/tag/v1.14.3) | REVISAR | Babele + JavaScript | cc970ac45bc1 |
-| foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es | [v1.14.2](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/releases/tag/v1.14.2) | REVISAR | Babele + JavaScript | 4ed99c9b1a70 |
+| foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es | [v1.14.4](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/commit/463876df3ea2296f8fec30bcbb9416fef0f244f7) (preliminar) | REVISAR | Babele + JavaScript | 463876df3ea2 |
 
 ## QA funcional
 
@@ -29,6 +31,8 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 
 | Fecha del ciclo | Ejecución | Casos aprobados | Fallos | Bloqueados | Evidencia |
 |---|---|---:|---:|---:|---|
+| 2026-12-09 | QA automatizada | 19 | 1 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-ab1b76818c0e6d39971a.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-ab1b76818c0e6d39971a.json) |
+| 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-9b3f6fef61c6fe1022b4.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-9b3f6fef61c6fe1022b4.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.json) |
 | 2026-12-09 | Ciclo inicial | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
