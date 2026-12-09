@@ -1,5 +1,7 @@
 # Compatibilidad Foundry 14.371 / D&D5e release-6.1.2
 
+> Simulación del historial de Escuelas de Mago desde v1.14.3 hasta v1.14.6.
+
 Fecha UTC: 2026-12-09T22:58:00.012387+00:00
 Comparación de D&D5e: sin línea base → release-6.1.2
 
@@ -33,6 +35,7 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-9b3f6fef61c6fe1022b4.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-9b3f6fef61c6fe1022b4.json) |
 | 2026-12-09 | QA automatizada | 19 | 1 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-8680fcbe4e3978132545.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-8680fcbe4e3978132545.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.json) |
+| 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-2c81cb62c8718d5299f7.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-2c81cb62c8718d5299f7.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.json) |
 | 2026-12-09 | Ciclo inicial | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 | 2026-12-09 | Instalación limpia desde ZIP | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
