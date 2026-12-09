@@ -139,7 +139,15 @@ export async function run({expected = EXPECTED, showReport = true, translations 
         } finally {
           Hooks.off("createChatMessage", onMessage);
         }
-        return {documents: documents.length, label, spent, recovered: feat.system.uses.spent === 0};
+        const translator = game.modules.get("translate-dnd5e-wizard-schools-2024-es");
+        const translationVersion = translator?.active ? translator.version : null;
+        const expectedLabel = translationVersion && !foundry.utils.isNewerVersion("1.14.2", translationVersion)
+          ? "Usar" : null;
+        if (expectedLabel) {
+          assert(label === expectedLabel,
+            `Trasposición Benigna (${translationVersion}): se esperaba «${expectedLabel}» en la ficha y se mostró «${label}».`);
+        }
+        return {documents: documents.length, label, translationVersion, expectedLabel, spent, recovered: feat.system.uses.spent === 0};
       });
 
       await check("spell-advancement", ["dnd5e-spell-advancement", "dnd-players-handbook"], async () => {

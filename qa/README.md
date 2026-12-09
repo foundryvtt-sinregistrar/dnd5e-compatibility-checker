@@ -47,6 +47,8 @@ La tarea local arranca un contenedor desechable en `127.0.0.1:33711`. Copia el m
 
 Las pruebas de traducción requieren las copias autorizadas de Player’s Handbook, Dungeon Master’s Guide, Monster Manual, Phandelver and Below, Tasha’s Cauldron of Everything y Tomb of Annihilation en `Data/modules` de la plantilla QA. Los compendios fuente y sus recursos se conservan en el equipo local. Si falta uno de los compendios licenciados nuevos, el caso correspondiente queda bloqueado y la tarea lo reintenta. Los [casos de traducción](translation-cases.json) identifican el pack, el documento y el resultado esperado.
 
+El caso de Trasposición Benigna exige que la etiqueta visible en la pestaña Actividades sea «Usar» desde la versión 1.14.2 del traductor de Escuelas de Mago. El caso comprueba el consumo y la recuperación del uso también con las versiones anteriores.
+
 Cada informe enlaza a su auditoría estática y conserva la solicitud exacta, el detalle de los casos y la procedencia de los ZIP. Una regresión que llegó a ejecutarse queda registrada en esa combinación. Un prerrequisito pendiente se reintenta cada quince minutos y solo se publica de nuevo cuando cambia el bloqueo o termina el ciclo. GitHub Issues sigue disponible mediante ejecución manual del checker.
 
 ### Instalación local en Windows

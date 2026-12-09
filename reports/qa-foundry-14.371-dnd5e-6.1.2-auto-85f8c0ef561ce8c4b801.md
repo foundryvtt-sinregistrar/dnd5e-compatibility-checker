@@ -1,6 +1,6 @@
 # QA automatizada de Foundry 14.371 / D&D5e release-6.1.2
 
-Ejecución UTC · 2026-12-09T21:24:49.363337+00:00
+Ejecución UTC · 2026-12-09T21:35:38.854884+00:00
 Identificador · `85f8c0ef561ce8c4b801`
 
 [Auditoría estática](foundry-14.371-dnd5e-6.1.2.md)
@@ -14,7 +14,7 @@ Patrol 5.0.12 usa la copia de QA con la hoja cualificada. SHA-256 de `index.js` 
 | Caso | Resultado | Detalle |
 |---|---|---|
 | cleric-pack-and-hook | pass | 19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo |
-| wizard-pack-and-hook | pass | {"documents": 24, "label": "Usar", "spent": 1, "recovered": true} |
+| wizard-pack-and-hook | pass | {"documents": 24, "label": "Usar", "translationVersion": "1.14.2", "expectedLabel": "Usar", "spent": 1, "recovered": true} |
 | spell-advancement | pass | Tramposo Arcano de nivel 3 con solo el avance de conjuros preparados pendiente |
 | death-effects-linked | pass | Indicador con un fallo, tres fallos y retirada del indicador al curar |
 | death-effects-unlinked | pass | Indicador con un fallo, tres fallos y retirada del indicador al curar |
@@ -31,7 +31,7 @@ Patrol 5.0.12 usa la copia de QA con la hoja cualificada. SHA-256 de `index.js` 
 | translate-dnd5e-tomb-annihilation-es | pass | {"pack": "dnd-tomb-annihilation.tables", "id": "dmgRanEncDeadExp", "original": "Dead Explorers", "name": "Exploradores muertos", "roll": {"total": 1, "resultId": "JMde8tQuLzKkkRyE", "translated": true}, "sheet": true} |
 | registered-model-and-sheet | pass | {"sheet": "PatrolRegionBehaviorConfig", "weight": 73, "type": "patrol.patrolArea"} |
 | region-filters | pass | Listas de permitidos y excluidos, deshabilitación y reactivación aplicadas |
-| area-movement | pass | {"from": {"x": 300, "y": 300}, "to": {"x": 500, "y": 500}, "steps": 4} |
+| area-movement | pass | {"from": {"x": 300, "y": 300}, "to": {"x": 500, "y": 300}, "steps": 2} |
 | edge-movement | pass | {"from": {"x": 900, "y": 200}, "to": {"x": 900, "y": 200}, "steps": 16, "corners": 4} |
 
 ## Versiones y ZIP
@@ -55,3 +55,15 @@ La cobertura «Escenarios» indica que el ciclo incluye una prueba en juego para
 | translate-dnd5e-tashas-cauldron | 1.14.6 | Escenarios | `10192526555b5dd02dbae392993894682ed53299f565306f126d61a842002624` |
 | translate-dnd5e-tomb-annihilation-es | 1.14.3 | Escenarios | `997814b75892003cb1bc8bf29fe27a6b998269ed23b4eb35208ca968f7bae371` |
 | translate-dnd5e-wizard-schools-2024-es | 1.14.2 | Escenarios | `a695bab49be3fd3b0af92db6ab244898fc4fc164da7f91d9b1cc1a1f27957c30` |
+
+## Regresión de Trasposición Benigna
+
+El caso `wizard-pack-and-hook` lee la etiqueta visible en la pestaña Actividades. Desde la versión 1.14.2 del traductor exige «Usar». También comprueba que la actividad consuma un uso y que recuperarlo al lanzar un conjuro de Conjuración funcione.
+
+| ZIP probado en QA limpia | Etiqueta visible | Resultado del caso |
+|---|---|---|
+| v1.14.2 publicada | Usar | Aprobado. Gastó un uso y lo recuperó. |
+| Copia local de v1.14.2 con el nombre de la actividad vacío | Use | Fallo esperado. La prueba detectó la etiqueta en inglés. |
+| v1.14.1 publicada | Use | Aprobado. El criterio de idioma empieza en la v1.14.2. |
+
+El control negativo produjo un único fallo entre los 20 casos. Su evidencia consta en el JSON junto con los SHA-256 de los ZIP probados.

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T21:24:49.363337+00:00",
+  "date": "2026-12-09T21:35:38.854884+00:00",
   "request": {
     "foundry": "14.371",
     "system": {
@@ -232,6 +232,8 @@
       "detail": {
         "documents": 24,
         "label": "Usar",
+        "translationVersion": "1.14.2",
+        "expectedLabel": "Usar",
         "spent": 1,
         "recovered": true
       }
@@ -393,9 +395,9 @@
         },
         "to": {
           "x": 500,
-          "y": 500
+          "y": 300
         },
-        "steps": 4
+        "steps": 2
       }
     },
     {
@@ -426,7 +428,7 @@
     "publishedDigest": "sha256:fd92fd8a4a74faf8ced20e0e419be056d8f73c96463a242c2db7ad1257ce8348"
   },
   "runtime": {
-    "date": "2026-12-09T21:25:39.817Z",
+    "date": "2026-12-09T21:37:50.164Z",
     "world": "qa-compat-14371-612",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
@@ -546,6 +548,8 @@
         "detail": {
           "documents": 24,
           "label": "Usar",
+          "translationVersion": "1.14.2",
+          "expectedLabel": "Usar",
           "spent": 1,
           "recovered": true
         }
@@ -691,7 +695,7 @@
     ]
   },
   "patrol": {
-    "date": "2026-12-09T21:26:14.735Z",
+    "date": "2026-12-09T21:40:34.541Z",
     "world": "qa-compat-14371-612",
     "foundry": "14.371",
     "dnd5e": "6.1.2",
@@ -743,9 +747,9 @@
           },
           "to": {
             "x": 500,
-            "y": 500
+            "y": 300
           },
-          "steps": 4
+          "steps": 2
         }
       },
       {
@@ -775,5 +779,54 @@
     "pass": 20,
     "fail": 0,
     "blocked": 0
+  },
+  "regressionChecks": {
+    "case": "wizard-pack-and-hook",
+    "expectedLabel": "Usar",
+    "fromVersion": "1.14.2",
+    "negativeControl": {
+      "date": "2026-12-09T21:35:40.061394+00:00",
+      "version": "1.14.2",
+      "fixture": {
+        "tag": "v1.14.2",
+        "publishedSha256": "a695bab49be3fd3b0af92db6ab244898fc4fc164da7f91d9b1cc1a1f27957c30",
+        "alteredSha256": "0c6dfb90cfeb67287a0212d7015fcad2e0eab43911a425fc0c778d44beb4098b",
+        "activityId": "wz24CnjBeniAct01",
+        "field": "name",
+        "replacement": ""
+      },
+      "counts": {
+        "pass": 19,
+        "fail": 1,
+        "blocked": 0
+      },
+      "result": {
+        "id": "wizard-pack-and-hook",
+        "status": "fail",
+        "detail": "Trasposición Benigna (1.14.2): se esperaba «Usar» en la ficha y se mostró «Use»."
+      }
+    },
+    "previousVersion": {
+      "date": "2026-12-09T21:37:41.658869+00:00",
+      "version": "1.14.1",
+      "sha256": "3edbbb2f8dfcac0e9c1833945879b5cb22975a41b705ea0260213f293717ac4c",
+      "counts": {
+        "pass": 20,
+        "fail": 0,
+        "blocked": 0
+      },
+      "result": {
+        "id": "wizard-pack-and-hook",
+        "status": "pass",
+        "detail": {
+          "documents": 24,
+          "label": "Use",
+          "translationVersion": "1.14.1",
+          "expectedLabel": null,
+          "spent": 1,
+          "recovered": true
+        }
+      }
+    }
   }
 }
