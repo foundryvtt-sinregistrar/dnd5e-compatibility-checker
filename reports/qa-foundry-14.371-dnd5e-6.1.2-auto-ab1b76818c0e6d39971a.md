@@ -57,3 +57,5 @@ La cobertura «Escenarios» indica que el ciclo incluye una prueba en juego para
 | translate-dnd5e-tashas-cauldron | 1.14.6 | Escenarios | `10192526555b5dd02dbae392993894682ed53299f565306f126d61a842002624` |
 | translate-dnd5e-tomb-annihilation-es | 1.14.3 | Escenarios | `997814b75892003cb1bc8bf29fe27a6b998269ed23b4eb35208ca968f7bae371` |
 | translate-dnd5e-wizard-schools-2024-es | 1.14.3 | Escenarios | `80b59a372f12577d6f63f09e5c1dab5d1a1a75d1a8fbc31f74771df9daa3eb87` |
+
+[Aviso de regresión en GitHub #6](https://github.com/foundryvtt-sinregistrar/dnd5e-compatibility-checker/issues/6)
