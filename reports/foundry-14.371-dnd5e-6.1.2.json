@@ -83,34 +83,24 @@
     },
     {
       "repo": "foundryvtt-sinregistrar/dnd5e-death-token-effects",
-      "tag": "v1.14.5",
-      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.5",
+      "tag": "v1.14.7",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.7",
       "prerelease": false,
-      "sha": "1f7ce8b0a05a8b69b2986b0798faef6f9b036bb7",
+      "sha": "baca8ccbaf7d7666abe0cb9fee6d405dd85fdd95",
       "id": "dnd5e-death-token-effects",
-      "version": "1.14.5",
+      "version": "1.14.7",
       "type": "JavaScript/compendios",
       "status": "REVISAR",
       "findings": [
         {
           "level": "review",
-          "code": "README_LANGUAGE_LINK",
-          "message": "README.en.md no enlaza a README.md"
-        },
-        {
-          "level": "review",
-          "code": "CHANGELOG_UNRELEASED",
-          "message": "Falta la sección ## [Unreleased]"
+          "code": "UNVERIFIED",
+          "message": "Foundry 14.371: verificación declarada 14.370"
         },
         {
           "level": "review",
           "code": "UNVERIFIED",
-          "message": "Foundry 14.371: verificación declarada 14.369"
-        },
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "DND5e 6.1.2: verificación declarada 6.0.6"
+          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
         },
         {
           "level": "review",
@@ -593,5 +583,5 @@
   ],
   "upstream_sha": "75750bf1b8bd79f8448af40495c8bb5c99f49551",
   "system_out_of_range": false,
-  "date": "2026-12-08T17:50:22.555146+00:00"
+  "date": "2026-12-09T15:19:49.753171+00:00"
 }
