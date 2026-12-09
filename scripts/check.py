@@ -280,6 +280,7 @@ def markdown(report, reports):
         lines.append(f'| {r["repo"]} | [{r["tag"]}]({r["release_url"]}){channel} | {r["status"]} | {r.get("type", "desconocido")} | {r.get("sha", "")[:12]} |')
     if report['system_out_of_range']:
         lines += ['', '**ERROR:** El manifiesto de D&D5e sitúa esta build de Foundry fuera de su rango declarado.']
+    lines[2:2] = ['> Simulación de la v1.14.3 de Escuelas de Mago a partir de un commit de rama.', '']
     lines += qa_markdown(report, reports)
     for r in report['modules']:
         lines += ['', f'## {r["repo"]}']

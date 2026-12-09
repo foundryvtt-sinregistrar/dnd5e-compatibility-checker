@@ -16,7 +16,7 @@ permissions:
   contents: write
   issues: write
 concurrency:
-  group: dnd5e-compatibility
+  group: dnd5e-compatibility-simulacion-wizard-v1.14.3
   cancel-in-progress: false
 jobs:
   audit:
@@ -41,7 +41,7 @@ jobs:
           args=()
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
           status=0
-          python scripts/check.py "${args[@]}" || status=$?
+          python scripts/simulate_wizard_release.py "${args[@]}" || status=$?
           # Los fallos por módulo se guardan antes de marcar un fallo nuevo en Actions.
           if [ "$status" -eq 2 ] && grep -qx 'pending=true' "$GITHUB_OUTPUT"; then exit 0; fi
           exit "$status"
@@ -58,7 +58,7 @@ jobs:
             ${{ steps.check.outputs.json_report }}
           retention-days: 90
       - name: Guardar histórico
-        if: steps.check.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch
+        if: steps.check.outputs.changed == 'true' && github.event_name == 'workflow_dispatch' && github.ref_name == 'qa/simulacion-regresion-wizard-v1.14.3'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
