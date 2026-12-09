@@ -1,6 +1,6 @@
 # Compatibilidad Foundry 14.371 / D&D5e release-6.1.2
 
-Fecha UTC: 2026-12-08T17:50:22.555146+00:00
+Fecha UTC: 2026-12-09T21:24:24.911149+00:00
 Comparación de D&D5e: sin línea base → release-6.1.2
 
 Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fallo de datos/rango; REVISAR requiere comprobación humana.
@@ -21,7 +21,7 @@ Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fa
 | foundryvtt-sinregistrar/translate-dnd5e-sdr2-es | [v1.14.7](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-sdr2-es/releases/tag/v1.14.7) | REVISAR | Babele + JavaScript | d523200184ba |
 | foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron | [v1.14.6](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron/releases/tag/v1.14.6) | REVISAR | Babele + JavaScript | 11c9625a7ce8 |
 | foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es | [v1.14.3](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es/releases/tag/v1.14.3) | REVISAR | Babele + JavaScript | cc970ac45bc1 |
-| foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es | [v1.14.1](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/releases/tag/v1.14.1) | REVISAR | Babele + JavaScript | c5ed46527df2 |
+| foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es | [v1.14.2](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/releases/tag/v1.14.2) | REVISAR | Babele + JavaScript | 4ed99c9b1a70 |
 
 ## QA funcional
 
@@ -134,8 +134,6 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 - **DEPENDENCIES**: Dependencias no instaladas en esta auditoría: dnd-tomb-annihilation
 
 ## foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es
-- **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370
-- **UNVERIFIED**: DND5e 6.1.2: verificación declarada 6.1.1
 - **BABELE_COVERAGE**: JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele
 - **RUNTIME_PENDING**: Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry
 - **DEPENDENCIES**: Dependencias no instaladas en esta auditoría: dnd5e-2024-wizard-schools, dnd-players-handbook
