@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only static audit. Never imports or executes downloaded module code."""
 import argparse, datetime, json, os, re, subprocess, tempfile, urllib.request
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -219,7 +220,35 @@ def audit(root, target, foundry, upstream, old=None):
     status = 'ERROR' if any(f['level']=='error' for f in findings) else 'REVISAR' if findings else 'PASS ESTÁTICO'
     return {'id':manifest.get('id'), 'version':manifest.get('version'), 'type':'Babele + JavaScript' if babele else 'JavaScript/compendios', 'status':status, 'findings':findings}
 
-def markdown(report):
+def qa_markdown(report, reports):
+    foundry = report['foundry']
+    dnd5e = report['tag'].removeprefix('release-')
+    prefix = f'qa-foundry-{foundry}-dnd5e-{dnd5e}-'
+    rows = []
+    for evidence in sorted(reports.glob(f'{prefix}*.json'), reverse=True):
+        date = evidence.stem.removeprefix(prefix)
+        summary = evidence.with_suffix('.md')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) or not summary.is_file():
+            continue
+        try:
+            runtime = load(evidence)['runtime']
+            if (runtime['foundry'], runtime['dnd5e']) != (foundry, dnd5e):
+                continue
+            counts = Counter(case['status'] for case in runtime['results'] if case['id'] not in {'environment', 'cleanup'})
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f'Informe de QA omitido ({evidence.name}): {exc}')
+            continue
+        rows.append(f'| {date} | {counts["pass"]} | {counts["fail"]} | {counts["blocked"]} | '
+                    f'[Informe]({summary.name}) · [JSON]({evidence.name}) |')
+    if not rows:
+        return []
+    return ['', '## QA funcional', '',
+            'Cada ejecución cubre las versiones de módulo y los casos documentados en su informe.',
+            '', '| Fecha | Casos aprobados | Fallos | Bloqueados | Evidencia |',
+            '|---|---:|---:|---:|---|', *rows]
+
+
+def markdown(report, reports):
     lines = [f'# Compatibilidad Foundry {report["foundry"]} / D&D5e {report["tag"]}', '', f'Fecha UTC: {report["date"]}',
              f'Comparación de D&D5e: {report.get("previous") or "sin línea base"} → {report["tag"]}',
              '', 'Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fallo de datos/rango; REVISAR requiere comprobación humana.',
@@ -229,6 +258,7 @@ def markdown(report):
         lines.append(f'| {r["repo"]} | [{r["tag"]}]({r["release_url"]}){channel} | {r["status"]} | {r.get("type", "desconocido")} | {r.get("sha", "")[:12]} |')
     if report['system_out_of_range']:
         lines += ['', '**ERROR:** El manifiesto de D&D5e sitúa esta build de Foundry fuera de su rango declarado.']
+    lines += qa_markdown(report, reports)
     for r in report['modules']:
         lines += ['', f'## {r["repo"]}']
         for f in r['findings']: lines.append(f'- **{f["code"]}**: ' + f['message'].replace('\n', ' ').replace('`', "'"))
@@ -314,10 +344,11 @@ def run_audit(config, reports, *, force=False):
     report['date'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     reports.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    markdown_path.write_text(markdown(report), encoding='utf-8')
+    content = markdown(report, reports)
+    markdown_path.write_text(content, encoding='utf-8')
     state_path.write_text(json.dumps(target_state)+'\n', encoding='utf-8')
     outputs['changed'] = 'true'
-    print(markdown(report))
+    print(content)
     return outputs, 2 if failed else 0
 
 

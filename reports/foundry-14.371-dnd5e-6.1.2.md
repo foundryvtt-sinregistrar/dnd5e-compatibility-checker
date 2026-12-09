@@ -23,6 +23,14 @@ Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fa
 | foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es | [v1.14.3](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es/releases/tag/v1.14.3) | REVISAR | Babele + JavaScript | cc970ac45bc1 |
 | foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es | [v1.14.1](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/releases/tag/v1.14.1) | REVISAR | Babele + JavaScript | c5ed46527df2 |
 
+## QA funcional
+
+Cada ejecución cubre las versiones de módulo y los casos documentados en su informe.
+
+| Fecha | Casos aprobados | Fallos | Bloqueados | Evidencia |
+|---|---:|---:|---:|---|
+| 2026-12-09 | 8 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
+
 ## foundryvtt-sinregistrar/dnd5e-2024-cleric-domains
 - **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370
 - **UNVERIFIED**: DND5e 6.1.2: verificación declarada 6.1.1
