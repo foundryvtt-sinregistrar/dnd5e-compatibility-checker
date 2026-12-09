@@ -235,22 +235,28 @@ def qa_markdown(report, reports):
             runtime = qa['runtime']
             if (runtime['foundry'], runtime['dnd5e']) != (foundry, dnd5e):
                 continue
-            runs = [runtime, *(follow_up['runtime'] for follow_up in qa.get('followUps', []))]
-            counts = Counter(
-                case['status'] for run in runs if (run['foundry'], run['dnd5e']) == (foundry, dnd5e)
-                for case in run['results'] if case['id'] not in {'environment', 'cleanup'}
-            )
+            cycles = [('Ciclo inicial', qa, '')]
+            if clean_cycle := qa.get('cleanReleaseCycle'):
+                cycles.append(('Instalación limpia desde ZIP', clean_cycle, '#ciclo-con-los-siete-zip-publicados'))
+            for label, cycle, anchor in cycles:
+                root_run = cycle['runtime']
+                if (root_run['foundry'], root_run['dnd5e']) != (foundry, dnd5e):
+                    continue
+                runs = [root_run, *(follow_up['runtime'] for follow_up in cycle.get('followUps', []))]
+                counts = Counter(
+                    case['status'] for run in runs if (run['foundry'], run['dnd5e']) == (foundry, dnd5e)
+                    for case in run['results'] if case['id'] not in {'environment', 'cleanup'}
+                )
+                rows.append(f'| {date} | {label} | {counts["pass"]} | {counts["fail"]} | {counts["blocked"]} | '
+                            f'[Informe]({summary.name}{anchor}) · [JSON]({evidence.name}) |')
         except (OSError, ValueError, KeyError, TypeError) as exc:
             print(f'Informe de QA omitido ({evidence.name}): {exc}')
-            continue
-        rows.append(f'| {date} | {counts["pass"]} | {counts["fail"]} | {counts["blocked"]} | '
-                    f'[Informe]({summary.name}) · [JSON]({evidence.name}) |')
     if not rows:
         return []
     return ['', '## QA funcional', '',
             'Cada informe indica las versiones de módulo, los casos iniciales y las comprobaciones adicionales de esa combinación.',
-            '', '| Fecha del ciclo | Casos aprobados | Fallos | Bloqueados | Evidencia |',
-            '|---|---:|---:|---:|---|', *rows]
+            '', '| Fecha del ciclo | Ejecución | Casos aprobados | Fallos | Bloqueados | Evidencia |',
+            '|---|---|---:|---:|---:|---|', *rows]
 
 
 def markdown(report, reports):

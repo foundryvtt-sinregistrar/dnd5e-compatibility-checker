@@ -27,9 +27,10 @@ Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fa
 
 Cada informe indica las versiones de módulo, los casos iniciales y las comprobaciones adicionales de esa combinación.
 
-| Fecha del ciclo | Casos aprobados | Fallos | Bloqueados | Evidencia |
-|---|---:|---:|---:|---|
-| 2026-12-09 | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
+| Fecha del ciclo | Ejecución | Casos aprobados | Fallos | Bloqueados | Evidencia |
+|---|---|---:|---:|---:|---|
+| 2026-12-09 | Ciclo inicial | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
+| 2026-12-09 | Instalación limpia desde ZIP | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#ciclo-con-los-siete-zip-publicados) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 
 ## foundryvtt-sinregistrar/dnd5e-2024-cleric-domains
 - **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370

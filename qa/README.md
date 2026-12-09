@@ -16,6 +16,8 @@ Junto al JSON, identifica si Foundry cargó los archivos extraídos de los ZIP o
 
 Guarda ambos archivos en `reports/` con el nombre base `qa-foundry-CORE-dnd5e-SISTEMA-AAAA-MM-DD`. La sección **QA funcional** del informe de compatibilidad enlaza las ejecuciones de la misma combinación de Foundry y D&D5e. Los recuentos incluyen los casos funcionales del ciclo y los seguimientos de esa misma combinación en `followUps[].runtime`. La comprobación de entorno y la limpieza se conservan en el JSON.
 
+Guarda una repetición desde adjuntos publicados en `cleanReleaseCycle`, con su `runtime`, sus `followUps` y la evidencia de instalación. El informe de compatibilidad muestra esa ejecución en su propia fila. Para confirmar un arreglo de una dependencia durante la misma ejecución, registra la repetición en `recheckAfterPatch`. Los casos repetidos conservan el resultado sin duplicar el recuento de la fila.
+
 ## Regiones de Patrol
 
 Copia [patrol-regions.mjs](patrol-regions.mjs) al mismo directorio de datos que el guion inicial y ejecútalo como GM en `qa-compat-14371-612` con Patrol 5.0.12 activo y su bucle de movimiento detenido.

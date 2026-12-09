@@ -56,6 +56,26 @@ Foundry cargó los módulos propios desde los montajes de desarrollo del contene
 | Patrol Intelligence | Los 17 archivos distintos coincidieron al normalizar los finales de línea. |
 | Dominios y Escuelas | Las diferencias se concentraron en los archivos internos de LevelDB de `packs/classes24`. |
 
-Además, se extrajeron los packs de Dominios y Escuelas desde los ZIP a copias temporales. El lector `classic-level` del contenedor abrió ambas bases, leyó el JSON y encontró **19 y 24 Items** respectivamente. En ambos ZIP, `CURRENT` terminaba en LF y apuntaba al manifiesto legible de la base. Esta comprobación cubre la apertura del pack distribuido. La instalación completa de los siete ZIP en un directorio de datos limpio queda pendiente.
+Además, se extrajeron los packs de Dominios y Escuelas desde los ZIP a copias temporales. El lector `classic-level` del contenedor abrió ambas bases, leyó el JSON y encontró **19 y 24 Items** respectivamente. En ambos ZIP, `CURRENT` terminaba en LF y apuntaba al manifiesto legible de la base. Después se completó el [ciclo con los siete ZIP publicados](#ciclo-con-los-siete-zip-publicados).
+
+## Ciclo con los siete ZIP publicados
+
+El 9 de diciembre, entre las 15:44 y las 15:46 CET, se repitió el ciclo con **Foundry 14.371, D&D5e 6.1.2 y Babele 2.9.1** en `foundryvtt-14.371-qa-releases`. La instancia usó un directorio de datos independiente, un mundo creado desde cero y un puerto limitado a la propia máquina. Se instalaron los siete ZIP con los SHA-256 publicados por GitHub y el ZIP oficial de D&D5e. Foundry cargó los archivos extraídos. Player’s Handbook 3.0.0 y las demás dependencias se copiaron de la instalación autorizada. [Versiones y procedencia en JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json)
+
+| ZIP instalado | Resultado observado |
+| --- | --- |
+| Dominios 1.14.1 | Abrió los 19 documentos, importó Ira de la Tormenta y bloqueó el uso sin objetivo. |
+| Escuelas 2.14.2 | Abrió los 24 documentos, importó Trasposición Benigna y recuperó un uso con el hook de Conjuración. |
+| Spell Advancement 1.14.7 | En el Tramposo Arcano de nivel 3 solo quedó pendiente el avance de conjuros preparados. |
+| Death Token Effects 1.14.7 | El indicador apareció y se retiró al curar, tanto en el token vinculado como en el no vinculado. |
+| Durability Crafting 0.14.0, preliminar | Una operación repetida conservó el desgaste inicial y el cálculo de reparación dio un coste finito. |
+| Patrol Intelligence 0.14.0 | El token persistió el cambio de modo `DM → AUTO → DM`. |
+| Traducción SRD 1.14.7 | Babele mostró «Proyectil mágico» en el compendio y conservó la traducción al importarlo a la ficha. |
+
+Con **Patrol 5.0.12 original**, también pasaron los cuatro casos de regiones. El aviso `patrolArea` se reprodujo al arrancar. La hoja genérica guardó el peso 73, los filtros se respetaron, el token completó su ruta interior y el de borde recorrió los cuatro vértices en 16 pasos y volvió al origen. Sumados a los ocho casos base, fueron **12 aprobados, 0 fallos y 0 bloqueados**.
+
+Se aplicó el [parche documentado](../qa/patch_patrol_sheet.py) solo a la dependencia Patrol en esa instancia y se repitieron los cuatro casos. Tras recargar, desapareció el aviso, se abrió la hoja específica y se guardó el peso 73. Los filtros y ambos recorridos volvieron a pasar. La comprobación de entorno y la limpieza de los datos temporales también pasaron.
+
+Antes del arranque, cada archivo instalado coincidía byte por byte con su entrada en el ZIP. Tras el ciclo, las diferencias se limitaron a los archivos internos de LevelDB de Dominios y Escuelas. El contenedor limpio quedó detenido con sus datos conservados. El contenedor de desarrollo siguió activo.
 
 Este informe complementa la [auditoría estática de GitHub](foundry-14.371-dnd5e-6.1.2.md). La [macro de QA](../qa/foundry-runtime.mjs) documenta las aserciones exactas de cada caso.

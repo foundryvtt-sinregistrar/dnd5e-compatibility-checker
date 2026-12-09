@@ -130,6 +130,417 @@
       }
     }
   ],
+  "cleanReleaseCycle": {
+    "installation": {
+      "system": {
+        "id": "dnd5e",
+        "version": "6.1.2",
+        "zip": "dnd5e-release-6.1.2.zip",
+        "sha256": "fd92fd8a4a74faf8ced20e0e419be056d8f73c96463a242c2db7ad1257ce8348",
+        "files": 1526,
+        "installedBytesMatch": true,
+        "assetUrl": "https://github.com/foundryvtt/dnd5e/releases/download/release-6.1.2/dnd5e-release-6.1.2.zip"
+      },
+      "packages": [
+        {
+          "id": "dnd5e-2024-cleric-domains",
+          "version": "1.14.1",
+          "zip": "dnd5e-2024-cleric-domains-1.14.1.zip",
+          "sha256": "96cb112f6a5d21de53b882146651ce039283085f7fb8ea61741babdedc7225e2",
+          "files": 35,
+          "installedBytesMatch": true,
+          "changedAfterRun": [
+            "packs/classes24/000037.log",
+            "packs/classes24/CURRENT",
+            "packs/classes24/LOG",
+            "packs/classes24/LOG.old",
+            "packs/classes24/MANIFEST-000036"
+          ],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/download/v1.14.1/dnd5e-2024-cleric-domains-1.14.1.zip",
+          "prerelease": false
+        },
+        {
+          "id": "dnd5e-2024-wizard-schools",
+          "version": "2.14.2",
+          "zip": "dnd5e-2024-wizard-schools-2.14.2.zip",
+          "sha256": "8a87c031d8e0c041b561a0aa745b9817f6c798e7b09a44845a956c7afc67a234",
+          "files": 50,
+          "installedBytesMatch": true,
+          "changedAfterRun": [
+            "packs/classes24/000039.log",
+            "packs/classes24/CURRENT",
+            "packs/classes24/LOG",
+            "packs/classes24/LOG.old",
+            "packs/classes24/MANIFEST-000038"
+          ],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/download/v2.14.2/dnd5e-2024-wizard-schools-2.14.2.zip",
+          "prerelease": false
+        },
+        {
+          "id": "dnd5e-death-token-effects",
+          "version": "1.14.7",
+          "zip": "dnd5e-death-token-effects-1.14.7.zip",
+          "sha256": "4ff0e50acb856870e97e5563b16c7442470f122d6262efeb6312369364a1510b",
+          "files": 15,
+          "installedBytesMatch": true,
+          "changedAfterRun": [],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/download/v1.14.7/dnd5e-death-token-effects-1.14.7.zip",
+          "prerelease": false
+        },
+        {
+          "id": "dnd5e-durability-crafting",
+          "version": "0.14.0",
+          "zip": "dnd5e-durability-crafting-v0.14.0.zip",
+          "sha256": "b0e17d229873d8a0df9208504550cf0b7673caf35e65eeb393d240d86f9cefd1",
+          "files": 62,
+          "installedBytesMatch": true,
+          "changedAfterRun": [],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/dnd5e-durability-crafting/releases/download/v0.14.0/dnd5e-durability-crafting-v0.14.0.zip",
+          "prerelease": true
+        },
+        {
+          "id": "dnd5e-spell-advancement",
+          "version": "1.14.7",
+          "zip": "dnd5e-spell-advancement-1.14.7.zip",
+          "sha256": "fb53ca4a0a8648e27533bbe94fefc129274e543217a1da6bb31411d80a596fa0",
+          "files": 38,
+          "installedBytesMatch": true,
+          "changedAfterRun": [],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/dnd5e-spell-advancement/releases/download/v1.14.7/dnd5e-spell-advancement-1.14.7.zip",
+          "prerelease": false
+        },
+        {
+          "id": "patrol-intelligence",
+          "version": "0.14.0",
+          "zip": "patrol-intelligence.zip",
+          "sha256": "d29259ec85cce11fe082a442b4d42ada49a957d8f5b85811d0027a738d3aa294",
+          "files": 27,
+          "installedBytesMatch": true,
+          "changedAfterRun": [],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/patrol-intelligence/releases/download/v0.14.0/patrol-intelligence.zip",
+          "prerelease": false
+        },
+        {
+          "id": "translate-dnd5e-sdr2-es",
+          "version": "1.14.7",
+          "zip": "translate-dnd5e-sdr2-es-1.14.7.zip",
+          "sha256": "2317d9a56cfc21abd80c3875b461ac6e4639c419fe3e851a471d9799eb3af4c7",
+          "files": 28,
+          "installedBytesMatch": true,
+          "changedAfterRun": [],
+          "assetUrl": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-sdr2-es/releases/download/v1.14.7/translate-dnd5e-sdr2-es-1.14.7.zip",
+          "prerelease": false
+        }
+      ],
+      "dependencyVersions": {
+        "babele": "2.9.1",
+        "lib-wrapper": "1.13.5.1",
+        "patrol": "5.0.12",
+        "dnd-players-handbook": "3.0.0",
+        "foundryvtt-es": "14.370.1"
+      },
+      "originalPatrolSha256": "2642285b0d1268f72d394c6c939c52ae01f5c3fb970aa2c2490206e46d20140a",
+      "patrolPatchedSha256": "e22a71c58371d50200c4e71d7750f0e01503f9b744240b3aa480aeea802ad4c2",
+      "image": "felddy/foundryvtt:14.371",
+      "container": "foundryvtt-14.371-qa-releases",
+      "binding": "127.0.0.1:33711",
+      "dataIsolation": "new data directory, one /data mount, new world"
+    },
+    "runners": [
+      {
+        "path": "qa/foundry-runtime.mjs",
+        "sha256": "73ef665b9680d0c467576ac242d78ab06fb6a69455ef1ca717cfa6aa273c4001"
+      },
+      {
+        "path": "qa/patrol-regions.mjs",
+        "sha256": "7d9fd556ab8247e8dbec75761aded39e58ab296c8f3aef35e34c3f17f0e2cee6"
+      }
+    ],
+    "runtime": {
+      "date": "2026-12-09T14:44:45.304Z",
+      "dnd5e": "6.1.2",
+      "foundry": "14.371",
+      "language": "es",
+      "modules": {
+        "babele": {
+          "active": true,
+          "version": "2.9.1"
+        },
+        "dnd-players-handbook": {
+          "active": true,
+          "version": "3.0.0"
+        },
+        "dnd5e-2024-cleric-domains": {
+          "active": true,
+          "version": "1.14.1"
+        },
+        "dnd5e-2024-wizard-schools": {
+          "active": true,
+          "version": "2.14.2"
+        },
+        "dnd5e-death-token-effects": {
+          "active": true,
+          "version": "1.14.7"
+        },
+        "dnd5e-durability-crafting": {
+          "active": true,
+          "version": "0.14.0"
+        },
+        "dnd5e-spell-advancement": {
+          "active": true,
+          "version": "1.14.7"
+        },
+        "lib-wrapper": {
+          "active": true,
+          "version": "1.13.5.1"
+        },
+        "patrol": {
+          "active": true,
+          "version": "5.0.12"
+        },
+        "patrol-intelligence": {
+          "active": true,
+          "version": "0.14.0"
+        },
+        "translate-dnd5e-sdr2-es": {
+          "active": true,
+          "version": "1.14.7"
+        }
+      },
+      "results": [
+        {
+          "detail": "Foundry 14.371 / D&D5e 6.1.2",
+          "id": "environment",
+          "status": "pass"
+        },
+        {
+          "detail": "19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo",
+          "id": "cleric-pack-and-hook",
+          "status": "pass"
+        },
+        {
+          "detail": "24 documentos, importación de Trasposición Benigna y recuperación de un uso",
+          "id": "wizard-pack-and-hook",
+          "status": "pass"
+        },
+        {
+          "detail": "Tramposo Arcano de nivel 3 con solo el avance de conjuros preparados pendiente",
+          "id": "spell-advancement",
+          "status": "pass"
+        },
+        {
+          "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar",
+          "id": "death-effects-linked",
+          "status": "pass"
+        },
+        {
+          "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar",
+          "id": "death-effects-unlinked",
+          "status": "pass"
+        },
+        {
+          "detail": "Desgaste idempotente y coste de reparación calculado",
+          "id": "durability-write",
+          "status": "pass"
+        },
+        {
+          "detail": "Modo DM → AUTO → DM persistido",
+          "id": "patrol-token-mode",
+          "status": "pass"
+        },
+        {
+          "detail": "Proyectil mágico traducido en el compendio y en la ficha",
+          "id": "babele-srd-spell",
+          "status": "pass"
+        },
+        {
+          "detail": "Eliminación de la escena y documentos temporales",
+          "id": "cleanup",
+          "status": "pass"
+        }
+      ],
+      "world": "qa-compat-14371-612"
+    },
+    "followUps": [
+      {
+        "id": "patrol-regions-original",
+        "startupWarning": {
+          "date": "2026-12-09T14:44:30.342Z",
+          "message": "Unable to register sheet \"patrol.PatrolRegionBehaviorConfig\" for unknown RegionBehavior sub-type \"patrolArea\"."
+        },
+        "runtime": {
+          "date": "2026-12-09T14:44:59.382Z",
+          "dnd5e": "6.1.2",
+          "foundry": "14.371",
+          "patrol": "5.0.12",
+          "patrolIntelligence": "0.14.0",
+          "registration": {
+            "bareModel": false,
+            "defaultSheetId": "core.RegionBehaviorConfig",
+            "qualifiedModel": true,
+            "qualifiedSheetIds": [
+              "core.RegionBehaviorConfig"
+            ],
+            "selectedSheet": "RegionBehaviorConfig",
+            "sheetFields": [
+              "system.type",
+              "system.backAndForth",
+              "system.whitelist",
+              "system.blacklist",
+              "system.weight",
+              "system.doorBehavior",
+              "system.leaveDoorOpen",
+              "system.darkness.min",
+              "system.darkness.max"
+            ]
+          },
+          "results": [
+            {
+              "detail": {
+                "sheet": "RegionBehaviorConfig",
+                "type": "patrol.patrolArea",
+                "weight": 73
+              },
+              "id": "registered-model-and-sheet",
+              "status": "pass"
+            },
+            {
+              "detail": "Listas de permitidos y excluidos, deshabilitación y reactivación aplicadas",
+              "id": "region-filters",
+              "status": "pass"
+            },
+            {
+              "detail": {
+                "from": {
+                  "x": 300,
+                  "y": 300
+                },
+                "steps": 1,
+                "to": {
+                  "x": 200,
+                  "y": 300
+                }
+              },
+              "id": "area-movement",
+              "status": "pass"
+            },
+            {
+              "detail": {
+                "corners": 4,
+                "from": {
+                  "x": 900,
+                  "y": 200
+                },
+                "steps": 16,
+                "to": {
+                  "x": 900,
+                  "y": 200
+                }
+              },
+              "id": "edge-movement",
+              "status": "pass"
+            },
+            {
+              "detail": "Pausa restaurada y escena, regiones, tokens y actor eliminados",
+              "id": "cleanup",
+              "status": "pass"
+            }
+          ],
+          "world": "qa-compat-14371-612"
+        }
+      }
+    ],
+    "recheckAfterPatch": {
+      "path": "qa/patch_patrol_sheet.py",
+      "scope": "local-patrol-dependency-only",
+      "startup": {
+        "reloadAt": "2026-12-09T14:45:58.712Z",
+        "checkedWarning": "PatrolRegionBehaviorConfig",
+        "matchingWarnings": []
+      },
+      "runtime": {
+        "date": "2026-12-09T14:46:11.209Z",
+        "dnd5e": "6.1.2",
+        "foundry": "14.371",
+        "patrol": "5.0.12",
+        "patrolIntelligence": "0.14.0",
+        "registration": {
+          "bareModel": false,
+          "defaultSheetId": "patrol.PatrolRegionBehaviorConfig",
+          "qualifiedModel": true,
+          "qualifiedSheetIds": [
+            "core.RegionBehaviorConfig",
+            "patrol.PatrolRegionBehaviorConfig"
+          ],
+          "selectedSheet": "PatrolRegionBehaviorConfig",
+          "sheetFields": [
+            "system.type",
+            "system.backAndForth",
+            "system.whitelist",
+            "system.blacklist",
+            "system.weight",
+            "system.doorBehavior",
+            "system.leaveDoorOpen",
+            "system.darkness.min",
+            "system.darkness.max"
+          ]
+        },
+        "results": [
+          {
+            "detail": {
+              "sheet": "PatrolRegionBehaviorConfig",
+              "type": "patrol.patrolArea",
+              "weight": 73
+            },
+            "id": "registered-model-and-sheet",
+            "status": "pass"
+          },
+          {
+            "detail": "Listas de permitidos y excluidos, deshabilitación y reactivación aplicadas",
+            "id": "region-filters",
+            "status": "pass"
+          },
+          {
+            "detail": {
+              "from": {
+                "x": 300,
+                "y": 300
+              },
+              "steps": 2,
+              "to": {
+                "x": 200,
+                "y": 200
+              }
+            },
+            "id": "area-movement",
+            "status": "pass"
+          },
+          {
+            "detail": {
+              "corners": 4,
+              "from": {
+                "x": 900,
+                "y": 200
+              },
+              "steps": 16,
+              "to": {
+                "x": 900,
+                "y": 200
+              }
+            },
+            "id": "edge-movement",
+            "status": "pass"
+          },
+          {
+            "detail": "Pausa restaurada y escena, regiones, tokens y actor eliminados",
+            "id": "cleanup",
+            "status": "pass"
+          }
+        ],
+        "world": "qa-compat-14371-612"
+      }
+    }
+  },
   "packageComparison": {
     "runtimeSource": "development-bind-mounts",
     "archiveSource": "cached-public-release-assets-2026-11-27",
