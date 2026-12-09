@@ -544,12 +544,12 @@
     },
     {
       "repo": "foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es",
-      "tag": "v1.14.4",
-      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/commit/463876df3ea2296f8fec30bcbb9416fef0f244f7",
+      "tag": "v1.14.5",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/commit/5147210b7b8658f554fcb2be8fc3af53127ec8e1",
       "prerelease": true,
-      "sha": "463876df3ea2296f8fec30bcbb9416fef0f244f7",
+      "sha": "5147210b7b8658f554fcb2be8fc3af53127ec8e1",
       "id": "translate-dnd5e-wizard-schools-2024-es",
-      "version": "1.14.4",
+      "version": "1.14.5",
       "type": "Babele + JavaScript",
       "status": "REVISAR",
       "findings": [
@@ -573,5 +573,5 @@
   ],
   "upstream_sha": "75750bf1b8bd79f8448af40495c8bb5c99f49551",
   "system_out_of_range": false,
-  "date": "2026-12-09T22:27:48.901270+00:00"
+  "date": "2026-12-09T22:49:58.847594+00:00"
 }
