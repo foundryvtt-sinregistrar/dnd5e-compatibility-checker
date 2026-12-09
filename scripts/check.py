@@ -231,10 +231,15 @@ def qa_markdown(report, reports):
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) or not summary.is_file():
             continue
         try:
-            runtime = load(evidence)['runtime']
+            qa = load(evidence)
+            runtime = qa['runtime']
             if (runtime['foundry'], runtime['dnd5e']) != (foundry, dnd5e):
                 continue
-            counts = Counter(case['status'] for case in runtime['results'] if case['id'] not in {'environment', 'cleanup'})
+            runs = [runtime, *(follow_up['runtime'] for follow_up in qa.get('followUps', []))]
+            counts = Counter(
+                case['status'] for run in runs if (run['foundry'], run['dnd5e']) == (foundry, dnd5e)
+                for case in run['results'] if case['id'] not in {'environment', 'cleanup'}
+            )
         except (OSError, ValueError, KeyError, TypeError) as exc:
             print(f'Informe de QA omitido ({evidence.name}): {exc}')
             continue
@@ -243,8 +248,8 @@ def qa_markdown(report, reports):
     if not rows:
         return []
     return ['', '## QA funcional', '',
-            'Cada ejecución cubre las versiones de módulo y los casos documentados en su informe.',
-            '', '| Fecha | Casos aprobados | Fallos | Bloqueados | Evidencia |',
+            'Cada informe indica las versiones de módulo, los casos iniciales y las comprobaciones adicionales de esa combinación.',
+            '', '| Fecha del ciclo | Casos aprobados | Fallos | Bloqueados | Evidencia |',
             '|---|---:|---:|---:|---|', *rows]
 
 

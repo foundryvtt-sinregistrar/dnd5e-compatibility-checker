@@ -15,7 +15,22 @@ El 9 de diciembre de 2026 a las 14:48 CET, el mundo `qa-compat-14371-612` pasó 
 | Patrol Intelligence 0.14.0 | El token persistió el cambio de modo `DM → AUTO → DM`. |
 | Traducción SRD 1.14.7 con Babele 2.9.1 | Mostró «Proyectil mágico» en el compendio y conservó el nombre traducido en la ficha importada. |
 
-Al arrancar, Patrol emitió un aviso de registro de hoja para el subtipo de región `patrolArea`. El caso del ciclo comprobó el modo del token. Queda pendiente comprobar la configuración y ejecución de regiones de patrulla. Los casos con Player’s Handbook usaron la copia autorizada del entorno. El resultado de Babele cubre una importación de SRD.
+Los casos con Player’s Handbook usaron la copia autorizada del entorno. El resultado de Babele cubre una importación de SRD. La comprobación del aviso de Patrol se recoge a continuación.
+
+## Seguimiento de las regiones de Patrol
+
+El 9 de diciembre a las 15:13 CET, los **cuatro casos de regiones** pasaron en el mismo mundo con Patrol 5.0.12 y Patrol Intelligence 0.14.0. La limpieza y la restauración de la pausa también pasaron. [Resultados y procedencia en JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json)
+
+Al recargar Foundry se reprodujo el aviso. El código instalado de Patrol registra el modelo como `patrol.patrolArea` y solicita su hoja específica con `types: ["patrolArea"]`. Foundry solo tenía el modelo cualificado y rechazó ese registro de hoja. En ejecución, la hoja disponible fue `core.RegionBehaviorConfig`. Esta hoja genérica mostró los controles de Patrol a partir del modelo y guardó los cambios desde la interfaz. [Documentación de registro de hojas de Foundry 14](https://foundryvtt.com/api/v14/modules/foundry.applications.sheets.html#registration)
+
+| Caso | Resultado observado |
+| --- | --- |
+| Hoja y persistencia | La hoja mostró los campos del comportamiento. Al guardar desde el control de peso se conservó el valor 73 y la lista de permitidos. |
+| Filtros | Cada token solo podía elegir su región permitida. La exclusión tuvo prioridad y la región volvió a estar disponible al reactivarla. |
+| Modo de área | El token completó los 2 pasos calculados y su ruta quedó dentro de la región. |
+| Modo de borde | El token recorrió los cuatro vértices en 16 pasos y volvió a su posición inicial. |
+
+La comprobación cubrió regiones rectangulares en cuadrícula, sin combate, muros ni puertas. El primer intento de automatizar la entrada del peso mediante el campo numérico no guardó el cambio. La repetición con el control deslizante confirmó el valor antes de enviar el formulario y verificó su persistencia. [Guion reproducible de regiones](../qa/patrol-regions.mjs)
 
 ## Procedencia de los paquetes
 

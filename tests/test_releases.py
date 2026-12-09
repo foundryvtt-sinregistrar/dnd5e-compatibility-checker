@@ -102,7 +102,7 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertEqual(self.module_clones(), [('owner/a', 'v1'), ('owner/b', 'v1')])
 
     def test_links_functional_results_for_the_same_version_pair(self):
-        def record(stem, foundry, dnd5e):
+        def record(stem, foundry, dnd5e, follow_ups=None):
             path = self.reports / f'{stem}.json'
             path.write_text(json.dumps({'runtime': {
                 'foundry': foundry,
@@ -113,20 +113,28 @@ class ReleaseAuditTests(unittest.TestCase):
                     {'id': 'translation', 'status': 'blocked'},
                     {'id': 'cleanup', 'status': 'pass'},
                 ],
-            }}), encoding='utf-8')
+            }, 'followUps': follow_ups or []}), encoding='utf-8')
             path.with_suffix('.md').write_text('# QA', encoding='utf-8')
 
         match = 'qa-foundry-14.371-dnd5e-6.1.2-2026-12-09'
         other = 'qa-foundry-14.372-dnd5e-6.1.2-2026-12-09'
         mismatch = 'qa-foundry-14.371-dnd5e-6.1.2-2026-12-10'
-        record(match, '14.371', '6.1.2')
+        record(match, '14.371', '6.1.2', [
+            {'runtime': {'foundry': '14.371', 'dnd5e': '6.1.2', 'results': [
+                {'id': 'patrol-area', 'status': 'pass'},
+                {'id': 'cleanup', 'status': 'pass'},
+            ]}},
+            {'runtime': {'foundry': '14.372', 'dnd5e': '6.1.2', 'results': [
+                {'id': 'patrol-edge', 'status': 'fail'},
+            ]}},
+        ])
         record(other, '14.372', '6.1.2')
         record(mismatch, '14.371', '6.1.3')
 
         outputs, status = run_audit(self.config, self.reports, force=True)
         self.assertEqual(status, 0)
         rendered = Path(outputs['report']).read_text(encoding='utf-8')
-        self.assertIn(f'| 2026-12-09 | 1 | 0 | 1 | [Informe]({match}.md) · [JSON]({match}.json) |', rendered)
+        self.assertIn(f'| 2026-12-09 | 2 | 0 | 1 | [Informe]({match}.md) · [JSON]({match}.json) |', rendered)
         self.assertNotIn(other, rendered)
         self.assertNotIn(mismatch, rendered)
 

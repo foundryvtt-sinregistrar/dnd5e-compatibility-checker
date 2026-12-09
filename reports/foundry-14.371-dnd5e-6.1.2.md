@@ -25,11 +25,11 @@ Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fa
 
 ## QA funcional
 
-Cada ejecución cubre las versiones de módulo y los casos documentados en su informe.
+Cada informe indica las versiones de módulo, los casos iniciales y las comprobaciones adicionales de esa combinación.
 
-| Fecha | Casos aprobados | Fallos | Bloqueados | Evidencia |
+| Fecha del ciclo | Casos aprobados | Fallos | Bloqueados | Evidencia |
 |---|---:|---:|---:|---|
-| 2026-12-09 | 8 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
+| 2026-12-09 | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 
 ## foundryvtt-sinregistrar/dnd5e-2024-cleric-domains
 - **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370
