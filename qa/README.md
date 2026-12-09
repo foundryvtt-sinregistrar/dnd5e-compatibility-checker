@@ -53,6 +53,8 @@ Cada informe enlaza a su auditoría estática y conserva la solicitud exacta, el
 
 Al publicarse en `main` una ejecución completada con algún fallo en juego, GitHub abre un Issue por huella de QA y lo enlaza al informe en ambos sentidos. La repetición conserva el mismo Issue aunque esté cerrado. Los bloqueos y fallos de instalación o limpieza quedan registrados en el informe. El workflow **Avisos de regresión funcional de QA** permite repetir manualmente la publicación.
 
+El mismo workflow cierra el Issue como completado cuando una ejecución posterior aprueba todos los casos que motivaron el aviso y verifica los ZIP de la nueva combinación. Debe avanzar alguna versión de Foundry, D&D5e o de los módulos del ciclo y se deben conservar o actualizar las demás. El Issue conserva el enlace a la regresión y recibe el enlace al informe de recuperación, que también referencia al Issue.
+
 ### Instalación local en Windows
 
 Usa Docker Desktop, Edge, Node.js, Python 3.12 o posterior y una cuenta de Windows con acceso de escritura SSH al repositorio. La tarea corre con esa cuenta mientras su sesión esté iniciada, incluso si está bloqueada. Antes de registrar la tarea, ejecuta `npm ci --prefix qa --ignore-scripts`.
