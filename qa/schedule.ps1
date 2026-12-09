@@ -16,7 +16,10 @@ if ($Run) {
         Move-Item -LiteralPath $log -Destination "$log.previous" -Force
     }
     "[{0:O}] QA" -f (Get-Date) | Out-File -LiteralPath $log -Append -Encoding Unicode
-    & $Python -u $scriptPath --config $Config *>> $log
+    $pythonPath = (Get-Command -Name $Python -CommandType Application).Source
+    # Windows PowerShell convierte la salida de stderr de un comando nativo en errores.
+    $ErrorActionPreference = 'Continue'
+    & $pythonPath -u $scriptPath --config $Config *>> $log
     exit $LASTEXITCODE
 }
 
