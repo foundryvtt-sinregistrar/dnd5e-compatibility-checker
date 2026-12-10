@@ -64,6 +64,12 @@ python -X utf8 scripts/check.py
 
 La primera ejecución crea el informe para el par estable detectado. En ejecuciones posteriores, `--force` vuelve a auditar todos los módulos publicados. La auditoría trabaja con las versiones que ofrecen las fuentes oficiales y puede ejecutarse desde una máquina sin Foundry instalado.
 
+## Distribución del checker
+
+Ejecuta [Release](https://github.com/foundryvtt-sinregistrar/dnd5e-compatibility-checker/actions/workflows/release.yml) manualmente para probar el commit seleccionado y descargar el ZIP y `SHA256SUMS.txt` desde los artefactos de Actions. El ZIP incluye el código, la configuración, las pruebas y los workflows. Los informes históricos se consultan en el repositorio.
+
+Al subir una etiqueta `v*`, el mismo workflow prepara un borrador a partir del paquete validado. Si GitHub devuelve un error durante la creación o la subida, el workflow consulta el borrador de nuevo y continúa con los adjuntos pendientes.
+
 ## Documentación de módulos
 
 Los módulos nuevos se revisan también frente a la [guía documental](DOCUMENTATION.md). El auditor comprueba que incluyan `README.md` y `README.en.md` enlazados entre sí, el manifiesto de la última release y un `CHANGELOG.md` con `[Unreleased]`, versiones entre corchetes y al menos una categoría editorial por versión publicada. Los incumplimientos se informan como **REVISAR** para no confundir una deficiencia documental con un fallo funcional.

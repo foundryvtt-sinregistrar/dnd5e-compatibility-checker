@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Probar y empaquetar el checker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Ejecutar pruebas del checker y de publicación
+        run: python -B -m unittest discover -s tests -v
+      - name: Crear ZIP y verificar su suma
+        shell: bash
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=dnd5e-compatibility-checker/ \
+            --output=dist/dnd5e-compatibility-checker.zip HEAD -- \
+            .github .gitignore README.md DOCUMENTATION.md config qa scripts tests
+          cd dist
+          sha256sum dnd5e-compatibility-checker.zip > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          python - <<'PY'
+          from zipfile import ZipFile
+
+          with ZipFile("dnd5e-compatibility-checker.zip") as package:
+              bad_file = package.testzip()
+          if bad_file is not None:
+              raise SystemExit(f"Archivo dañado en el ZIP: {bad_file}")
+          PY
+      - name: Guardar el paquete en GitHub Actions
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-assets
+          path: |
+            dist/dnd5e-compatibility-checker.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: Preparar borrador de release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v6
+        with:
+          name: release-assets
+          path: dist
+      - name: Crear o reanudar el borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          python -B scripts/prepare_release.py "$RELEASE_TAG" dist/dnd5e-compatibility-checker.zip dist/SHA256SUMS.txt
