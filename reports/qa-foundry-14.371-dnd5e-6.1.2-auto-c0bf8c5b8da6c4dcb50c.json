@@ -1,0 +1,783 @@
+{
+  "date": "2026-12-10T22:09:02.373148+00:00",
+  "request": {
+    "foundry": "14.371",
+    "system": {
+      "repo": "foundryvtt/dnd5e",
+      "tag": "release-6.1.2",
+      "sha": "75750bf1b8bd79f8448af40495c8bb5c99f49551"
+    },
+    "modules": [
+      {
+        "repo": "foundryvtt-sinregistrar/dnd5e-2024-cleric-domains",
+        "id": "dnd5e-2024-cleric-domains",
+        "tag": "v1.14.2",
+        "version": "1.14.2",
+        "sha": "2a0fd7b86d2f8e53bb9710f0ca9fa45e43794bbc"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/dnd5e-2024-wizard-schools",
+        "id": "dnd5e-2024-wizard-schools",
+        "tag": "v2.14.3",
+        "version": "2.14.3",
+        "sha": "d0eebeaf45be1d407d214b6278f46148ba8ea6a7"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/dnd5e-death-token-effects",
+        "id": "dnd5e-death-token-effects",
+        "tag": "v1.14.7",
+        "version": "1.14.7",
+        "sha": "baca8ccbaf7d7666abe0cb9fee6d405dd85fdd95"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/dnd5e-durability-crafting",
+        "id": "dnd5e-durability-crafting",
+        "tag": "v0.14.0",
+        "version": "0.14.0",
+        "sha": "c672034b0767a7448f24db7beaff167cb000bf65"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/dnd5e-spell-advancement",
+        "id": "dnd5e-spell-advancement",
+        "tag": "v1.14.7",
+        "version": "1.14.7",
+        "sha": "55dded5ad24a0a96098f09facab694a3a1cbb191"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/patrol-intelligence",
+        "id": "patrol-intelligence",
+        "tag": "v0.14.0",
+        "version": "0.14.0",
+        "sha": "2017c07f2cf889bee5130db46f023f861e9c8202"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es",
+        "id": "translate-dnd5e-cleric-domains-2024-es",
+        "tag": "v1.14.3",
+        "version": "1.14.3",
+        "sha": "05e907a43af8211f719784217573d1c10922ddb4"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es",
+        "id": "translate-dnd5e-dm-2024-es",
+        "tag": "v1.14.3",
+        "version": "1.14.3",
+        "sha": "c7f35b2bf2c7d71578f700a0e0854b4df77a1b38"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es",
+        "id": "translate-dnd5e-mm-2024-es",
+        "tag": "v1.14.5",
+        "version": "1.14.5",
+        "sha": "98e2d5f39cd526c36ad44dcfb833342091da3982"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es",
+        "id": "translate-dnd5e-phandelver-below-es",
+        "tag": "v1.14.4",
+        "version": "1.14.4",
+        "sha": "2e52cc77657de6ec212c655444b35c2021b33789"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-phb-2024-es",
+        "id": "translate-dnd5e-phb-2024-es",
+        "tag": "v1.14.6",
+        "version": "1.14.6",
+        "sha": "dd472074637fb0da2804425b1fb227050337f7c6"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-sdr2-es",
+        "id": "translate-dnd5e-sdr2-es",
+        "tag": "v1.14.7",
+        "version": "1.14.7",
+        "sha": "d523200184ba7d5f9cbd9078ea769361f711ecc2"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron",
+        "id": "translate-dnd5e-tashas-cauldron",
+        "tag": "v1.14.6",
+        "version": "1.14.6",
+        "sha": "11c9625a7ce83dde12286d98fe0584590d4d44e1"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es",
+        "id": "translate-dnd5e-tomb-annihilation-es",
+        "tag": "v1.14.3",
+        "version": "1.14.3",
+        "sha": "cc970ac45bc119e0c5e5559d0cfc587c9e179228"
+      },
+      {
+        "repo": "foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es",
+        "id": "translate-dnd5e-wizard-schools-2024-es",
+        "tag": "v1.14.2",
+        "version": "1.14.2",
+        "sha": "4ed99c9b1a70593590e4b4bc8ab2e6933dda2fc4"
+      }
+    ]
+  },
+  "status": "complete",
+  "assets": {
+    "dnd5e-2024-cleric-domains": {
+      "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/download/v1.14.2/dnd5e-2024-cleric-domains.zip",
+      "sha256": "5dca3f0e9092750eb7d698037244e4a18b27d1ba214768d8f7c3d7696d40061b",
+      "publishedDigest": "sha256:5dca3f0e9092750eb7d698037244e4a18b27d1ba214768d8f7c3d7696d40061b",
+      "loaded": true
+    },
+    "dnd5e-2024-wizard-schools": {
+      "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/download/v2.14.3/dnd5e-2024-wizard-schools.zip",
+      "sha256": "2c7ea87749c80bab5cf0cc40f11ef09fd20a4aef74c6af2344a17e89a7b8a18a",
+      "publishedDigest": "sha256:2c7ea87749c80bab5cf0cc40f11ef09fd20a4aef74c6af2344a17e89a7b8a18a",
+      "loaded": true
+    },
+    "dnd5e-death-token-effects": {
+      "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/download/v1.14.7/dnd5e-death-token-effects.zip",
+      "sha256": "4ff0e50acb856870e97e5563b16c7442470f122d6262efeb6312369364a1510b",
+      "publishedDigest": "sha256:4ff0e50acb856870e97e5563b16c7442470f122d6262efeb6312369364a1510b",
+      "loaded": true
+    },
+    "dnd5e-durability-crafting": {
+      "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-durability-crafting/releases/download/v0.14.0/dnd5e-durability-crafting-v0.14.0.zip",
+      "sha256": "b0e17d229873d8a0df9208504550cf0b7673caf35e65eeb393d240d86f9cefd1",
+      "publishedDigest": "sha256:b0e17d229873d8a0df9208504550cf0b7673caf35e65eeb393d240d86f9cefd1",
+      "loaded": true
+    },
+    "dnd5e-spell-advancement": {
+      "url": "https://github.com/foundryvtt-sinregistrar/dnd5e-spell-advancement/releases/download/v1.14.7/dnd5e-spell-advancement.zip",
+      "sha256": "fb53ca4a0a8648e27533bbe94fefc129274e543217a1da6bb31411d80a596fa0",
+      "publishedDigest": "sha256:fb53ca4a0a8648e27533bbe94fefc129274e543217a1da6bb31411d80a596fa0",
+      "loaded": true
+    },
+    "patrol-intelligence": {
+      "url": "https://github.com/foundryvtt-sinregistrar/patrol-intelligence/releases/download/v0.14.0/patrol-intelligence.zip",
+      "sha256": "d29259ec85cce11fe082a442b4d42ada49a957d8f5b85811d0027a738d3aa294",
+      "publishedDigest": "sha256:d29259ec85cce11fe082a442b4d42ada49a957d8f5b85811d0027a738d3aa294",
+      "loaded": true
+    },
+    "translate-dnd5e-cleric-domains-2024-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es/releases/download/v1.14.3/translate-dnd5e-cleric-domains-2024-es.zip",
+      "sha256": "0009142bcf49b0a9a62b620dd8803d779f0a95dffc9e01898edeced1e82b3b81",
+      "publishedDigest": "sha256:0009142bcf49b0a9a62b620dd8803d779f0a95dffc9e01898edeced1e82b3b81",
+      "loaded": true
+    },
+    "translate-dnd5e-dm-2024-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es/releases/download/v1.14.3/translate-dnd5e-dm-2024-es.zip",
+      "sha256": "fb3bdb52c026b4dbb02061f79cfdc0e8ae0e731ff8d38ddcd9b4663876d0af65",
+      "publishedDigest": "sha256:fb3bdb52c026b4dbb02061f79cfdc0e8ae0e731ff8d38ddcd9b4663876d0af65",
+      "loaded": true
+    },
+    "translate-dnd5e-mm-2024-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es/releases/download/v1.14.5/translate-dnd5e-mm-2024-es.zip",
+      "sha256": "f4948d4e510d7211f4afc3c1b8388113ea01fff103b28046d8f47fe7716444ef",
+      "publishedDigest": "sha256:f4948d4e510d7211f4afc3c1b8388113ea01fff103b28046d8f47fe7716444ef",
+      "loaded": true
+    },
+    "translate-dnd5e-phandelver-below-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es/releases/download/v1.14.4/translate-dnd5e-phandelver-below-es.zip",
+      "sha256": "ad565a114088afc179b0ce37a40594df320f116c50efd314a1a585c4bc7ca228",
+      "publishedDigest": "sha256:ad565a114088afc179b0ce37a40594df320f116c50efd314a1a585c4bc7ca228",
+      "loaded": true
+    },
+    "translate-dnd5e-phb-2024-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-phb-2024-es/releases/download/v1.14.6/translate-dnd5e-phb-2024-es.zip",
+      "sha256": "e52073c31e6a0ededf6862b90545efc2e80a46a51be18be5849a235b1aaed8ab",
+      "publishedDigest": "sha256:e52073c31e6a0ededf6862b90545efc2e80a46a51be18be5849a235b1aaed8ab",
+      "loaded": true
+    },
+    "translate-dnd5e-sdr2-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-sdr2-es/releases/download/v1.14.7/translate-dnd5e-sdr2-es.zip",
+      "sha256": "2317d9a56cfc21abd80c3875b461ac6e4639c419fe3e851a471d9799eb3af4c7",
+      "publishedDigest": "sha256:2317d9a56cfc21abd80c3875b461ac6e4639c419fe3e851a471d9799eb3af4c7",
+      "loaded": true
+    },
+    "translate-dnd5e-tashas-cauldron": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tashas-cauldron/releases/download/v1.14.6/translate-dnd5e-tashas-cauldron-es-1.14.6.zip",
+      "sha256": "10192526555b5dd02dbae392993894682ed53299f565306f126d61a842002624",
+      "publishedDigest": "sha256:10192526555b5dd02dbae392993894682ed53299f565306f126d61a842002624",
+      "loaded": true
+    },
+    "translate-dnd5e-tomb-annihilation-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-tomb-annihilation-es/releases/download/v1.14.3/translate-dnd5e-tomb-annihilation-es.zip",
+      "sha256": "997814b75892003cb1bc8bf29fe27a6b998269ed23b4eb35208ca968f7bae371",
+      "publishedDigest": "sha256:997814b75892003cb1bc8bf29fe27a6b998269ed23b4eb35208ca968f7bae371",
+      "loaded": true
+    },
+    "translate-dnd5e-wizard-schools-2024-es": {
+      "url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-wizard-schools-2024-es/releases/download/v1.14.2/translate-dnd5e-wizard-schools-2024-es.zip",
+      "sha256": "a695bab49be3fd3b0af92db6ab244898fc4fc164da7f91d9b1cc1a1f27957c30",
+      "publishedDigest": "sha256:a695bab49be3fd3b0af92db6ab244898fc4fc164da7f91d9b1cc1a1f27957c30",
+      "loaded": true
+    }
+  },
+  "dependencies": {
+    "babele": "2.9.1",
+    "lib-wrapper": "1.13.5.1",
+    "dnd-players-handbook": "3.0.0",
+    "patrol": "5.0.12",
+    "foundryvtt-es": "14.370.1",
+    "dnd-dungeon-masters-guide": "3.0.0",
+    "dnd-monster-manual": "1.4.0",
+    "dnd-phandelver-below": "3.1.0",
+    "dnd-tashas-cauldron": "4.0.0",
+    "dnd-tomb-annihilation": "2.0.0"
+  },
+  "cases": [
+    {
+      "id": "cleric-pack-and-hook",
+      "status": "pass",
+      "detail": "19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo"
+    },
+    {
+      "id": "wizard-pack-and-hook",
+      "status": "pass",
+      "detail": {
+        "documents": 24,
+        "label": "Usar",
+        "translationVersion": "1.14.2",
+        "expectedLabel": "Usar",
+        "spent": 1,
+        "recovered": true
+      }
+    },
+    {
+      "id": "spell-advancement",
+      "status": "pass",
+      "detail": "Tramposo Arcano de nivel 3 con solo el avance de conjuros preparados pendiente"
+    },
+    {
+      "id": "death-effects-linked",
+      "status": "pass",
+      "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
+    },
+    {
+      "id": "death-effects-unlinked",
+      "status": "pass",
+      "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
+    },
+    {
+      "id": "durability-write",
+      "status": "pass",
+      "detail": "Desgaste idempotente y coste de reparación calculado"
+    },
+    {
+      "id": "patrol-token-mode",
+      "status": "pass",
+      "detail": "Modo DM → AUTO → DM persistido"
+    },
+    {
+      "id": "babele-srd-spell",
+      "status": "pass",
+      "detail": "Proyectil mágico traducido en el compendio y en la ficha"
+    },
+    {
+      "id": "translate-dnd5e-cleric-domains-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd5e-2024-cleric-domains.classes24",
+        "id": "cl24WrathStorm01",
+        "original": "Wrath of the Storm",
+        "name": "Ira de la Tormenta",
+        "activity": "Ira de la Tormenta",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-wizard-schools-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd5e-2024-wizard-schools.classes24",
+        "id": "wz24BenignTrn001",
+        "original": "Benign Transposition",
+        "name": "Trasposición Benigna",
+        "activity": "Usar",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-dm-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-dungeon-masters-guide.tables",
+        "id": "dmgAdventureClim",
+        "original": "Adventure Climax",
+        "name": "Clímax para aventuras",
+        "roll": {
+          "total": 1,
+          "resultId": "Lei7pLDJJa4lvIom",
+          "translated": true
+        },
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-mm-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-monster-manual.actors",
+        "id": "mmAdultBlackDrag",
+        "original": "Adult Black Dragon",
+        "name": "Dragón negro adulto",
+        "attack": "Aliento ácido",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-phandelver-below-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-phandelver-below.pbso-bestiary",
+        "id": "7EmUVycEASn7SFL0",
+        "original": "Violet Fungus",
+        "name": "Hongo violeta",
+        "attack": "Toque putrefacto",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-phb-2024-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-players-handbook.spells",
+        "id": "phbsplAlarm00000",
+        "original": "Alarm",
+        "name": "Alarma",
+        "activity": "Lanzar sobre un área",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-tashas-cauldron",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-tashas-cauldron.tcoe-magic-items",
+        "id": "tcoeArcgrimp1000",
+        "original": "Arcane Grimoire +1",
+        "name": "Grimorio arcano +1",
+        "sheet": true
+      }
+    },
+    {
+      "id": "translate-dnd5e-tomb-annihilation-es",
+      "status": "pass",
+      "detail": {
+        "pack": "dnd-tomb-annihilation.tables",
+        "id": "dmgRanEncDeadExp",
+        "original": "Dead Explorers",
+        "name": "Exploradores muertos",
+        "roll": {
+          "total": 1,
+          "resultId": "JMde8tQuLzKkkRyE",
+          "translated": true
+        },
+        "sheet": true
+      }
+    },
+    {
+      "id": "registered-model-and-sheet",
+      "status": "pass",
+      "detail": {
+        "sheet": "PatrolRegionBehaviorConfig",
+        "weight": 73,
+        "type": "patrol.patrolArea"
+      }
+    },
+    {
+      "id": "region-filters",
+      "status": "pass",
+      "detail": "Listas de permitidos y excluidos, deshabilitación y reactivación aplicadas"
+    },
+    {
+      "id": "area-movement",
+      "status": "pass",
+      "detail": {
+        "from": {
+          "x": 300,
+          "y": 300
+        },
+        "to": {
+          "x": 300,
+          "y": 200
+        },
+        "steps": 1
+      }
+    },
+    {
+      "id": "edge-movement",
+      "status": "pass",
+      "detail": {
+        "from": {
+          "x": 900,
+          "y": 200
+        },
+        "to": {
+          "x": 900,
+          "y": 200
+        },
+        "steps": 16,
+        "corners": 4
+      }
+    }
+  ],
+  "core": {
+    "image": "felddy/foundryvtt:14.371",
+    "sha256": "023aa83d3dc00af9db1de20653d1317f637fdb80cf33ef0f8885b40cf379c1e7"
+  },
+  "patrolBundleSha256": "e22a71c58371d50200c4e71d7750f0e01503f9b744240b3aa480aeea802ad4c2",
+  "systemAsset": {
+    "url": "https://github.com/foundryvtt/dnd5e/releases/download/release-6.1.2/dnd5e-release-6.1.2.zip",
+    "sha256": "fd92fd8a4a74faf8ced20e0e419be056d8f73c96463a242c2db7ad1257ce8348",
+    "publishedDigest": "sha256:fd92fd8a4a74faf8ced20e0e419be056d8f73c96463a242c2db7ad1257ce8348"
+  },
+  "runtime": {
+    "date": "2026-12-10T22:09:58.597Z",
+    "world": "qa-compat-14371-612",
+    "foundry": "14.371",
+    "dnd5e": "6.1.2",
+    "language": "es",
+    "modules": {
+      "babele": {
+        "version": "2.9.1",
+        "active": true
+      },
+      "lib-wrapper": {
+        "version": "1.13.5.1",
+        "active": true
+      },
+      "dnd-players-handbook": {
+        "version": "3.0.0",
+        "active": true
+      },
+      "dnd5e-2024-cleric-domains": {
+        "version": "1.14.2",
+        "active": true
+      },
+      "dnd5e-2024-wizard-schools": {
+        "version": "2.14.3",
+        "active": true
+      },
+      "dnd5e-spell-advancement": {
+        "version": "1.14.7",
+        "active": true
+      },
+      "dnd5e-death-token-effects": {
+        "version": "1.14.7",
+        "active": true
+      },
+      "dnd5e-durability-crafting": {
+        "version": "0.14.0",
+        "active": true
+      },
+      "patrol": {
+        "version": "5.0.12",
+        "active": true
+      },
+      "patrol-intelligence": {
+        "version": "0.14.0",
+        "active": true
+      },
+      "translate-dnd5e-sdr2-es": {
+        "version": "1.14.7",
+        "active": true
+      },
+      "translate-dnd5e-cleric-domains-2024-es": {
+        "version": "1.14.3",
+        "active": true
+      },
+      "translate-dnd5e-wizard-schools-2024-es": {
+        "version": "1.14.2",
+        "active": true
+      },
+      "translate-dnd5e-dm-2024-es": {
+        "version": "1.14.3",
+        "active": true
+      },
+      "dnd-dungeon-masters-guide": {
+        "version": "3.0.0",
+        "active": true
+      },
+      "translate-dnd5e-mm-2024-es": {
+        "version": "1.14.5",
+        "active": true
+      },
+      "dnd-monster-manual": {
+        "version": "1.4.0",
+        "active": true
+      },
+      "translate-dnd5e-phandelver-below-es": {
+        "version": "1.14.4",
+        "active": true
+      },
+      "dnd-phandelver-below": {
+        "version": "3.1.0",
+        "active": true
+      },
+      "translate-dnd5e-phb-2024-es": {
+        "version": "1.14.6",
+        "active": true
+      },
+      "translate-dnd5e-tashas-cauldron": {
+        "version": "1.14.6",
+        "active": true
+      },
+      "dnd-tashas-cauldron": {
+        "version": "4.0.0",
+        "active": true
+      },
+      "translate-dnd5e-tomb-annihilation-es": {
+        "version": "1.14.3",
+        "active": true
+      },
+      "dnd-tomb-annihilation": {
+        "version": "2.0.0",
+        "active": true
+      }
+    },
+    "results": [
+      {
+        "id": "environment",
+        "status": "pass",
+        "detail": "Foundry 14.371 / D&D5e 6.1.2"
+      },
+      {
+        "id": "cleric-pack-and-hook",
+        "status": "pass",
+        "detail": "19 documentos, importación de Ira de la Tormenta y bloqueo sin objetivo"
+      },
+      {
+        "id": "wizard-pack-and-hook",
+        "status": "pass",
+        "detail": {
+          "documents": 24,
+          "label": "Usar",
+          "translationVersion": "1.14.2",
+          "expectedLabel": "Usar",
+          "spent": 1,
+          "recovered": true
+        }
+      },
+      {
+        "id": "spell-advancement",
+        "status": "pass",
+        "detail": "Tramposo Arcano de nivel 3 con solo el avance de conjuros preparados pendiente"
+      },
+      {
+        "id": "death-effects-linked",
+        "status": "pass",
+        "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
+      },
+      {
+        "id": "death-effects-unlinked",
+        "status": "pass",
+        "detail": "Indicador con un fallo, tres fallos y retirada del indicador al curar"
+      },
+      {
+        "id": "durability-write",
+        "status": "pass",
+        "detail": "Desgaste idempotente y coste de reparación calculado"
+      },
+      {
+        "id": "patrol-token-mode",
+        "status": "pass",
+        "detail": "Modo DM → AUTO → DM persistido"
+      },
+      {
+        "id": "babele-srd-spell",
+        "status": "pass",
+        "detail": "Proyectil mágico traducido en el compendio y en la ficha"
+      },
+      {
+        "id": "translate-dnd5e-cleric-domains-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd5e-2024-cleric-domains.classes24",
+          "id": "cl24WrathStorm01",
+          "original": "Wrath of the Storm",
+          "name": "Ira de la Tormenta",
+          "activity": "Ira de la Tormenta",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-wizard-schools-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd5e-2024-wizard-schools.classes24",
+          "id": "wz24BenignTrn001",
+          "original": "Benign Transposition",
+          "name": "Trasposición Benigna",
+          "activity": "Usar",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-dm-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-dungeon-masters-guide.tables",
+          "id": "dmgAdventureClim",
+          "original": "Adventure Climax",
+          "name": "Clímax para aventuras",
+          "roll": {
+            "total": 1,
+            "resultId": "Lei7pLDJJa4lvIom",
+            "translated": true
+          },
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-mm-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-monster-manual.actors",
+          "id": "mmAdultBlackDrag",
+          "original": "Adult Black Dragon",
+          "name": "Dragón negro adulto",
+          "attack": "Aliento ácido",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-phandelver-below-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-phandelver-below.pbso-bestiary",
+          "id": "7EmUVycEASn7SFL0",
+          "original": "Violet Fungus",
+          "name": "Hongo violeta",
+          "attack": "Toque putrefacto",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-phb-2024-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-players-handbook.spells",
+          "id": "phbsplAlarm00000",
+          "original": "Alarm",
+          "name": "Alarma",
+          "activity": "Lanzar sobre un área",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-tashas-cauldron",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-tashas-cauldron.tcoe-magic-items",
+          "id": "tcoeArcgrimp1000",
+          "original": "Arcane Grimoire +1",
+          "name": "Grimorio arcano +1",
+          "sheet": true
+        }
+      },
+      {
+        "id": "translate-dnd5e-tomb-annihilation-es",
+        "status": "pass",
+        "detail": {
+          "pack": "dnd-tomb-annihilation.tables",
+          "id": "dmgRanEncDeadExp",
+          "original": "Dead Explorers",
+          "name": "Exploradores muertos",
+          "roll": {
+            "total": 1,
+            "resultId": "JMde8tQuLzKkkRyE",
+            "translated": true
+          },
+          "sheet": true
+        }
+      },
+      {
+        "id": "cleanup",
+        "status": "pass",
+        "detail": "Eliminación de la escena y documentos temporales"
+      }
+    ]
+  },
+  "patrol": {
+    "date": "2026-12-10T22:10:30.050Z",
+    "world": "qa-compat-14371-612",
+    "foundry": "14.371",
+    "dnd5e": "6.1.2",
+    "patrol": "5.0.12",
+    "patrolIntelligence": "0.14.0",
+    "registration": {
+      "qualifiedModel": true,
+      "bareModel": false,
+      "qualifiedSheetIds": [
+        "core.RegionBehaviorConfig",
+        "patrol.PatrolRegionBehaviorConfig"
+      ],
+      "defaultSheetId": "patrol.PatrolRegionBehaviorConfig",
+      "selectedSheet": "PatrolRegionBehaviorConfig",
+      "sheetFields": [
+        "system.type",
+        "system.backAndForth",
+        "system.whitelist",
+        "system.blacklist",
+        "system.weight",
+        "system.doorBehavior",
+        "system.leaveDoorOpen",
+        "system.darkness.min",
+        "system.darkness.max"
+      ]
+    },
+    "results": [
+      {
+        "id": "registered-model-and-sheet",
+        "status": "pass",
+        "detail": {
+          "sheet": "PatrolRegionBehaviorConfig",
+          "weight": 73,
+          "type": "patrol.patrolArea"
+        }
+      },
+      {
+        "id": "region-filters",
+        "status": "pass",
+        "detail": "Listas de permitidos y excluidos, deshabilitación y reactivación aplicadas"
+      },
+      {
+        "id": "area-movement",
+        "status": "pass",
+        "detail": {
+          "from": {
+            "x": 300,
+            "y": 300
+          },
+          "to": {
+            "x": 300,
+            "y": 200
+          },
+          "steps": 1
+        }
+      },
+      {
+        "id": "edge-movement",
+        "status": "pass",
+        "detail": {
+          "from": {
+            "x": 900,
+            "y": 200
+          },
+          "to": {
+            "x": 900,
+            "y": 200
+          },
+          "steps": 16,
+          "corners": 4
+        }
+      },
+      {
+        "id": "cleanup",
+        "status": "pass",
+        "detail": "Pausa restaurada y escena, regiones, tokens y actor eliminados"
+      }
+    ]
+  },
+  "counts": {
+    "pass": 20,
+    "fail": 0,
+    "blocked": 0
+  }
+}
