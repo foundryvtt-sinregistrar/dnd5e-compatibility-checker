@@ -7,25 +7,15 @@
   "modules": [
     {
       "repo": "foundryvtt-sinregistrar/dnd5e-2024-cleric-domains",
-      "tag": "v1.14.1",
-      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/tag/v1.14.1",
+      "tag": "v1.14.2",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/tag/v1.14.2",
       "prerelease": false,
-      "sha": "ff7c653b4bebb3a383b56e780596017fe23e4588",
+      "sha": "2a0fd7b86d2f8e53bb9710f0ca9fa45e43794bbc",
       "id": "dnd5e-2024-cleric-domains",
-      "version": "1.14.1",
+      "version": "1.14.2",
       "type": "JavaScript/compendios",
       "status": "REVISAR",
       "findings": [
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "Foundry 14.371: verificación declarada 14.370"
-        },
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
-        },
         {
           "level": "review",
           "code": "RUNTIME_PENDING",
@@ -45,25 +35,15 @@
     },
     {
       "repo": "foundryvtt-sinregistrar/dnd5e-2024-wizard-schools",
-      "tag": "v2.14.2",
-      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/tag/v2.14.2",
+      "tag": "v2.14.3",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/tag/v2.14.3",
       "prerelease": false,
-      "sha": "d37abe382d9a4d005d5871b8bbbba61949afb8d9",
+      "sha": "d0eebeaf45be1d407d214b6278f46148ba8ea6a7",
       "id": "dnd5e-2024-wizard-schools",
-      "version": "2.14.2",
+      "version": "2.14.3",
       "type": "JavaScript/compendios",
       "status": "REVISAR",
       "findings": [
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "Foundry 14.371: verificación declarada 14.370"
-        },
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
-        },
         {
           "level": "review",
           "code": "RUNTIME_PENDING",
@@ -240,25 +220,15 @@
     },
     {
       "repo": "foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es",
-      "tag": "v1.14.2",
-      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es/releases/tag/v1.14.2",
+      "tag": "v1.14.3",
+      "release_url": "https://github.com/foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es/releases/tag/v1.14.3",
       "prerelease": false,
-      "sha": "93352c1f0d5bd8900534c8a8cb22cd063ac19872",
+      "sha": "05e907a43af8211f719784217573d1c10922ddb4",
       "id": "translate-dnd5e-cleric-domains-2024-es",
-      "version": "1.14.2",
+      "version": "1.14.3",
       "type": "Babele + JavaScript",
       "status": "REVISAR",
       "findings": [
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "Foundry 14.371: verificación declarada 14.370"
-        },
-        {
-          "level": "review",
-          "code": "UNVERIFIED",
-          "message": "DND5e 6.1.2: verificación declarada 6.1.1"
-        },
         {
           "level": "review",
           "code": "BABELE_COVERAGE",
@@ -573,5 +543,5 @@
   ],
   "upstream_sha": "75750bf1b8bd79f8448af40495c8bb5c99f49551",
   "system_out_of_range": false,
-  "date": "2026-12-09T21:24:24.911149+00:00"
+  "date": "2026-12-10T22:04:00.684234+00:00"
 }

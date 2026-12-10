@@ -1,19 +1,19 @@
 # Compatibilidad Foundry 14.371 / D&D5e release-6.1.2
 
-Fecha UTC: 2026-12-09T21:24:24.911149+00:00
+Fecha UTC: 2026-12-10T22:04:00.684234+00:00
 Comparación de D&D5e: sin línea base → release-6.1.2
 
 Auditoría estática: PASS no acredita compatibilidad funcional. ERROR indica fallo de datos/rango; REVISAR requiere comprobación humana.
 
 | Repositorio | Tag publicado | Estado | Tipo | Commit |
 |---|---|---|---|---|
-| foundryvtt-sinregistrar/dnd5e-2024-cleric-domains | [v1.14.1](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/tag/v1.14.1) | REVISAR | JavaScript/compendios | ff7c653b4beb |
-| foundryvtt-sinregistrar/dnd5e-2024-wizard-schools | [v2.14.2](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/tag/v2.14.2) | REVISAR | JavaScript/compendios | d37abe382d9a |
+| foundryvtt-sinregistrar/dnd5e-2024-cleric-domains | [v1.14.2](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-cleric-domains/releases/tag/v1.14.2) | REVISAR | JavaScript/compendios | 2a0fd7b86d2f |
+| foundryvtt-sinregistrar/dnd5e-2024-wizard-schools | [v2.14.3](https://github.com/foundryvtt-sinregistrar/dnd5e-2024-wizard-schools/releases/tag/v2.14.3) | REVISAR | JavaScript/compendios | d0eebeaf45be |
 | foundryvtt-sinregistrar/dnd5e-death-token-effects | [v1.14.7](https://github.com/foundryvtt-sinregistrar/dnd5e-death-token-effects/releases/tag/v1.14.7) | REVISAR | JavaScript/compendios | baca8ccbaf7d |
 | foundryvtt-sinregistrar/dnd5e-durability-crafting | [v0.14.0](https://github.com/foundryvtt-sinregistrar/dnd5e-durability-crafting/releases/tag/v0.14.0) (preliminar) | REVISAR | JavaScript/compendios | c672034b0767 |
 | foundryvtt-sinregistrar/dnd5e-spell-advancement | [v1.14.7](https://github.com/foundryvtt-sinregistrar/dnd5e-spell-advancement/releases/tag/v1.14.7) | REVISAR | JavaScript/compendios | 55dded5ad24a |
 | foundryvtt-sinregistrar/patrol-intelligence | [v0.14.0](https://github.com/foundryvtt-sinregistrar/patrol-intelligence/releases/tag/v0.14.0) | REVISAR | JavaScript/compendios | 2017c07f2cf8 |
-| foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es | [v1.14.2](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es/releases/tag/v1.14.2) | REVISAR | Babele + JavaScript | 93352c1f0d5b |
+| foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es | [v1.14.3](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es/releases/tag/v1.14.3) | REVISAR | Babele + JavaScript | 05e907a43af8 |
 | foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es | [v1.14.3](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-dm-2024-es/releases/tag/v1.14.3) (preliminar) | REVISAR | Babele + JavaScript | c7f35b2bf2c7 |
 | foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es | [v1.14.5](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-mm-2024-es/releases/tag/v1.14.5) | REVISAR | Babele + JavaScript | 98e2d5f39cd5 |
 | foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es | [v1.14.4](https://github.com/foundryvtt-sinregistrar/translate-dnd5e-phandelver-below-es/releases/tag/v1.14.4) | REVISAR | Babele + JavaScript | 2e52cc77657d |
@@ -36,15 +36,11 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 | 2026-12-09 | ZIP candidato de Escuelas de Mago | 2 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md#zip-candidato-de-escuelas-de-mago) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
 
 ## foundryvtt-sinregistrar/dnd5e-2024-cleric-domains
-- **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370
-- **UNVERIFIED**: DND5e 6.1.2: verificación declarada 6.1.1
 - **RUNTIME_PENDING**: Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry
 - **PACK_RUNTIME**: Rutas comprobadas; bases LevelDB y migraciones requieren importación en Foundry
 - **DEPENDENCIES**: Dependencias no instaladas en esta auditoría: dnd-players-handbook
 
 ## foundryvtt-sinregistrar/dnd5e-2024-wizard-schools
-- **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370
-- **UNVERIFIED**: DND5e 6.1.2: verificación declarada 6.1.1
 - **RUNTIME_PENDING**: Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry
 - **PACK_RUNTIME**: Rutas comprobadas; bases LevelDB y migraciones requieren importación en Foundry
 - **DEPENDENCIES**: Dependencias no instaladas en esta auditoría: dnd-players-handbook
@@ -79,8 +75,6 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 - **DEPENDENCIES**: Dependencias no instaladas en esta auditoría: patrol
 
 ## foundryvtt-sinregistrar/translate-dnd5e-cleric-domains-2024-es
-- **UNVERIFIED**: Foundry 14.371: verificación declarada 14.370
-- **UNVERIFIED**: DND5e 6.1.2: verificación declarada 6.1.1
 - **BABELE_COVERAGE**: JSON validado; IDs, nombres, mappings y cobertura requieren los compendios originales y prueba Babele
 - **RUNTIME_PENDING**: Sintaxis comprobada; hooks, APIs y comportamiento requieren prueba en Foundry
 - **DEPENDENCIES**: Dependencias no instaladas en esta auditoría: dnd5e-2024-cleric-domains, dnd-players-handbook
