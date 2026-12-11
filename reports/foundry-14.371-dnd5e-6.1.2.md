@@ -31,6 +31,7 @@ Cada informe indica las versiones de módulo, los casos iniciales y las comproba
 |---|---|---:|---:|---:|---|
 | 2026-12-10 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-c0bf8c5b8da6c4dcb50c.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-c0bf8c5b8da6c4dcb50c.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-85f8c0ef561ce8c4b801.json) |
+| 2026-12-11 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-5e13924601eba3b217af.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-5e13924601eba3b217af.json) |
 | 2026-12-10 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-51816bab5db1a238aca0.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-51816bab5db1a238aca0.json) |
 | 2026-12-09 | QA automatizada | 20 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-auto-0d287898c5ad237ef7b8.json) |
 | 2026-12-09 | Ciclo inicial | 12 | 0 | 0 | [Informe](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.md) · [JSON](qa-foundry-14.371-dnd5e-6.1.2-2026-12-09.json) |
